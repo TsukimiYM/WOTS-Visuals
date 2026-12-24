@@ -1,0 +1,306 @@
+{
+  "Shell_256.nfxv": {
+    "family": "Shell",
+    "id": 0,
+    "tile": 256,
+    "sha256": "f3ccfcbe0f43c1951861854111bc1302d1dd7cbc4b6af7f27f16dd3897a808a0",
+    "bytes": 2893141,
+    "dest": "Art/256/ShellVol/volume.nfxv"
+  },
+  "Shell_256.nfxd": {
+    "family": "Shell",
+    "id": 0,
+    "tile": 256,
+    "sha256": "061450ae95daf042d17fba95a9d8f6f9925b8d4f93ce8ed0d4acf3d239531a08",
+    "bytes": 122888,
+    "dest": "Art/256/ShellVol/drops.nfxd"
+  },
+  "Bomb_256.nfxv": {
+    "family": "Bomb",
+    "id": 1,
+    "tile": 256,
+    "sha256": "c9c88a84d44361f941e5a8184590f95b1d2262278cd64509c8012b6e07629b91",
+    "bytes": 2538331,
+    "dest": "Art/256/BombVol/volume.nfxv"
+  },
+  "Bomb_256.nfxd": {
+    "family": "Bomb",
+    "id": 1,
+    "tile": 256,
+    "sha256": "0b29488d9eaa283aaf45884c52ee29ef7dc83ba634b84cb3c5dc0f6e40c0adc3",
+    "bytes": 122888,
+    "dest": "Art/256/BombVol/drops.nfxd"
+  },
+  "vol_256.nfxv": {
+    "family": "Heavy",
+    "id": 2,
+    "tile": 256,
+    "sha256": "0b1acf42e5e1ea5b9a0900e64b6a1888a350d283c856f99bac7c66611f8a0c13",
+    "bytes": 1759157,
+    "dest": "Art/256/HeavyVol/volume.nfxv"
+  },
+  "mag_256.nfxv": {
+    "family": "Mag",
+    "id": 3,
+    "tile": 256,
+    "sha256": "1896a58e1f9d1aca27991e4465e898e7dbebc7567af329937bc9e13767ddf877",
+    "bytes": 1838825,
+    "dest": "Art/256/MagVol/volume.nfxv"
+  },
+  "small_256.nfxv": {
+    "family": "Small",
+    "id": 4,
+    "tile": 256,
+    "sha256": "d0a30efed6f039342d319a5d5b64d260ec43c01e38fb7acfdc67577b3c8b9d05",
+    "bytes": 892321,
+    "dest": "Art/256/SmallVol/volume.nfxv"
+  },
+  "sub_256.nfxv": {
+    "family": "Sub",
+    "id": 5,
+    "tile": 256,
+    "sha256": "54434288eca4079f59ac5713b8b2e81c6e7bc805a2806c775d8fe934810553f0",
+    "bytes": 740269,
+    "dest": "Art/256/SubVol/volume.nfxv"
+  },
+  "Torpedo_256.nfxv": {
+    "family": "Torpedo",
+    "id": 6,
+    "tile": 256,
+    "sha256": "cfe66b9100e177070f86df2308d83febffedbc43b275e699f58e0d8c78663386",
+    "bytes": 2211569,
+    "dest": "Art/256/TorpedoVol/volume.nfxv"
+  },
+  "Torpedo_256.nfxd": {
+    "family": "Torpedo",
+    "id": 6,
+    "tile": 256,
+    "sha256": "1783f9a1f9b4a418e570dc6ef4abf6b19d7801e6638d37d0c096ed19f2ab2f9e",
+    "bytes": 122888,
+    "dest": "Art/256/TorpedoVol/drops.nfxd"
+  },
+  "DepthCharge_256.nfxv": {
+    "family": "DepthCharge",
+    "id": 7,
+    "tile": 256,
+    "sha256": "ce50df07229ba71e3862135e7a2d7280f7588c618c24041b19dfd179023801f4",
+    "bytes": 2129768,
+    "dest": "Art/256/DepthChargeVol/volume.nfxv"
+  },
+  "DepthCharge_256.nfxd": {
+    "family": "DepthCharge",
+    "id": 7,
+    "tile": 256,
+    "sha256": "be1025408e815a2c0cfaa9655ba951f00d7dada10c4f8c8779de2e803c509b2c",
+    "bytes": 122888,
+    "dest": "Art/256/DepthChargeVol/drops.nfxd"
+  },
+  "AirShallow_256.nfxv": {
+    "family": "AirShallow",
+    "id": 8,
+    "tile": 256,
+    "sha256": "a540c2bf5d5a9b66e7bc3ac333139031dfd16b42e3361a14981e652cdf98c96e",
+    "bytes": 1850807,
+    "dest": "Art/256/AirShallowVol/volume.nfxv"
+  },
+  "AirShallow_256.nfxd": {
+    "family": "AirShallow",
+    "id": 8,
+    "tile": 256,
+    "sha256": "357ec38b96ae84eca7e1079b9c0d15ecbe9423c113ea4354e5aaeaa7e7fd644c",
+    "bytes": 122888,
+    "dest": "Art/256/AirShallowVol/drops.nfxd"
+  },
+  "AirSteep_256.nfxv": {
+    "family": "AirSteep",
+    "id": 9,
+    "tile": 256,
+    "sha256": "27f8c99de29e06e7f5c4d58a2c7da0272a89f29fc81c5227e53c96eabdee33ea",
+    "bytes": 2031068,
+    "dest": "Art/256/AirSteepVol/volume.nfxv"
+  },
+  "AirSteep_256.nfxd": {
+    "family": "AirSteep",
+    "id": 9,
+    "tile": 256,
+    "sha256": "242df82c9d4f215768743b7535b5131f4cda3bf6d0bfc593424e8e5944de3b32",
+    "bytes": 122888,
+    "dest": "Art/256/AirSteepVol/drops.nfxd"
+  },
+  "Shell_512.nfxv": {
+    "family": "Shell",
+    "id": 0,
+    "tile": 512,
+    "sha256": "c9d958e3f16f704474636b14652b15d1854174006a1945ab12c072727259f5bf",
+    "bytes": 11031469,
+    "dest": "Art/512/ShellVol/volume.nfxv"
+  },
+  "Shell_512.nfxd": {
+    "family": "Shell",
+    "id": 0,
+    "tile": 512,
+    "sha256": "e82387a53fb5867ae38e7cd62fd749bad9533f6980a8c00ae6ef68491f7a3928",
+    "bytes": 327688,
+    "dest": "Art/512/ShellVol/drops.nfxd"
+  },
+  "Bomb_512.nfxv": {
+    "family": "Bomb",
+    "id": 1,
+    "tile": 512,
+    "sha256": "0b91203daae0381438d568e37875c57e27435daf15ef0e49b409bd0de4c4c0ae",
+    "bytes": 9808335,
+    "dest": "Art/512/BombVol/volume.nfxv"
+  },
+  "Bomb_512.nfxd": {
+    "family": "Bomb",
+    "id": 1,
+    "tile": 512,
+    "sha256": "93940854c81d29b67a9a0bcb7e474e75a9f405fb72b75ed171287ecd5004ddd5",
+    "bytes": 327688,
+    "dest": "Art/512/BombVol/drops.nfxd"
+  },
+  "vol_512.nfxv": {
+    "family": "Heavy",
+    "id": 2,
+    "tile": 512,
+    "sha256": "d48322f233ab517d0540341057deed3bfe533a3dd74b7c451a66a08b3941c372",
+    "bytes": 4503430,
+    "dest": "Art/512/HeavyVol/volume.nfxv"
+  },
+  "mag_512.nfxv": {
+    "family": "Mag",
+    "id": 3,
+    "tile": 512,
+    "sha256": "f5eb113a346e29903733159a216f0b620f22c55f0e65bda2573f1a9c06afcc2d",
+    "bytes": 4715797,
+    "dest": "Art/512/MagVol/volume.nfxv"
+  },
+  "small_512.nfxv": {
+    "family": "Small",
+    "id": 4,
+    "tile": 512,
+    "sha256": "3c06c61a4dbe23ea26cf55f60f40d20aa1baf818025ed0cf73457864af0c0575",
+    "bytes": 2164411,
+    "dest": "Art/512/SmallVol/volume.nfxv"
+  },
+  "sub_512.nfxv": {
+    "family": "Sub",
+    "id": 5,
+    "tile": 512,
+    "sha256": "1c262c9ca8ef484fecc9fdc82fe6df148fa938c67d334f50d9f5ca69b9f419c3",
+    "bytes": 1569141,
+    "dest": "Art/512/SubVol/volume.nfxv"
+  },
+  "Torpedo_512.nfxv": {
+    "family": "Torpedo",
+    "id": 6,
+    "tile": 512,
+    "sha256": "b5cd835ac6d6799e22ab7f6b895a3dba9a8044f52100f7ecee61451aa906cde9",
+    "bytes": 11929605,
+    "dest": "Art/512/TorpedoVol/volume.nfxv"
+  },
+  "Torpedo_512.nfxd": {
+    "family": "Torpedo",
+    "id": 6,
+    "tile": 512,
+    "sha256": "fafd7e2e1b7cedba5122cd6b1092f6d25d878a41209197ad656d1552ab693922",
+    "bytes": 327688,
+    "dest": "Art/512/TorpedoVol/drops.nfxd"
+  },
+  "DepthCharge_512.nfxv": {
+    "family": "DepthCharge",
+    "id": 7,
+    "tile": 512,
+    "sha256": "a930ad5ae30ef85e2b404385820ec3aab881485d336ef4e22fe38bd80cc35bbe",
+    "bytes": 7421876,
+    "dest": "Art/512/DepthChargeVol/volume.nfxv"
+  },
+  "DepthCharge_512.nfxd": {
+    "family": "DepthCharge",
+    "id": 7,
+    "tile": 512,
+    "sha256": "4f424113812e0bdd4c3f2c5042dc1de8361ef94ff15996ccce70899d49cefb5b",
+    "bytes": 327688,
+    "dest": "Art/512/DepthChargeVol/drops.nfxd"
+  },
+  "AirShallow_512.nfxv": {
+    "family": "AirShallow",
+    "id": 8,
+    "tile": 512,
+    "sha256": "3c477ab33ba4b7b7a16094a9883f25854b4b88153704fdcd45d9c779a9fc8759",
+    "bytes": 5933355,
+    "dest": "Art/512/AirShallowVol/volume.nfxv"
+  },
+  "AirShallow_512.nfxd": {
+    "family": "AirShallow",
+    "id": 8,
+    "tile": 512,
+    "sha256": "feb52f606f8a62a091e20bc9f3fd9fc242b6bf757fbd788763c009b3e3809970",
+    "bytes": 327688,
+    "dest": "Art/512/AirShallowVol/drops.nfxd"
+  },
+  "AirSteep_512.nfxv": {
+    "family": "AirSteep",
+    "id": 9,
+    "tile": 512,
+    "sha256": "9115abf9d1149e91c7c6ba56765defae465fc3df5bef1029bde4d6c3e5578bff",
+    "bytes": 6854683,
+    "dest": "Art/512/AirSteepVol/volume.nfxv"
+  },
+  "AirSteep_512.nfxd": {
+    "family": "AirSteep",
+    "id": 9,
+    "tile": 512,
+    "sha256": "bff7d97c1a57495d17ca9687ffa94c286cf750fb466f1c0347eec4b987f6bde5",
+    "bytes": 327688,
+    "dest": "Art/512/AirSteepVol/drops.nfxd"
+  },
+  "muzzle_large_256.nfxv": {
+    "family": "MuzzleLarge",
+    "id": 10,
+    "tile": 256,
+    "sha256": "f0cf4227e9b8c005d754f2e300d36c7448af458efd1d3cf8edb98128d63e21ba",
+    "bytes": 1203002,
+    "dest": "Art/256/MuzzleLargeVol/volume.nfxv"
+  },
+  "muzzle_large_512.nfxv": {
+    "family": "MuzzleLarge",
+    "id": 10,
+    "tile": 512,
+    "sha256": "1cf759fe5ec27634c7d9ffa4a56ed98d25b116a7976aced3a656c1bdba74c5db",
+    "bytes": 3206202,
+    "dest": "Art/512/MuzzleLargeVol/volume.nfxv"
+  },
+  "muzzle_medium_256.nfxv": {
+    "family": "MuzzleMedium",
+    "id": 11,
+    "tile": 256,
+    "sha256": "8a14c7247bcf24963d2c176dd1d8dfdbf4f0cf1d591dd054399a0dbf5c2a4be1",
+    "bytes": 666048,
+    "dest": "Art/256/MuzzleMediumVol/volume.nfxv"
+  },
+  "muzzle_medium_512.nfxv": {
+    "family": "MuzzleMedium",
+    "id": 11,
+    "tile": 512,
+    "sha256": "fb604c85150be9dd692640c31839e39ac2262613333c444343cf1346caaefcf5",
+    "bytes": 1704401,
+    "dest": "Art/512/MuzzleMediumVol/volume.nfxv"
+  },
+  "muzzle_small_256.nfxv": {
+    "family": "MuzzleSmall",
+    "id": 12,
+    "tile": 256,
+    "sha256": "6ada30cdcbd348b823b175ee42682c41a05916814adb713e15558dd60dfe0cc1",
+    "bytes": 320275,
+    "dest": "Art/256/MuzzleSmallVol/volume.nfxv"
+  },
+  "muzzle_small_512.nfxv": {
+    "family": "MuzzleSmall",
+    "id": 12,
+    "tile": 512,
+    "sha256": "457a68df304fbd46f39f6aeebe5028b42ed853630863cf8cd59fa556f4ea6c5a",
+    "bytes": 786044,
+    "dest": "Art/512/MuzzleSmallVol/volume.nfxv"
+  }
+}

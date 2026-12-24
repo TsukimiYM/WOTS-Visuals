@@ -1,0 +1,10 @@
+{
+  "inputs/c4/muzzle_large_256.nfxv": "4691f33eefe00b0aeea5ef5f4e855dc1a38c78ef41bdff389cede3b16317cc42",
+  "inputs/c4/muzzle_large_512.nfxv": "362d23502ee6a10b7a82469bf8c4ba780ee9e22c6a6e2f89073845ae430c2805",
+  "inputs/r2/muzzle_large_256.nfxv": "223ee398b230385c8016aadfdfc75dcf845b5bdb62af33378cd6b1819d5113fd",
+  "inputs/r2/muzzle_large_512.nfxv": "32d9d447f988fed866786732de84c7105c00622c888db6a800c4197aa95a853c",
+  "inputs/r2/muzzle_medium_256.nfxv": "ea91295bdf1ebd13fe7cccb4d2c45d6a5fd6ef154b2739b95f4f2425e45b5f96",
+  "inputs/r2/muzzle_medium_512.nfxv": "5b39af6f6fd164691f334234882f66827858919f2ace372533c47707debbc7f2",
+  "inputs/r2/muzzle_small_256.nfxv": "9f64bae54c859a691ce06bce99a743b5ebedce215c4decd85603da91577d314a",
+  "inputs/r2/muzzle_small_512.nfxv": "e3cf154ac42d013f83144126849dabe108ee49e77db2a8e4beaf0de94bc8f59a"
+}
