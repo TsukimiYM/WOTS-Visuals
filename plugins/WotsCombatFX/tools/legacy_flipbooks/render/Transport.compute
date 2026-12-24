@@ -1,0 +1,127 @@
+#pragma kernel Reset
+#pragma kernel Deposit
+#pragma kernel Field
+#pragma kernel Mist
+#pragma kernel Gas
+#pragma kernel LightField
+#pragma kernel Surface
+// Local coordinates are metres. The splat weights integrate to the baked area.
+float4 _Lo, _Dims, _Sun, _Crop, _Box;
+float _Sec, _Dx, _Scale;
+int _Count, _IsGas;
+StructuredBuffer<float4> _Tracks;
+StructuredBuffer<uint> _Cache;
+RWStructuredBuffer<uint> _Dense, _Fog, _Wet;
+RWTexture3D<float4> _Out;
+Texture3D<float4> _Source, _Mist;
+SamplerState sampler_Source, sampler_Mist;
+RWTexture2D<float> _Sea;
+uint idx(int3 q,int3 n) {return q.x+n.x*(q.y+n.y*q.z);}
+[numthreads(256,1,1)]
+void Reset(uint3 tid:SV_DispatchThreadID) {
+    uint i=tid.x+tid.y*65536;
+    if(i<320*288*320)_Dense[i]=0;
+    if(i<80*72*80)_Fog[i]=0;
+    if(i<512*512)_Wet[i]=0;
+}
+[numthreads(256,1,1)]
+void Deposit(uint3 tid:SV_DispatchThreadID) {
+    uint i=tid.x; if(i>=(uint)_Count)return;
+    float4 a=_Tracks[i*3],b=_Tracks[i*3+1],c=_Tracks[i*3+2];
+    float age=_Sec-a.w; if(age<0)return;
+    bool done=_Sec>=c.x;
+    if(done && (c.z==2 || abs(c.x-a.w-c.w)>.0002 || age-c.w>8.))return;
+    float t=done?c.w:age;
+    float3 air=float3(2.5,-9.81/b.w,.65);
+    float f=(1-exp(-b.w*t))/b.w;
+    float3 p=a.xyz+air*t+(b.xyz-air)*f;
+    if(done) {
+        float life=age-c.w;
+        float2 pos=p.xz;
+        float2 drift=pos*rsqrt(.3+dot(pos,pos))*(1.7*(1.-exp(-.74*life)));
+        pos+=_Scale*drift+float2(.126,.04)*life;
+        int2 uv=(int2)((pos/(66*_Scale)+.5)*512);
+        if(all(uv>=0)&&all(uv<512)){
+            float vy=air.y+(b.y-air.y)*exp(-b.w*t);
+            float q=exp(-.72*life)*c.y/(_Scale*_Scale)*min(1.5,abs(vy)*.084);
+            InterlockedAdd(_Wet[uv.x+uv.y*512],(uint)round(45000*q));
+        }
+        return;
+    }
+    bool mist=(c.z==2);
+    float stepM=_Dx*(mist?4:1);
+    int3 n=(int3)(_Dims.xyz*(mist?.25:1.));
+    float3 grid=(p-_Lo.xyz)/stepM-.5;
+    int3 q=(int3)floor(grid);
+    if(any(q<1)||any(q>=n-2))return;
+    float3 w=frac(grid);
+    float area=c.y;
+    if(mist)area*=exp(-age/2.15)*smoothstep(0,.12,age);
+    float amount=area*65536./(stepM*stepM*stepM);
+    [unroll]for(int j=0;j<8;j++){
+        int3 d=int3(j&1,(j>>1)&1,(j>>2)&1);
+        float3 fracW=lerp(1.-w,w,(float3)d);
+        uint v=(uint)round(amount*fracW.x*fracW.y*fracW.z);
+        if(v>0) {
+            if(mist)InterlockedAdd(_Fog[idx(q+d,n)],v);
+            else InterlockedAdd(_Dense[idx(q+d,n)],v);
+        }
+    }
+}
+[numthreads(8,4,8)]
+void Mist(uint3 q:SV_DispatchThreadID) {
+    float s=0;
+    [unroll]for(int j=-1;j<=1;j++)[unroll]for(int i=-1;i<=1;i++)[unroll]for(int k=-1;k<=1;k++) {
+        int3 v=clamp(int3(q)+int3(i,j,k),0,int3(79,71,79));
+        s+=float(_Fog[idx(v,int3(80,72,80))])*(i==0?2:1)*(j==0?2:1)*(k==0?2:1);
+    }
+    _Out[q]=float4(s/(64*65536.),0,0,0);
+}
+[numthreads(8,4,8)]
+void Field(uint3 q:SV_DispatchThreadID) {
+    float3 uv=(q+.5)/_Dims.xyz;
+    uint i=idx(q,(int3)_Dims.xyz);
+    float fog=_Mist.SampleLevel(sampler_Mist,uv,0).r;
+    float core=(_Dense[i]*.52+.08*(float(_Dense[i-1])+_Dense[i+1]+_Dense[i-320]+_Dense[i+320]+_Dense[i-92160]+_Dense[i+92160]))/65536.;
+    _Out[q]=float4(min(20.,core+fog),fog,0,0);
+}
+[numthreads(8,4,8)]
+void Gas(uint3 q:SV_DispatchThreadID) {
+    int3 p=int3(q)-int3(_Crop.xyz);
+    float2 z=0;
+    if(all(p>=0)&&all(p<int3(_Box.xyz))) {
+        uint i=idx(p,(int3)_Box.xyz);
+        uint bits=_Cache[i/2]>>((i%2)*16);
+        z=float2(bits&255,(bits>>8)&255)/255.;
+    }
+    _Out[q]=float4(z.x,z.y,0,0);
+}
+[numthreads(8,4,8)]
+void LightField(uint3 q:SV_DispatchThreadID) {
+    float3 uv=(q+.5)/_Dims.xyz;
+    float2 v=_Source.Load(int4(q,0)).rg;
+    if(v.x<.00001 && v.y<.01) {_Out[q]=0;return;}
+    float3 du=1./(_Dims.xyz*_Dx);
+    float tau=v.x*_Dx*.23;
+    float sky=tau;
+    float h=_Dx*.69, s=.48*_Dx;
+    [loop] for(int j=0;j<22;j++){
+        float3 loc=uv+_Sun.xyz*(s+h*.5)*du;
+        if(any(loc>1)||any(loc<0))break;
+        tau+=h*_Source.SampleLevel(sampler_Source,loc,0).x;
+        if((j&1)==0)sky+=2*h*_Source.SampleLevel(sampler_Source,uv+float3(.03,1,.06)*(s+h*.5)*du,0).x;
+        s+=h; h*=1.158;
+        if(tau>10 && sky>8)break;
+    }
+    float k=_IsGas!=0?1.08:.76;
+    _Out[q]=float4(v,exp(-k*tau),exp(-.38*k*sky));
+}
+[numthreads(8,8,1)]
+void Surface(uint3 q:SV_DispatchThreadID){
+    float s=0;
+    for(int j=-4;j<=4;j++)for(int i=-4;i<=4;i++){
+        int2 p=clamp(int2(q.xy)+int2(i,j),0,511);
+        s+=float(_Wet[p.x+p.y*512])*exp(-.148*(i*i+j*j));
+    }
+    _Sea[q.xy]=s/(45000.*.01662*21.);
+}

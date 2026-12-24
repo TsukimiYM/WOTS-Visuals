@@ -1,0 +1,87 @@
+{
+  "purpose": "Origins of the local authored render/packing source only; no game assets.",
+  "sources": [
+    {
+      "original": "Unity_Kongo_R2_v9/atlas.py",
+      "sha256": "896379ff43228ea6b24beae03ced294cf2ebfa356271e689df1ab7ab4d4a8e7f",
+      "retained": "atlas.py",
+      "retention": "adapted"
+    },
+    {
+      "original": "Unity_Kongo_R2_v9/UnityProject/Assets/Editor/ReviewV9.cs",
+      "sha256": "1d3ab8cf6e667a483b7c3cd6b9171bf369a85d9e1563afbfae99effdfafd80d8",
+      "retained": "render/LegacyMatte.cs",
+      "retention": "adapted"
+    },
+    {
+      "original": "Unity_Kongo_R2_v9/UnityProject/Assets/Editor/Volume.shader",
+      "sha256": "54553de3db10eb2ccb187fb912d15df8b5f21b4544586f2f1ff147c8b642ea94",
+      "retained": "render/VolumeV9.shader",
+      "retention": "same source text; Git may normalize CRLF to LF",
+      "retained_lf_sha256": "54553de3db10eb2ccb187fb912d15df8b5f21b4544586f2f1ff147c8b642ea94"
+    },
+    {
+      "original": "Unity_Kongo_R2_v9/UnityProject/Assets/Editor/Fragments.shader",
+      "sha256": "94a1c6092d4c248f9de27deec13c9d172c6343fc30633487221c77fce640ab2c",
+      "retained": "render/FragmentsV9.shader",
+      "retention": "same source text; Git may normalize CRLF to LF",
+      "retained_lf_sha256": "852a347fe0ecd2afda256ade14415fa425725d4dfd98592c24ff38a49b378414"
+    },
+    {
+      "original": "Unity_Kongo_R2_v9/UnityProject/Assets/Editor/Transport.compute",
+      "sha256": "b18f00e47661ee850c561b4e1f784a3e8e04dc196d07af9a1c2e89b64642d557",
+      "retained": "render/Transport.compute",
+      "retention": "exact bytes"
+    },
+    {
+      "original": "Unity_Kongo_R2_v10/atlas.py",
+      "sha256": "d72e58fc559617de47f73f6b051bddf73a9c4a3c55372c4479b887a73725da8b",
+      "retained": "atlas.py",
+      "retention": "adapted"
+    },
+    {
+      "original": "Unity_Kongo_R2_v10/UnityProject/Assets/Editor/ReviewV10.cs",
+      "sha256": "c7d0f9610122617c54ec5d3aa7ded33cd3ab512b51cf9f6218826277f869d510",
+      "retained": "render/LegacyMatte.cs",
+      "retention": "adapted"
+    },
+    {
+      "original": "Unity_Kongo_R2_v10/UnityProject/Assets/Editor/Volume.shader",
+      "sha256": "928f2aa837a5918268974e5360d6fe484e06fd37cc3786e1cc4fb7602a78fe1d",
+      "retained": "render/VolumeV10.shader",
+      "retention": "same source text; Git may normalize CRLF to LF",
+      "retained_lf_sha256": "67cc46ca95c7223c13c15c4a75ece566612a16575e4ffbb51687411a913e92f9"
+    },
+    {
+      "original": "Unity_Kongo_R2_v10/UnityProject/Assets/Editor/Fragments.shader",
+      "sha256": "54400153457de2540c02537fd87176ea5c0e11555b71c06f24884599d26ffe84",
+      "retained": "render/FragmentsV10.shader",
+      "retention": "same source text; Git may normalize CRLF to LF",
+      "retained_lf_sha256": "05ecedc370fd4c50dbe4d3434a2d1a513f7e06bf97882f9021ef61b66a3d123a"
+    },
+    {
+      "original": "Unity_Kongo_R2_v10/UnityProject/Assets/Editor/Transport.compute",
+      "sha256": "b18f00e47661ee850c561b4e1f784a3e8e04dc196d07af9a1c2e89b64642d557",
+      "retained": "render/Transport.compute",
+      "retention": "exact bytes"
+    },
+    {
+      "original": "NavalFX_R2_v9/src/water.py",
+      "sha256": "fe79c31c85ac7e3409f4ca5cb498fa869cdacf558432aeca69ae7ebb14734813",
+      "retained": "../../inputs/water-transport/src/water.py",
+      "retention": "exact existing file; not duplicated"
+    },
+    {
+      "original": "NavalFX_R2_v9/src/surface.py",
+      "sha256": "26a3bebbded702a0115bdf80d2c6774fe6dd4fb44eebc735f93de9a7544409c3",
+      "retained": "../../inputs/water-transport/src/surface.py",
+      "retention": "exact existing file; not duplicated"
+    },
+    {
+      "original": "NavalFX_R2_v9/src/contact.py",
+      "sha256": "f36c19ec17f2698e76c05cd4f7f2429ebe9d824bc7287ffeeffd1c7da590b043",
+      "retained": "../../inputs/water-transport/src/contact.py",
+      "retention": "exact existing file; not duplicated"
+    }
+  ]
+}
