@@ -15,4 +15,4 @@ Windows: supply a legally installed host and BepInEx 5. Build as shown; the pack
 
 Seven first-party texture inputs are accompanied by their procedural sources in tools/art. Run python tools/rebuild_textures.py to regenerate them in obj and compare their exact bytes. NumPy and Pillow are required; versions of compressors and numerical libraries matter for byte equivalence.
 
-在本目录用 UnityPy 1.25.4 执行 `python ../../tools/compare_shader_payload.py vendor/wots_ocean_wake.bundle BuildOutput/wots_ocean_wake.bundle`，对比全部可加载 Shader 对象与纹理采样参数、像素字节而非只比封装文件名称。
+在本目录用 UnityPy 1.25.4 执行 `python ../../tools/compare_shader_payload.py --allow-editor-program-ids vendor/wots_ocean_wake.bundle BuildOutput/wots_ocean_wake.bundle`，对比全部 GPU 字节码、变体映射、渲染状态和纹理采样参数/像素，只允许 Unity 5.6 重编时给各 Pass 分配的 gpuProgramID 改号，不把封装字节差异当作图像变化。
