@@ -12,3 +12,5 @@ Windows: supply a legally installed host and BepInEx 5. Build as shown; the pack
 - plugin/assets: the five installed atlases/LUTs. shader/Assets/WotsOceanV2: original shader sources and two textures used in the bundle. No game reference textures or editor binaries are distributed.
 - In Unity 5.6.6f2 use the shader project (Gamma, Win64, D3D11) with -executeMethod BuildOceanV2.Run. Editing shaders intentionally requires reviewing the resulting UnityFS CRC, byte length and SHA-256 against plugin/src/Plugin.cs and tools/payload-lock.json. Normal builds use the accepted pinned bundle.
 - After Build.ps1, run tests/Verify.ps1 on Windows for the optics, panel, LUT, pooled render restoration and interaction harnesses. The proof exercises an extracted release; it is not an in-game run.
+
+Seven first-party texture inputs are accompanied by their procedural sources in tools/art. Run python tools/rebuild_textures.py to regenerate them in obj and compare their exact bytes. NumPy and Pillow are required; versions of compressors and numerical libraries matter for byte equivalence.
