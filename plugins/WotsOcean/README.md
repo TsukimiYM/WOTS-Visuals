@@ -14,3 +14,5 @@ Windows: supply a legally installed host and BepInEx 5. Build as shown; the pack
 - After Build.ps1, run tests/Verify.ps1 on Windows for the optics, panel, LUT, pooled render restoration and interaction harnesses. The proof exercises an extracted release; it is not an in-game run.
 
 Seven first-party texture inputs are accompanied by their procedural sources in tools/art. Run python tools/rebuild_textures.py to regenerate them in obj and compare their exact bytes. NumPy and Pillow are required; versions of compressors and numerical libraries matter for byte equivalence.
+
+在本目录用 UnityPy 1.25.4 执行 `python ../../tools/compare_shader_payload.py vendor/wots_ocean_wake.bundle BuildOutput/wots_ocean_wake.bundle`，对比全部可加载 Shader 对象与纹理采样参数、像素字节而非只比封装文件名称。

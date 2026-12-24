@@ -16,3 +16,7 @@ Windows: supply a legally installed host and BepInEx 5. Build as shown; the pack
 - Explosion volumes: tools/bake_blasts.py; requires OpenCL and NumPy. Generate into obj while experimenting.
 - Muzzles: tools/build_c5.py with pinned Python/NumPy plus the eight frozen editable inputs in inputs. Upstream creation of the source R2/C4 volumes is separate from their C5 rebuild.
 - Shader compilation with Unity 5.6.6f2: Bundle.ps1 -Unity <Unity.exe>. The packaged shader bundle is pinned; a modified shader also requires updating its identity and payload locks deliberately. QA.ps1 -Unity <Unity.exe> -Tile 256 (or 512) renders the actual packaged DLL in an isolated editor scene, not the game.
+
+Rebaking the shader writes only to obj/shader-bake. The release bundle and its CRC are never overwritten by an editor test. A Unity AssetBundle can have different archive IDs even when its shader program data are identical; the release uses the checked-in certified bundle.
+
+验证重新封装的效果而不替换发布基线：用 UnityPy 1.25.4 执行 `python ../../tools/compare_shader_payload.py vendor/navalfx_card.bundle obj/shader-bake/navalfx_card.bundle`，三项 Shader 均须匹配。

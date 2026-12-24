@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEditor;
 public static class NavalFxBundle {
     public static void Build(){
-        string dir=Path.GetFullPath(Path.Combine(Application.dataPath,"../../vendor"));Directory.CreateDirectory(dir);
+        string dir=Path.GetFullPath(Path.Combine(Application.dataPath,"../../obj/shader-bake"));Directory.CreateDirectory(dir);
         AssetBundleBuild b=new AssetBundleBuild();
         b.assetBundleName="navalfx_card.bundle";
         b.assetNames=new string[]{"Assets/NavalFXCard.shader","Assets/NavalFXVolume.shader","Assets/NavalFXWater.shader"};
