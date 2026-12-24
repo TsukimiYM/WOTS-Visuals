@@ -2,6 +2,10 @@
 
 **中文** | [English](README.en.md)
 
+![WOTS-Visuals](docs/images/cover.png)
+
+*宣传封面（生成式视觉设计，非实机原图）。*
+
 《War on the Sea》画质增强插件合集，专注于调整海面观感与海战爆炸特效，不改动游戏玩法、存档结构与原版音效。
 
 > 当前版本：**0.4.0** ｜ 运行环境：*War on the Sea*（Direct3D 11 / Shader Model 5.0）· BepInEx 5.x
@@ -16,6 +20,16 @@
 - **动态海面交互**：支持舰炮齐射引发的水面气浪泡沫与贴海轻薄水雾，以及炮弹、航弹、深水炸弹落水产生的波纹与沸腾泡沫；各项效果均可在面板中独立开关。
 - **游戏内实时调节**：按 `Ctrl+F9` 呼出设置面板，支持参数保存及一键切回原版海面对比效果。
 
+#### 海面对照
+
+以下三组为 Unity 离线渲染对照，并非游戏内截图。左为原版 Ceto，右为 WotsOcean 的 Natural 预设。
+
+| 对比场景 | 原版 Ceto | WotsOcean — Natural |
+| --- | --- | --- |
+| 海况 5 · 空中俯视（白帽开启） | ![原版 海况 5 · 空中俯视（白帽开启）](docs/images/s5-aerial-vanilla.png) | ![Natural 海况 5 · 空中俯视（白帽开启）](docs/images/s5-aerial-natural.png) |
+| 海况 8 · 夜间 | ![原版 海况 8 · 夜间](docs/images/s8-night-vanilla.png) | ![Natural 海况 8 · 夜间](docs/images/s8-night-natural.png) |
+| 舰船尾迹 · 俯视 | ![原版 舰船尾迹 · 俯视](docs/images/wake-top-vanilla.png) | ![Natural 舰船尾迹 · 俯视](docs/images/wake-top-natural.png) |
+
 ### WotsCombatFX — 海战体积特效增强
 - **立体化海战特效**：以更具层次感与体积感的动画特效替换原版爆炸、烟火、水柱、水雾与炮口焰。
 - **稳定渲染与安全回退**：优化多层透明特效重叠时的显示稳定性；内置特效预算控制与资源自动释放，未接管或被预算拒绝的事件保留原版效果；个别回退取决于对应渲染路径。
@@ -23,6 +37,18 @@
 - **热键一键对比**：按 `Ctrl+Shift+F11` 可在战斗中随时开关特效替换。
 
 > **说明：** `WotsCombatFX` 的插件目录与程序集文件名为 `NavalFX`（开发期沿用的内部命名），安装时按压缩包内目录放置即可。
+
+#### 游戏内效果展示
+
+以下为实机截图，展示海面、烟火与水花效果；游戏画面中的原有内容权利归各自权利人。
+
+![开火后烟雾 · 低机位](docs/images/ingame-smoke.jpg)
+
+*开火后烟雾 · 低机位*
+
+| 炮口余焰 · 远景 | 水花与舰船尾迹 · 俯视 |
+| --- | --- |
+| ![炮口余焰 · 远景](docs/images/ingame-flash.jpg) | ![水花与舰船尾迹 · 俯视](docs/images/ingame-water.jpg) |
 
 ## 快速安装
 

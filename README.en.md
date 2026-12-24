@@ -2,6 +2,10 @@
 
 [中文](README.md) | **English**
 
+![WOTS-Visuals](docs/images/cover.png)
+
+*Promotional cover (AI-assisted artwork, not an original in-game screenshot).*
+
 A collection of visual enhancement plugins for *War on the Sea*, focused on ocean rendering and combat effects without changing gameplay, save files, or original audio.
 
 > Version: **0.4.0** ｜ Environment: *War on the Sea* (Direct3D 11 / Shader Model 5.0) · BepInEx 5.x
@@ -16,6 +20,16 @@ This repository contains two independent BepInEx plugins. You can install either
 - **Dynamic Surface Interactions**: Optional water foam and light mist from naval gunfire, plus surface ripples and boiling foam from shell, bomb, and depth charge impacts. Each effect can be toggled separately in the panel.
 - **Live Settings Panel**: Press `Ctrl+F9` to adjust parameters, save settings, or switch back to vanilla ocean for comparison.
 
+#### Ocean comparisons
+
+These three pairs are offline Unity renders, not in-game screenshots. Vanilla Ceto is on the left; WotsOcean with the Natural preset is on the right.
+
+| Scene | Vanilla Ceto | WotsOcean — Natural |
+| --- | --- | --- |
+| Sea State 5 · Aerial (whitecaps on) | ![Vanilla Sea State 5 · Aerial (whitecaps on)](docs/images/s5-aerial-vanilla.png) | ![Natural Sea State 5 · Aerial (whitecaps on)](docs/images/s5-aerial-natural.png) |
+| Sea State 8 · Night | ![Vanilla Sea State 8 · Night](docs/images/s8-night-vanilla.png) | ![Natural Sea State 8 · Night](docs/images/s8-night-natural.png) |
+| Ship Wake · Top-down | ![Vanilla Ship Wake · Top-down](docs/images/wake-top-vanilla.png) | ![Natural Ship Wake · Top-down](docs/images/wake-top-natural.png) |
+
 ### WotsCombatFX — Volumetric Combat Effects
 - **Volumetric Effects**: Replaces stock explosions, smoke, fire, water plumes, mist, and muzzle flashes with animated volumetric effects.
 - **Stability & Fallback**: Improved display stability when multiple transparent volumes overlap, with effect budgets, automatic cleanup, and native effects for unclaimed events; supported paths also fall back when a replacement cannot be submitted.
@@ -23,6 +37,18 @@ This repository contains two independent BepInEx plugins. You can install either
 - **Quick Toggle**: Press `Ctrl+Shift+F11` during combat to toggle replacement effects on or off.
 
 > **Note:** `WotsCombatFX` uses `NavalFX` for its plugin folder and assembly name (kept from internal development). Extract the archive as packaged.
+
+#### In-game screenshots
+
+Screenshots captured in-game, showing the ocean, fire, smoke and water effects. Rights to original game imagery remain with their respective owners.
+
+![Smoke after firing · Low-angle view](docs/images/ingame-smoke.jpg)
+
+*Smoke after firing · Low-angle view*
+
+| Muzzle flash · Wide view | Water splashes and wake · Top-down |
+| --- | --- |
+| ![Muzzle flash · Wide view](docs/images/ingame-flash.jpg) | ![Water splashes and wake · Top-down](docs/images/ingame-water.jpg) |
 
 ## Installation
 
