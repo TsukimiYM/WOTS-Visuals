@@ -18,7 +18,7 @@ for tier,expected in locks.items():
     for png in sorted((root/'plugin/assets').glob('*.png')):contents['assets/'+png.name]=png.read_bytes()
     actual={k:sha(contents[k]) for k in contents if k!=folder+'.dll'}
     if actual!=expected:raise ValueError('Missing, unexpected or changed artwork')
-    for n in ('LICENSE','LICENSE-EXCEPTION.md','THIRD-PARTY-NOTICES.md','ASSET-LICENSE.md'):
+    for n in ('LICENSE','LICENSE-EXCEPTION.md','THIRD-PARTY-NOTICES.md','ASSET-LICENSE.md','CETO-MIT-NOTICE.txt'):
         contents['licenses/'+n]=(repo/n).read_bytes()
     contents['INSTALL.md']=(root/'INSTALL.md').read_bytes()
     dest=display+'-'+version+('-'+tier if tier else '')+'.zip'

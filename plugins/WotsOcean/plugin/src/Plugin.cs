@@ -10,6 +10,8 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
+[assembly: AssemblyCopyright("Copyright (C) 2026 TsukimiYM")]
+
 namespace WotsOcean
 {
     [DefaultExecutionOrder(10000)]
@@ -44,6 +46,7 @@ namespace WotsOcean
         {
             try
             {
+                Logger.LogInfo("Copyright (C) 2026 TsukimiYM | License: GPL-3.0-only + Host Application Linking Exception | Source: https://github.com/TsukimiYM/WOTS-Visuals");
                 InitControls();
                 var dir = Path.GetDirectoryName(Info.Location);
                 AssetsPath = Path.Combine(dir,"assets");

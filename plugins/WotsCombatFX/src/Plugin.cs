@@ -6,6 +6,7 @@ using BepInEx.Configuration;
 using HarmonyLib;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+[assembly: AssemblyCopyright("Copyright (C) 2026 TsukimiYM")]
 [assembly:AssemblyVersion("0.4.0.0")]
 [assembly:AssemblyInformationalVersion("0.4.0")]
 namespace Tsukimi.NavalFX {
@@ -18,6 +19,7 @@ public sealed partial class Plugin:BaseUnityPlugin {
     ConfigEntry<bool> enabledCfg,prewarm,volumetricCfg,waterCfg,muzzleCfg;ConfigEntry<int> cap,tile,pixels;ConfigEntry<float> distance;
     bool paused,disabled,prewarmed;
     void Awake(){
+        Logger.LogInfo("Copyright (C) 2026 TsukimiYM | License: GPL-3.0-only + Host Application Linking Exception | Source: https://github.com/TsukimiYM/WOTS-Visuals");
         instance=this;
         enabledCfg=Config.Bind<bool>("Display","Enabled",true,"Enable WotsCombatFX effects. Ctrl+Shift+F11 temporarily toggles without saving.");
         prewarm=Config.Bind<bool>("Display","WarmOnBattle",true,"Load validated art incrementally after a battle camera exists; otherwise first event of each cold group stays native.");
