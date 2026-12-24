@@ -61,6 +61,7 @@ public static class BuildOceanV2
         }
         var build = new AssetBundleBuild { assetBundleName = FileName, assetNames = new[] { Ocean, Wave, Field, Curl, Mist } };
         string output = Path.GetFullPath(Path.Combine(Application.dataPath, "../../BuildOutput"));
+        Directory.CreateDirectory(output); // Fresh checkouts do not contain generated output directories.
         var manifest = BuildPipeline.BuildAssetBundles(output, new[] { build },
             BuildAssetBundleOptions.ChunkBasedCompression | BuildAssetBundleOptions.ForceRebuildAssetBundle |
             BuildAssetBundleOptions.StrictMode, BuildTarget.StandaloneWindows64);
