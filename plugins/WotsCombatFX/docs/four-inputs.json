@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "3c": {
+      "roll.rgba": "1d6882a9c443a007bcfe3fbebb2067ab29f7ffdf038a1c02c312b5fede914829",
+      "muzzle_large_512.nfxv": "928c453469754082fe54d1ace934aaf638c8a5ef47778fbcf182e61258de955f",
+      "muzzle_medium_512.nfxv": "dcc32446fc13ec9bcc8e928f4da57e0dc6ad55ca446ebca887a2d3e7d5cbe3a1",
+      "muzzle_small_512.nfxv": "af648fe69b934f549cccba940a39c89a5a5fc51970d8c8af615d735fb1650947"
+    },
+    "3cc": {
+      "roll.rgba": "ffc6dfec1efacc8acb4cb415c5590fa5d5d45210216f52f832b0a4e74d253572",
+      "muzzle_large_512.nfxv": "50c3ccaf00c1631227a61eebe9b8961b9a521b64023fb9aabf7eda32c381c50b",
+      "muzzle_medium_512.nfxv": "9252f47038d3c4907063ef6bcef0720537a62ea454da8c2e9fd5480ae435a884",
+      "muzzle_small_512.nfxv": "4a23b9d72b1dcb54d8b291814e9ef04d3fa8d33c145768097d92d90861942f20"
+    },
+    "3ccc": {
+      "roll.rgba": "28629c656a6893dfb2f22b85332288426aae3ffc5881613111cf1685dc5472f3",
+      "muzzle_large_512.nfxv": "6cd994d47c79da0271f2f36d955004697ec663d6d9e3967e650ae22412f1c968",
+      "muzzle_medium_512.nfxv": "da138199978170b59ba350ca5fb8619f2843810106305474c8bd0a8d80565b4a",
+      "muzzle_small_512.nfxv": "dfd16c9515e4b03a0674f41f48af33050c83a0a5bbf1ce483856966c6c1055dc"
+    }
+  },
+  "decoded_videos": {
+    "01_Kongo_1x.mp4": "b72e3b6e9985262d17e5b9659d1fdb63584102fdbf1ce501272228cb6151323f",
+    "02_Flame_to_smoke.mp4": "e7a74324a32f8c932c55827f505ec097ca913b2a00134d5fb7b1a6d37355ef37",
+    "03_Medium_Small.mp4": "0b3682b4648979dcad6be0171b3e2b094d8e8da6fa9405eebbcdf25a86ac5c52",
+    "04_Full_life.mp4": "c24de15b6224ba1d5a2a99a909336b2315cf3d86af70f29c5030434ff8106714"
+  }
+}

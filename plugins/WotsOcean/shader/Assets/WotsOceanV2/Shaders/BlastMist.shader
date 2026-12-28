@@ -29,9 +29,21 @@ Shader "WOTS/BlastMist"
 
             // Shared gun-blast globals for real-time muzzle-flash illumination on mist.
             float Wots_BlastCount;
-            float4 Wots_BlastPos[16];
-            float4 Wots_BlastDir[16];
-            float4 Wots_BlastFlash[16];
+            #if defined(SHADER_TARGET_SURFACE_ANALYSIS)
+            float4 Wots_BlastPos[1];
+            #else
+            StructuredBuffer<float4> Wots_BlastPos;
+            #endif
+            #if defined(SHADER_TARGET_SURFACE_ANALYSIS)
+            float4 Wots_BlastDir[1];
+            #else
+            StructuredBuffer<float4> Wots_BlastDir;
+            #endif
+            #if defined(SHADER_TARGET_SURFACE_ANALYSIS)
+            float4 Wots_BlastFlash[1];
+            #else
+            StructuredBuffer<float4> Wots_BlastFlash;
+            #endif
 
             // Physically-matched lighting globals pushed by OceanPlugin.
             // SunDir.w = dusk weight; SunColor.w = night weight; AmbColor.w = atlantic tint.
@@ -123,13 +135,13 @@ Shader "WOTS/BlastMist"
 
                 // Transient warm muzzle-flash illumination from active blast slots (pure amber-orange, zero lavender).
                 float3 flashIrr = 0.0;
-                int count = min(16, (int)(Wots_BlastCount + 0.5));
+                int count = (int)(Wots_BlastCount + 0.5);
                 if (count > 0)
                 {
                     float2 seaPos = i.wPos.xz + Ceto_PosOffset.xz;
                     float visGain = lerp(0.55, 1.75, night);
                     UNITY_LOOP
-                    for (int k = 0; k < 16; k++)
+                    for (int k = 0; k < count; k++)
                     {
                         if (k >= count) break;
                         float flashInt = Wots_BlastFlash[k].x;

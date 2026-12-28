@@ -45,14 +45,46 @@ float Wots_Inspect;
 float4 Wots_BlastParams;
 // Global analytical gun-blast ring buffer (set via Shader.SetGlobal*, zero extra samplers).
 float Wots_BlastCount;
-float4 Wots_BlastPos[16];
-float4 Wots_BlastDir[16];
-float4 Wots_BlastFlash[16];
-float4 Wots_BlastHullPos[16];
-float4 Wots_BlastHullDim[16];
+#if defined(SHADER_TARGET_SURFACE_ANALYSIS)
+float4 Wots_BlastPos[1];
+#else
+StructuredBuffer<float4> Wots_BlastPos;
+#endif
+#if defined(SHADER_TARGET_SURFACE_ANALYSIS)
+float4 Wots_BlastDir[1];
+#else
+StructuredBuffer<float4> Wots_BlastDir;
+#endif
+#if defined(SHADER_TARGET_SURFACE_ANALYSIS)
+float4 Wots_BlastFlash[1];
+#else
+StructuredBuffer<float4> Wots_BlastFlash;
+#endif
+#if defined(SHADER_TARGET_SURFACE_ANALYSIS)
+float4 Wots_BlastHullPos[1];
+#else
+StructuredBuffer<float4> Wots_BlastHullPos;
+#endif
+#if defined(SHADER_TARGET_SURFACE_ANALYSIS)
+float4 Wots_BlastHullDim[1];
+#else
+StructuredBuffer<float4> Wots_BlastHullDim;
+#endif
 // Global analytical ordnance water-impact ring buffer (32 slots, zero extra samplers).
 float Wots_ImpactCount;
-float4 Wots_ImpactPos[32];
-float4 Wots_ImpactData[32];
-float4 Wots_ImpactDir[32];
+#if defined(SHADER_TARGET_SURFACE_ANALYSIS)
+float4 Wots_ImpactPos[1];
+#else
+StructuredBuffer<float4> Wots_ImpactPos;
+#endif
+#if defined(SHADER_TARGET_SURFACE_ANALYSIS)
+float4 Wots_ImpactData[1];
+#else
+StructuredBuffer<float4> Wots_ImpactData;
+#endif
+#if defined(SHADER_TARGET_SURFACE_ANALYSIS)
+float4 Wots_ImpactDir[1];
+#else
+StructuredBuffer<float4> Wots_ImpactDir;
+#endif
 #endif

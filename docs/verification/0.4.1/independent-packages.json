@@ -1,0 +1,24 @@
+{
+  "version": "0.4.1",
+  "byte_identical_to_selected_candidates": true,
+  "packages": [
+    {
+      "filename": "WotsOcean-0.4.1.zip",
+      "bytes": 19192333,
+      "sha256": "87d246d6df6d4e3a3e0767c7150456a6d977f5c37eda812df706cc0516330546",
+      "entries": 14
+    },
+    {
+      "filename": "WotsCombatFX-0.4.1-HQ.zip",
+      "bytes": 294641578,
+      "sha256": "1f39204796ac3042d1f1e7bcaec6cc39d53b5add17be60ffa1b1ddd2c52f3795",
+      "entries": 81
+    },
+    {
+      "filename": "WotsCombatFX-0.4.1-Low.zip",
+      "bytes": 249973572,
+      "sha256": "0fe1b89b19ef43b089e35a486e0a05acf9951c8c5a4bde0ce31f6b67ef8f70bd",
+      "entries": 81
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+ManifestFileVersion: 0
+CRC: 2276042481
+Hashes:
+  AssetFileHash:
+    serializedVersion: 2
+    Hash: c9df0c96d4185fbc299b576f58b34f7c
+  TypeTreeHash:
+    serializedVersion: 2
+    Hash: 2305ef9f865510cff1f698b18c8e5e10
+HashAppended: 0
+ClassTypes:
+- Class: 48
+  Script: {instanceID: 0}
+- Class: 117
+  Script: {instanceID: 0}
+Assets:
+- Assets/Editor/ReleaseRoll.asset
+- Assets/Editor/NavalFXVolume.shader
+- Assets/Editor/NavalFXMuzzle.shader
+Dependencies: []

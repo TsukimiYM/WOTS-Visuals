@@ -1,0 +1,1 @@
+PASS checks=52 package_frames=944 donor_frames_rendered=0 mixed=49, D3D11, NVIDIA GeForce RTX 4060 Laptop GPU

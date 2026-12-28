@@ -4,7 +4,6 @@
 // Analytical documentary-realism ordnance water impacts (shells, bombs, rockets, depth charges).
 // Sea-space coordinates (worldXZ + Ceto_PosOffset.xz) stay invariant across FloatingOrigin rebases,
 // pause, and time compression. Uses shared WotsOcean Lace/Froth fabric with zero extra samplers.
-#define WOTS_MAX_IMPACTS 32
 
 // Pure-visual capped crater/dome + dispersive gravity-wave ring displacement (vertex stage).
 // Strictly capped (<= 65 cm); never touches CPU buoyancy or gameplay.
@@ -13,7 +12,7 @@ float EvaluateImpactDisplacement(float2 seaPos, float storm)
     #if defined(SHADER_TARGET_SURFACE_ANALYSIS)
     return (Wots_ImpactPos[0].w + seaPos.x + storm) * 0.0;
     #else
-    int count = min(WOTS_MAX_IMPACTS, (int)(Wots_ImpactCount + 0.5));
+    int count = (int)(Wots_ImpactCount + 0.5);
     if (count <= 0) return 0.0;
     float seaQuiet = 1.0 - 0.50 * storm;
     float dh = 0.0;
@@ -109,7 +108,7 @@ ImpactSurface EvaluateImpactSurface(float2 seaPos, float footprint, float storm,
     o.rough = 0.0;
     return o;
     #else
-    int count = min(WOTS_MAX_IMPACTS, (int)(Wots_ImpactCount + 0.5));
+    int count = (int)(Wots_ImpactCount + 0.5);
     if (count <= 0) return o;
 
     float seaQuiet = 1.0 - 0.46 * storm;

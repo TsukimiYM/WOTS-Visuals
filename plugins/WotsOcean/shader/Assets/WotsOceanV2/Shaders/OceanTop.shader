@@ -41,6 +41,8 @@ Shader "WOTS/OceanTopSide_TFA"
         Wots_Conditions ("Storm, night, trail weight, near ripple", Vector) = (0,0,0,.008)
         Wots_Break ("Group floor, crest floor, toe, knee", Vector) = (.14,.10,.16,.46)
         Wots_Horizon ("Twilight reflection", Color) = (0.86,0.58,0.41,1)
+        [HideInInspector] Wots_ImpactCount ("Water impacts in this view", Float) = 0
+        [HideInInspector] Wots_EventCount ("Visible surface residues", Float) = 0
         Wots_BlastParams ("Blast enable, wind speed, impact enable, reserved", Vector) = (1,0,1,0)
     }
 	SubShader
@@ -75,6 +77,7 @@ Shader "WOTS/OceanTopSide_TFA"
 		#include "./WaterImpact.cginc"
 		#include "./Vertex.cginc"
 		#include "./Refraction.cginc"
+		#include "./SurfaceEvents.cginc"
 		#include "./Waves.cginc"
 		#include "./Optics.cginc"
 		#include "./Surface.cginc"

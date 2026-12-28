@@ -30,7 +30,7 @@ public sealed partial class Plugin {
     }
     internal static void AtMuzzle(Transform placed,GameObject prefab){
         var p=instance;
-        if(!p||!p.gunTap||p.view==null||p.paused||!placed||!prefab)return;
+        if(!p||!p.gunTap||p.view==null||p.paused||p.guard.Native||!placed||!prefab)return;
         try{p.view.Fire(prefab,placed.gameObject,Time.time);}
         catch(Exception ex){
             p.gunTap=false;

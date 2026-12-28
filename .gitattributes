@@ -5,3 +5,9 @@
 *.ps1 text eol=lf
 *.shader text eol=lf
 *.cginc text eol=lf
+
+# Keep hashes of reviewed author sources, fixed Unity GUIDs and art locks byte-exact.
+plugins/WotsCombatFX/** -text
+plugins/WotsOcean/** -text
+art/** -text
+docs/verification/** -text

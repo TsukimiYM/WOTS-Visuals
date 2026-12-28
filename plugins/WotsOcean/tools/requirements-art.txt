@@ -1,0 +1,6 @@
+# Verified with CPython 3.14.0 on Windows.
+# Runtime DLL packaging uses the Python standard library only.
+# These additional libraries are required for art regeneration and proof tooling.
+numpy==2.5.5
+Pillow==13.0.0
+UnityPy==1.25.4

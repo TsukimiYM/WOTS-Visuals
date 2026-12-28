@@ -1,0 +1,14 @@
+{
+  "validated_files": 299,
+  "missing_in_expanded": [],
+  "different_in_expanded": [],
+  "source_archive_sha256": "b01e43577cd216b26e444608a7c3132fb76164bc4ab46b5caa22a3306d7754ad",
+  "source_archive": "WotsCombatFX-cache4_4-source.zip",
+  "integration_changes": {
+    "Build.ps1": "Restore checksum-locked page chunks before build (harmless to original binary and ZIP bytes).",
+    "tools/source44.py": "Export the chunk-restore tooling as part of a portable plugin source snapshot.",
+    "docs/upstream-4_4-source-manifest.sha256": "Original immutable source ZIP checksum ledger retained here as historical evidence; it is not the final repository manifest.",
+    "assets/hot44/{HQ,Low}/pages.bin": "Two verified frozen page banks stored as eight Git-tracked 32-MiB-or-smaller parts; originals restored at build.",
+    "unchanged_active_art": "All published install ZIP payloads/bytes unchanged; file SHA-256 and scope in ../independent-packages.json."
+  }
+}

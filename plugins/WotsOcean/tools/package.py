@@ -10,6 +10,12 @@ dist=root/'dist'
 def sha(b):return hashlib.sha256(b).hexdigest()
 def checked(z,name,data):
     item=zipfile.ZipInfo(folder+'/'+name,(2000,1,1,0,0,0));item.create_system=3;item.external_attr=0o100644<<16;item.compress_type=zipfile.ZIP_DEFLATED
+    # BepInEx caches plugin metadata by file time. Keep ZIPs reproducible
+    # without reusing the previous DLL's timestamp on an in-place upgrade.
+    if name==folder+'.dll':
+        from datetime import datetime,timedelta
+        stamp=datetime(2000,1,1)+timedelta(seconds=2*(1+int(sha(data)[:7],16)))
+        item.date_time=stamp.timetuple()[:6]
     z.writestr(item,data)
 locks=json.loads((root/'tools/payload-lock.json').read_text())
 for tier,expected in locks.items():

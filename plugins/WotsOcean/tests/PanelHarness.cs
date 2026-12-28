@@ -2,6 +2,27 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+namespace BepInEx {
+ public class PluginInfo{public object Instance;}
+ namespace Bootstrap {
+  static class Chainloader{public static readonly Dictionary<string,PluginInfo> PluginInfos=new Dictionary<string,PluginInfo>();}
+ }
+}
+namespace Tsukimi.NavalFX {
+ public static class MuzzleStyleApi {
+  public static int ApiVersion {get{return 2;}}
+  public static bool CanSwitch {get;set;}
+  public static int writes;
+  public static string mode="4-3a";
+  public static bool reject,fail;
+  public static string GetMode(){if(fail)throw new Exception();return mode;}
+  public static bool TrySetMode(string s){
+   if(fail)throw new Exception();
+   if(reject || !CanSwitch)return false;
+   writes++;mode=s;return true;
+  }
+ }
+}
 namespace BepInEx.Configuration {
  public class ConfigEntry<T>{ public T Value; }
  public class Memory {
@@ -17,6 +38,8 @@ namespace BepInEx.Configuration {
  }
 }
 namespace UnityEngine {
+ public enum EventType{Layout,Repaint,MouseUp}
+ public class Event {public static Event current=new Event(); public EventType type;}
  public struct Vector4 {public float x,y,z,w;public Vector4(float a,float b,float c,float d){x=a;y=b;z=c;w=d;}}
  public struct Vector2 {}
  public class Mat {public void SetVector(string s,Vector4 v){} public void SetFloat(string s,float f){}}
@@ -45,6 +68,7 @@ namespace UnityEngine {
  }
 }
 namespace WotsOcean {
+ using FX=Tsukimi.NavalFX.MuzzleStyleApi;
  static class BuildVersion{public const string Value="stub";}
  static class WakeRenderer{public static string Diagnostic(bool x){return "";}}
  partial class OceanPlugin{
@@ -66,8 +90,72 @@ namespace WotsOcean {
   void Maps(string first,string second) {
     if(seaLooks[0]!=first || seaLooks[1]!=second)throw new Exception("map "+string.Join(",",seaLooks));
   }
-  static void Main(){
+  const string FxId="com.tsukimi.wots.navalfx.v9";
+  void TestMuzzle(){
+    var entries=BepInEx.Bootstrap.Chainloader.PluginInfos;
+    var row=entries[FxId]=new BepInEx.PluginInfo{Instance=new object()};
+    Click(0,0); if(GUILayout.row!=4)throw new Exception("Old CombatFX exposed");
+    row.Instance=this;
+    Click(0,0); if(GUILayout.row!=4)throw new Exception("Not ready");
+    FX.CanSwitch=true;
+    Click(4,0); if(muzzleIndex!=0 || GUILayout.row!=5 || FX.writes!=0)throw new Exception("Default write");
+    Click(4,1); if(FX.mode!="1")throw new Exception("Cache1");
+    Click(4,2); if(FX.mode!="random")throw new Exception("Random");
+    Click(4,2); Click(4,0);
+    if(FX.mode!="4-3a" || FX.writes!=3 || Config.saves!=0 || ticks!=0)throw new Exception("Unwanted persistence or refresh");
+    FX.mode="1";FX.reject=true;Click(4,2);
+    if(muzzleIndex!=1 || FX.writes!=3)throw new Exception("Refusal");
+    FX.fail=true;Event.current.type=EventType.MouseUp;Click(4,0);
+    Event.current.type=EventType.Repaint;Click(0,0);
+    if(GUILayout.row!=5 || muzzleIndex!=1)throw new Exception("Changed IMGUI layout mid-frame");
+    Event.current.type=EventType.Layout;Click(0,0);if(GUILayout.row!=4)throw new Exception("API error");
+    FX.fail=FX.reject=false;FX.mode="unknown";Click(0,0);if(GUILayout.row!=4)throw new Exception("Unknown");
+    FX.mode="4-3a";Click(0,0);if(muzzleIndex!=0)throw new Exception("Recovery");
+    entries.Clear();Click(0,0);if(GUILayout.row!=4)throw new Exception("Unloaded");
+    Console.WriteLine("CombatFX optional panel PASS: absent/old/not ready, three modes, rejection, exception, layout, recovery, unload.");
+  }
+  // Optional test against a real NavalFX DLL. Substitute only the host registration and battle identity.
+  void TestDelivery(string path){
+    var asm=System.Reflection.Assembly.LoadFrom(path);
+    var api=asm.GetType("Tsukimi.NavalFX.MuzzleStyleApi",true);
+    var entries=BepInEx.Bootstrap.Chainloader.PluginInfos;
+    var reg=entries[FxId]=new BepInEx.PluginInfo();
+    const System.Reflection.BindingFlags hidden=System.Reflection.BindingFlags.NonPublic;
+    var field=api.GetField("policy",hidden|System.Reflection.BindingFlags.Static);
+    if((int)api.GetProperty("ApiVersion").GetValue(null,null)==1){
+        reg.Instance=System.Runtime.Serialization.FormatterServices.GetUninitializedObject(field.FieldType);
+        Click(0,0);if(GUILayout.row!=4 || canSwitch!=null)throw new Exception("Persistent API bound");
+        Console.WriteLine("Legacy persistent v1 ignored PASS");
+        return;
+    }
+    bool ocean=false;
+    object battle=new object();
+    var ctor=field.FieldType.GetConstructors(hidden|System.Reflection.BindingFlags.Instance)[0];
+    object choice=ctor.Invoke(new object[]{(Func<bool>)(()=>ocean),(Func<object>)(()=>battle),new System.Random(12)});
+    reg.Instance=choice;field.SetValue(null,choice);
+    Func<string> current=()=>(string)api.GetMethod("GetMode").Invoke(null,null);
+    Func<bool> one=()=>(bool)field.FieldType.GetMethod("ChooseOne",hidden|System.Reflection.BindingFlags.Instance).Invoke(choice,null);
+    Click(0,0);if(GUILayout.row!=4 || one())throw new Exception("Standalone");
+    ocean=true;Click(0,0);if(muzzleIndex!=0 || one())throw new Exception("Initial");
+    Click(4,1);if(!one() || current()!="1")throw new Exception("Click Cache1");
+    PanelOpen=false;Click(0,0,"Save settings");Click(0,0,"Reset sliders");
+    if(!one() || muzzleIndex!=1)throw new Exception("Panel reset affected mode");
+    Click(4,2);int n=0;for(int i=0;i<100;i++)if(one())n++;
+    if(current()!="random" || n==0 || n==100)throw new Exception("Random");
+    battle=new object();if(one() || current()!="4-3a")throw new Exception("Before panel reopen");
+    Click(0,0);if(muzzleIndex!=0)throw new Exception("New battle");
+    Click(4,2);field.FieldType.GetMethod("Reset",hidden|System.Reflection.BindingFlags.Instance).Invoke(choice,null);
+    if(current()!="4-3a")throw new Exception("Scene reset");
+    Click(4,1);battle=null;Click(0,0);
+    if(GUILayout.row!=4 || current()!="4-3a")throw new Exception("Menu");
+    battle=new object();Click(4,1);ocean=false;
+    if(one() || current()!="4-3a" || Config.saves!=1)throw new Exception("Standalone fallback");
+    Console.WriteLine("Real CombatFX v2 + DrawPanel PASS: default, Cache1, random ("+n+"/100 Cache1), save/reset sliders, new battle before UI, scene, menu, Ocean absent.");
+  }
+  static void Main(string[] args){
+    foreach(string path in args){var panel=new OceanPlugin();panel.InitControls();panel.TestDelivery(path);BepInEx.Bootstrap.Chainloader.PluginInfos.Clear();}
     var p=new OceanPlugin();p.InitControls();var cfg=p.Config;
+    p.TestMuzzle();
     p.Maps(DefaultLooks,DefaultLooks);
     p.boundBattle.currentSeaState=1;p.Click(2,1);p.Maps("BAAAAAAA",DefaultLooks);
     p.boundBattle.currentSeaState=8;p.Click(2,2);p.Maps("BAAAAAAC",DefaultLooks);
@@ -93,7 +181,7 @@ namespace WotsOcean {
     if(loaded.gunBlastEnabled || loaded.blastMistEnabled || loaded.waterImpactEnabled)throw new Exception("Saved blast/impact did not persist");
     loaded.ownsTop=false;loaded.boundBattle=null;loaded.Click(2,0);loaded.Maps("BAAAAAAC","CCCACCCC");
     loaded.Click(3,0);loaded.Maps(DefaultLooks,"CCCACCCC");
-    Console.WriteLine("Panel and memory config stubs (0.3.1): A/B/C presets, independent debug toggles, gun blast toggles, auto region, save/reload PASS.");
+    Console.WriteLine("Panel and memory config stubs: A/B/C presets, independent debug toggles, gun blast toggles, auto region, save/reload PASS.");
   }
  }
 }

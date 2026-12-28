@@ -13,6 +13,8 @@ foreach($ref in $refs){
 $fields=$h.MainModule.GetType('Ammunition').Fields
 if($refs.Name -contains 'calibre'){throw 'Extended-only static field binding'}
 if(($h.MainModule.GetType('AmmoType').Fields|Where-Object Name -eq Shell).Constant -ne 0){throw 'Unexpected AmmoType.Shell'}
+$en=$h.MainModule.GetType('AmmoType').Fields
+foreach($pair in @(@('Shell',0),@('Torpedo',1),@('Aerial_Torpedo',2),@('Depth_Charge',3),@('Aerial_Depth_Charge',4),@('Bomb',5),@('Rocket',6),@('Air_Gun',7),@('Air_Turret',8))){if(($en|Where-Object Name -eq $pair[0]).Constant -ne $pair[1]){throw 'Unexpected plume owner enum'}}
 $mode=if($fields.Name -contains 'calibre'){'optional calibre'}else{'Heavy fallback'}
 "Host direct impact mode = $mode"
 $hits=@($h.MainModule.GetType('ObjectPool').Methods|? Name -in 'Instanciate','Recycle';$h.MainModule.GetType('Ammunition').Methods|? Name -in 'CheckWaterHit','ExplodeAmmunition')|% FullName

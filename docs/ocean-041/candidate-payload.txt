@@ -1,0 +1,8 @@
+MATCH assets/wotsoceanv2/shaders/blastmist.shader
+MATCH assets/wotsoceanv2/shaders/oceantop.shader
+WakeField GPU program ac0528f1f005d147ad4fa730b97ca3b1db2a72159bf6069d3faa74141226dcec
+PASS render state and keyword variants assets/wotsoceanv2/shaders/wakefield.shader
+MATCH assets/wotsoceanv2/textures/wots_wakecurl.png
+MATCH assets/wotsoceanv2/textures/wots_wavefield.png
+5a066adda101f124b94d6ac5ee5f76950955a0e40dbeac3701528409d2a87075
+Unity 5.6.6f2 D3D11 784/784 bytes=17080569 CRC=3953676129

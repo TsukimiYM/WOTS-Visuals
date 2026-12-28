@@ -1,0 +1,37 @@
+    // Additional art proof: deliberately wider lenses for an unclipped contour,
+    // plus blank backgrounds and the complete three-grade transition.
+    static void ArtViews(bool pilot){
+        Vector3 t=(tip[0]+tip[1])*.5f;Vector3 directional=aim*Vector3.forward;
+        ship.SetActive(true);if(bench)bench.SetActive(false);withHull=true;
+        StartEvents(2,0,t,aim,true);
+        float[] yaw={77,-7,8};float[] elev={16,26,74};
+        if(quality==512){
+            for(int j=0;j<3;j++){
+                Lens(t+aim*new Vector3(0,.30f,2.8f),yaw[j],elev[j],16f,34);
+                int n=pilot?9:57;for(int i=0;i<n;i++){
+                    simNow=pilot?new float[]{0,.022f,.05f,.09f,.15f,.23f,.35f,.52f,.85f}[i]:i/60f;
+                    ImageAt("artship"+j,i);
+                }
+            }
+        }
+        ship.SetActive(false);if(bench)bench.SetActive(false);withHull=false;var sr=GameObject.Find("Projected sea").GetComponent<MeshRenderer>();
+        bool enabled=sr.enabled;var bg=cam.backgroundColor;var clear=cam.clearFlags;float was=surfaceLevel;
+        try{
+            sr.enabled=false;cam.clearFlags=CameraClearFlags.SolidColor;surfaceLevel=-1000f;
+            var c=new Vector3(0,3.7f,0);Quaternion q=Quaternion.identity;
+            for(int tier=0;tier<3;tier++){
+                float k=tier==0?1f:tier==1?.61f:.365f;
+                for(int plate=0;plate<2;plate++){
+                    cam.backgroundColor=plate==0?new Color(.075f,.105f,.135f):new Color(.67f,.72f,.76f);
+                    StartEvents(1,tier,c,q,false);
+                    Lens(c+q*new Vector3(0,.10f,2.80f)*k,73,18,14.3f*k,34);
+                    int n=pilot?9:32;
+                    float[] ages={0,.006f,.012f,.018f,.024f,.030f,.036f,.043f,.050f,.060f,.072f,.084f,.096f,.11f,.125f,.14f,.155f,.175f,.195f,.22f,.245f,.275f,.305f,.34f,.38f,.425f,.48f,.54f,.60f,.70f,.83f,1.15f};
+                    for(int i=0;i<n;i++){
+                        simNow=(pilot?new float[]{0,.012f,.035f,.065f,.11f,.18f,.26f,.41f,.85f}[i]:ages[i])*(tier==0?1f:tier==1?.80f:.64f);
+                        ImageAt("artplate"+tier+"_"+plate,i);
+                    }
+                }
+            }
+        }finally{sr.enabled=enabled;cam.backgroundColor=bg;cam.clearFlags=clear;surfaceLevel=was;ship.SetActive(true);withHull=true;}
+    }

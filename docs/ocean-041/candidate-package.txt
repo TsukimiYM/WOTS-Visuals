@@ -1,0 +1,6 @@
+PASS source files 110 changed 13
+PASS packaged manifest, test staging and unchanged art / licenses
+Diff ['WotsOcean/INSTALL.md', 'WotsOcean/MANIFEST.sha256', 'WotsOcean/WotsOcean.dll', 'WotsOcean/wots_ocean_wake.bundle']
+6cfe6da26f1d26bea5045b317f9c1c608ee81aa648e8f18b6959e4154a7166af  WotsOcean-0.4.1-source.zip
+87d246d6df6d4e3a3e0767c7150456a6d977f5c37eda812df706cc0516330546  WotsOcean-0.4.1.zip
+PASS identical ZIP rebuilt from extracted source

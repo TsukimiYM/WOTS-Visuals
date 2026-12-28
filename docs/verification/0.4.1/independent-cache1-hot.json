@@ -1,0 +1,16 @@
+{
+  "HQ": {
+    "sha256": "1f39204796ac3042d1f1e7bcaec6cc39d53b5add17be60ffa1b1ddd2c52f3795",
+    "zip_bytes": 294641578,
+    "dll": "15f47a1b6a4099ecc5c099769f4350339e2d36c99f53e055619759073ff20723",
+    "files": 81,
+    "four_family_verified": 23
+  },
+  "Low": {
+    "sha256": "0fe1b89b19ef43b089e35a486e0a05acf9951c8c5a4bde0ce31f6b67ef8f70bd",
+    "zip_bytes": 249973572,
+    "dll": "15f47a1b6a4099ecc5c099769f4350339e2d36c99f53e055619759073ff20723",
+    "files": 81,
+    "four_family_verified": 23
+  }
+}

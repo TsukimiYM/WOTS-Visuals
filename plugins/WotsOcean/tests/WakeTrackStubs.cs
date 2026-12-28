@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 namespace UnityEngine {
  public class Object {
+  public int GetInstanceID(){return GetHashCode();}
   public bool destroyed; public HideFlags hideFlags; public string name;
   public static implicit operator bool(Object o){return o!=null && !o.destroyed;}
   public static void Destroy(Object o){if(o!=null)o.destroyed=true;}
@@ -97,7 +98,9 @@ public enum UnitSubType { Submarine, Merchant, Oiler, Destroyer }
 public class UnitData { public float length=120,width=12;public UnitSubType unitSubtype=UnitSubType.Destroyer; }
 public class Unit:UnityEngine.Object { public bool isActiveAndEnabled=true; public UnitSea unitSea; public int unitID; }
 public class Trail:Ceto.AddFoamTrail { public bool isActiveAndEnabled=true; public UnityEngine.Object foamTexture=new UnityEngine.Object(); }
+public class DamageableSea:UnityEngine.Object { public UnitSea parentUnitSea; public GameObject sinkingFoam; }
 public class UnitSea:Unit {
+ public DamageableSea damageableSea;
  public UnitData unitData=new UnitData();public Transform transform=new Transform();
  public Vector3 bowwavePosition=new Vector3(0,0,6);
  public ParticleSystem propwash,bowwave;

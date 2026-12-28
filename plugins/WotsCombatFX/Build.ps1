@@ -1,6 +1,8 @@
 #Requires -Version 5.1
 [CmdletBinding()]param([string]$GameRoot=$env:WOTS_GAME_ROOT,[string]$ManagedRoot=$env:WOTS_MANAGED_ROOT,[string]$CoreRoot=$env:WOTS_BEPINEX_CORE,[string]$Python='python')
-$ErrorActionPreference='Stop'; $r=$PSScriptRoot
+$ErrorActionPreference='Stop'; $r=$PSScriptRoot;[IO.Directory]::CreateDirectory((Join-Path $r 'delivery'))|Out-Null
+& $Python -B (Join-Path $r 'tools/restore_page_chunks.py')
+if($LASTEXITCODE){throw 'Integrity check for offline hot-page chunks failed'}
 if(!$ManagedRoot){if(!$GameRoot){throw 'Set WOTS_GAME_ROOT or pass -GameRoot'};$ManagedRoot=Join-Path $GameRoot 'WarOnTheSea_Data\Managed'}
 if(!$CoreRoot){if(!$GameRoot){throw 'Set WOTS_BEPINEX_CORE or pass -CoreRoot'};$CoreRoot=Join-Path $GameRoot 'BepInEx\core'}
 $flags=@(foreach($n in 'mscorlib','System','System.Core','UnityEngine','UnityEngine.UI','Assembly-CSharp'){ $p=(Resolve-Path -LiteralPath (Join-Path $ManagedRoot "$n.dll")).Path;"/r:$p" };foreach($n in 'BepInEx','0Harmony'){ $p=(Resolve-Path -LiteralPath (Join-Path $CoreRoot "$n.dll")).Path;"/r:$p" })

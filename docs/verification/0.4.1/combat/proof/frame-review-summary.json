@@ -1,0 +1,810 @@
+{
+  "total_pairs": 1888,
+  "stages": [
+    {
+      "quality": "256",
+      "group": "2ccc",
+      "sequence": "kongo",
+      "frames": 91,
+      "mean_pair_mae": 0.0405,
+      "worst_frame_mae": 0.67023,
+      "max_pix": 150,
+      "max_995": 70.0,
+      "worst_foreground_mae": 0.78679
+    },
+    {
+      "quality": "256",
+      "group": "2ccc",
+      "sequence": "orbit",
+      "frames": 25,
+      "mean_pair_mae": 0.26261,
+      "worst_frame_mae": 0.50411,
+      "max_pix": 109,
+      "max_995": 47.0,
+      "worst_foreground_mae": 7.48404
+    },
+    {
+      "quality": "256",
+      "group": "2ccc",
+      "sequence": "side0",
+      "frames": 32,
+      "mean_pair_mae": 0.04327,
+      "worst_frame_mae": 0.40418,
+      "max_pix": 59,
+      "max_995": 31.0,
+      "worst_foreground_mae": 4.43073
+    },
+    {
+      "quality": "256",
+      "group": "2ccc",
+      "sequence": "side1",
+      "frames": 32,
+      "mean_pair_mae": 0.03039,
+      "worst_frame_mae": 0.33276,
+      "max_pix": 70,
+      "max_995": 36.0,
+      "worst_foreground_mae": 4.50167
+    },
+    {
+      "quality": "256",
+      "group": "2ccc",
+      "sequence": "side2",
+      "frames": 32,
+      "mean_pair_mae": 0.0081,
+      "worst_frame_mae": 0.12886,
+      "max_pix": 40,
+      "max_995": 14.0,
+      "worst_foreground_mae": 2.02215
+    },
+    {
+      "quality": "256",
+      "group": "2ccc",
+      "sequence": "tail0",
+      "frames": 8,
+      "mean_pair_mae": 0.0,
+      "worst_frame_mae": 0.0,
+      "max_pix": 1,
+      "max_995": 0.0,
+      "worst_foreground_mae": 1e-05
+    },
+    {
+      "quality": "256",
+      "group": "2ccc",
+      "sequence": "tail1",
+      "frames": 8,
+      "mean_pair_mae": 0.0,
+      "worst_frame_mae": 0.0,
+      "max_pix": 1,
+      "max_995": 0.0,
+      "worst_foreground_mae": 0.0
+    },
+    {
+      "quality": "256",
+      "group": "2ccc",
+      "sequence": "tail2",
+      "frames": 8,
+      "mean_pair_mae": 0.0,
+      "worst_frame_mae": 0.0,
+      "max_pix": 0,
+      "max_995": 0.0,
+      "worst_foreground_mae": 0.0
+    },
+    {
+      "quality": "256",
+      "group": "3c",
+      "sequence": "kongo",
+      "frames": 91,
+      "mean_pair_mae": 0.01285,
+      "worst_frame_mae": 0.23069,
+      "max_pix": 140,
+      "max_995": 31.0,
+      "worst_foreground_mae": 0.27081
+    },
+    {
+      "quality": "256",
+      "group": "3c",
+      "sequence": "orbit",
+      "frames": 25,
+      "mean_pair_mae": 0.24538,
+      "worst_frame_mae": 0.53021,
+      "max_pix": 129,
+      "max_995": 73.0,
+      "worst_foreground_mae": 10.64429
+    },
+    {
+      "quality": "256",
+      "group": "3c",
+      "sequence": "side0",
+      "frames": 32,
+      "mean_pair_mae": 0.01572,
+      "worst_frame_mae": 0.14561,
+      "max_pix": 59,
+      "max_995": 19.0,
+      "worst_foreground_mae": 2.09298
+    },
+    {
+      "quality": "256",
+      "group": "3c",
+      "sequence": "side1",
+      "frames": 32,
+      "mean_pair_mae": 0.01134,
+      "worst_frame_mae": 0.13904,
+      "max_pix": 67,
+      "max_995": 20.0,
+      "worst_foreground_mae": 2.58439
+    },
+    {
+      "quality": "256",
+      "group": "3c",
+      "sequence": "side2",
+      "frames": 32,
+      "mean_pair_mae": 0.002,
+      "worst_frame_mae": 0.03068,
+      "max_pix": 21,
+      "max_995": 3.0,
+      "worst_foreground_mae": 0.65958
+    },
+    {
+      "quality": "256",
+      "group": "3c",
+      "sequence": "tail0",
+      "frames": 8,
+      "mean_pair_mae": 0.0,
+      "worst_frame_mae": 0.0,
+      "max_pix": 0,
+      "max_995": 0.0,
+      "worst_foreground_mae": 0.0
+    },
+    {
+      "quality": "256",
+      "group": "3c",
+      "sequence": "tail1",
+      "frames": 8,
+      "mean_pair_mae": 0.0,
+      "worst_frame_mae": 0.0,
+      "max_pix": 0,
+      "max_995": 0.0,
+      "worst_foreground_mae": 0.0
+    },
+    {
+      "quality": "256",
+      "group": "3c",
+      "sequence": "tail2",
+      "frames": 8,
+      "mean_pair_mae": 0.0,
+      "worst_frame_mae": 0.0,
+      "max_pix": 0,
+      "max_995": 0.0,
+      "worst_foreground_mae": 0.0
+    },
+    {
+      "quality": "256",
+      "group": "3cc",
+      "sequence": "kongo",
+      "frames": 91,
+      "mean_pair_mae": 0.02289,
+      "worst_frame_mae": 0.37144,
+      "max_pix": 146,
+      "max_995": 51.0,
+      "worst_foreground_mae": 0.43604
+    },
+    {
+      "quality": "256",
+      "group": "3cc",
+      "sequence": "orbit",
+      "frames": 25,
+      "mean_pair_mae": 0.19714,
+      "worst_frame_mae": 0.35158,
+      "max_pix": 117,
+      "max_995": 46.0,
+      "worst_foreground_mae": 7.22324
+    },
+    {
+      "quality": "256",
+      "group": "3cc",
+      "sequence": "side0",
+      "frames": 32,
+      "mean_pair_mae": 0.01465,
+      "worst_frame_mae": 0.13814,
+      "max_pix": 84,
+      "max_995": 16.0,
+      "worst_foreground_mae": 1.95794
+    },
+    {
+      "quality": "256",
+      "group": "3cc",
+      "sequence": "side1",
+      "frames": 32,
+      "mean_pair_mae": 0.00844,
+      "worst_frame_mae": 0.11853,
+      "max_pix": 52,
+      "max_995": 17.0,
+      "worst_foreground_mae": 2.0949
+    },
+    {
+      "quality": "256",
+      "group": "3cc",
+      "sequence": "side2",
+      "frames": 32,
+      "mean_pair_mae": 0.00137,
+      "worst_frame_mae": 0.02158,
+      "max_pix": 10,
+      "max_995": 3.0,
+      "worst_foreground_mae": 0.43196
+    },
+    {
+      "quality": "256",
+      "group": "3cc",
+      "sequence": "tail0",
+      "frames": 8,
+      "mean_pair_mae": 0.0,
+      "worst_frame_mae": 0.0,
+      "max_pix": 0,
+      "max_995": 0.0,
+      "worst_foreground_mae": 0.0
+    },
+    {
+      "quality": "256",
+      "group": "3cc",
+      "sequence": "tail1",
+      "frames": 8,
+      "mean_pair_mae": 0.0,
+      "worst_frame_mae": 0.0,
+      "max_pix": 0,
+      "max_995": 0.0,
+      "worst_foreground_mae": 0.0
+    },
+    {
+      "quality": "256",
+      "group": "3cc",
+      "sequence": "tail2",
+      "frames": 8,
+      "mean_pair_mae": 0.0,
+      "worst_frame_mae": 0.0,
+      "max_pix": 0,
+      "max_995": 0.0,
+      "worst_foreground_mae": 0.0
+    },
+    {
+      "quality": "256",
+      "group": "3ccc",
+      "sequence": "kongo",
+      "frames": 91,
+      "mean_pair_mae": 0.01007,
+      "worst_frame_mae": 0.17867,
+      "max_pix": 148,
+      "max_995": 25.0,
+      "worst_foreground_mae": 0.20974
+    },
+    {
+      "quality": "256",
+      "group": "3ccc",
+      "sequence": "orbit",
+      "frames": 25,
+      "mean_pair_mae": 0.23696,
+      "worst_frame_mae": 0.40972,
+      "max_pix": 131,
+      "max_995": 45.0,
+      "worst_foreground_mae": 7.80011
+    },
+    {
+      "quality": "256",
+      "group": "3ccc",
+      "sequence": "side0",
+      "frames": 32,
+      "mean_pair_mae": 0.01251,
+      "worst_frame_mae": 0.10134,
+      "max_pix": 45,
+      "max_995": 13.0,
+      "worst_foreground_mae": 1.28283
+    },
+    {
+      "quality": "256",
+      "group": "3ccc",
+      "sequence": "side1",
+      "frames": 32,
+      "mean_pair_mae": 0.00921,
+      "worst_frame_mae": 0.0865,
+      "max_pix": 37,
+      "max_995": 12.0,
+      "worst_foreground_mae": 1.52429
+    },
+    {
+      "quality": "256",
+      "group": "3ccc",
+      "sequence": "side2",
+      "frames": 32,
+      "mean_pair_mae": 0.0017,
+      "worst_frame_mae": 0.01951,
+      "max_pix": 13,
+      "max_995": 2.0,
+      "worst_foreground_mae": 0.39699
+    },
+    {
+      "quality": "256",
+      "group": "3ccc",
+      "sequence": "tail0",
+      "frames": 8,
+      "mean_pair_mae": 0.0,
+      "worst_frame_mae": 0.0,
+      "max_pix": 0,
+      "max_995": 0.0,
+      "worst_foreground_mae": 0.0
+    },
+    {
+      "quality": "256",
+      "group": "3ccc",
+      "sequence": "tail1",
+      "frames": 8,
+      "mean_pair_mae": 0.0,
+      "worst_frame_mae": 0.0,
+      "max_pix": 1,
+      "max_995": 0.0,
+      "worst_foreground_mae": 0.0
+    },
+    {
+      "quality": "256",
+      "group": "3ccc",
+      "sequence": "tail2",
+      "frames": 8,
+      "mean_pair_mae": 0.0,
+      "worst_frame_mae": 0.0,
+      "max_pix": 0,
+      "max_995": 0.0,
+      "worst_foreground_mae": 0.0
+    },
+    {
+      "quality": "512",
+      "group": "2ccc",
+      "sequence": "kongo",
+      "frames": 91,
+      "mean_pair_mae": 0.0405,
+      "worst_frame_mae": 0.67023,
+      "max_pix": 150,
+      "max_995": 70.0,
+      "worst_foreground_mae": 0.78679
+    },
+    {
+      "quality": "512",
+      "group": "2ccc",
+      "sequence": "orbit",
+      "frames": 25,
+      "mean_pair_mae": 0.26261,
+      "worst_frame_mae": 0.50411,
+      "max_pix": 109,
+      "max_995": 47.0,
+      "worst_foreground_mae": 7.48404
+    },
+    {
+      "quality": "512",
+      "group": "2ccc",
+      "sequence": "side0",
+      "frames": 32,
+      "mean_pair_mae": 0.04327,
+      "worst_frame_mae": 0.40418,
+      "max_pix": 59,
+      "max_995": 31.0,
+      "worst_foreground_mae": 4.43073
+    },
+    {
+      "quality": "512",
+      "group": "2ccc",
+      "sequence": "side1",
+      "frames": 32,
+      "mean_pair_mae": 0.03039,
+      "worst_frame_mae": 0.33276,
+      "max_pix": 70,
+      "max_995": 36.0,
+      "worst_foreground_mae": 4.50167
+    },
+    {
+      "quality": "512",
+      "group": "2ccc",
+      "sequence": "side2",
+      "frames": 32,
+      "mean_pair_mae": 0.0081,
+      "worst_frame_mae": 0.12886,
+      "max_pix": 40,
+      "max_995": 14.0,
+      "worst_foreground_mae": 2.02215
+    },
+    {
+      "quality": "512",
+      "group": "2ccc",
+      "sequence": "tail0",
+      "frames": 8,
+      "mean_pair_mae": 0.0,
+      "worst_frame_mae": 0.0,
+      "max_pix": 1,
+      "max_995": 0.0,
+      "worst_foreground_mae": 1e-05
+    },
+    {
+      "quality": "512",
+      "group": "2ccc",
+      "sequence": "tail1",
+      "frames": 8,
+      "mean_pair_mae": 0.0,
+      "worst_frame_mae": 0.0,
+      "max_pix": 1,
+      "max_995": 0.0,
+      "worst_foreground_mae": 0.0
+    },
+    {
+      "quality": "512",
+      "group": "2ccc",
+      "sequence": "tail2",
+      "frames": 8,
+      "mean_pair_mae": 0.0,
+      "worst_frame_mae": 0.0,
+      "max_pix": 0,
+      "max_995": 0.0,
+      "worst_foreground_mae": 0.0
+    },
+    {
+      "quality": "512",
+      "group": "3c",
+      "sequence": "kongo",
+      "frames": 91,
+      "mean_pair_mae": 0.01285,
+      "worst_frame_mae": 0.23069,
+      "max_pix": 140,
+      "max_995": 31.0,
+      "worst_foreground_mae": 0.27081
+    },
+    {
+      "quality": "512",
+      "group": "3c",
+      "sequence": "orbit",
+      "frames": 25,
+      "mean_pair_mae": 0.24538,
+      "worst_frame_mae": 0.53021,
+      "max_pix": 129,
+      "max_995": 73.0,
+      "worst_foreground_mae": 10.64429
+    },
+    {
+      "quality": "512",
+      "group": "3c",
+      "sequence": "side0",
+      "frames": 32,
+      "mean_pair_mae": 0.01572,
+      "worst_frame_mae": 0.14561,
+      "max_pix": 59,
+      "max_995": 19.0,
+      "worst_foreground_mae": 2.09298
+    },
+    {
+      "quality": "512",
+      "group": "3c",
+      "sequence": "side1",
+      "frames": 32,
+      "mean_pair_mae": 0.01134,
+      "worst_frame_mae": 0.13904,
+      "max_pix": 67,
+      "max_995": 20.0,
+      "worst_foreground_mae": 2.58439
+    },
+    {
+      "quality": "512",
+      "group": "3c",
+      "sequence": "side2",
+      "frames": 32,
+      "mean_pair_mae": 0.002,
+      "worst_frame_mae": 0.03068,
+      "max_pix": 21,
+      "max_995": 3.0,
+      "worst_foreground_mae": 0.65958
+    },
+    {
+      "quality": "512",
+      "group": "3c",
+      "sequence": "tail0",
+      "frames": 8,
+      "mean_pair_mae": 0.0,
+      "worst_frame_mae": 0.0,
+      "max_pix": 0,
+      "max_995": 0.0,
+      "worst_foreground_mae": 0.0
+    },
+    {
+      "quality": "512",
+      "group": "3c",
+      "sequence": "tail1",
+      "frames": 8,
+      "mean_pair_mae": 0.0,
+      "worst_frame_mae": 0.0,
+      "max_pix": 0,
+      "max_995": 0.0,
+      "worst_foreground_mae": 0.0
+    },
+    {
+      "quality": "512",
+      "group": "3c",
+      "sequence": "tail2",
+      "frames": 8,
+      "mean_pair_mae": 0.0,
+      "worst_frame_mae": 0.0,
+      "max_pix": 0,
+      "max_995": 0.0,
+      "worst_foreground_mae": 0.0
+    },
+    {
+      "quality": "512",
+      "group": "3cc",
+      "sequence": "kongo",
+      "frames": 91,
+      "mean_pair_mae": 0.02289,
+      "worst_frame_mae": 0.37144,
+      "max_pix": 146,
+      "max_995": 51.0,
+      "worst_foreground_mae": 0.43604
+    },
+    {
+      "quality": "512",
+      "group": "3cc",
+      "sequence": "orbit",
+      "frames": 25,
+      "mean_pair_mae": 0.19714,
+      "worst_frame_mae": 0.35158,
+      "max_pix": 117,
+      "max_995": 46.0,
+      "worst_foreground_mae": 7.22324
+    },
+    {
+      "quality": "512",
+      "group": "3cc",
+      "sequence": "side0",
+      "frames": 32,
+      "mean_pair_mae": 0.01465,
+      "worst_frame_mae": 0.13814,
+      "max_pix": 84,
+      "max_995": 16.0,
+      "worst_foreground_mae": 1.95794
+    },
+    {
+      "quality": "512",
+      "group": "3cc",
+      "sequence": "side1",
+      "frames": 32,
+      "mean_pair_mae": 0.00844,
+      "worst_frame_mae": 0.11853,
+      "max_pix": 52,
+      "max_995": 17.0,
+      "worst_foreground_mae": 2.0949
+    },
+    {
+      "quality": "512",
+      "group": "3cc",
+      "sequence": "side2",
+      "frames": 32,
+      "mean_pair_mae": 0.00137,
+      "worst_frame_mae": 0.02158,
+      "max_pix": 10,
+      "max_995": 3.0,
+      "worst_foreground_mae": 0.43196
+    },
+    {
+      "quality": "512",
+      "group": "3cc",
+      "sequence": "tail0",
+      "frames": 8,
+      "mean_pair_mae": 0.0,
+      "worst_frame_mae": 0.0,
+      "max_pix": 0,
+      "max_995": 0.0,
+      "worst_foreground_mae": 0.0
+    },
+    {
+      "quality": "512",
+      "group": "3cc",
+      "sequence": "tail1",
+      "frames": 8,
+      "mean_pair_mae": 0.0,
+      "worst_frame_mae": 0.0,
+      "max_pix": 0,
+      "max_995": 0.0,
+      "worst_foreground_mae": 0.0
+    },
+    {
+      "quality": "512",
+      "group": "3cc",
+      "sequence": "tail2",
+      "frames": 8,
+      "mean_pair_mae": 0.0,
+      "worst_frame_mae": 0.0,
+      "max_pix": 0,
+      "max_995": 0.0,
+      "worst_foreground_mae": 0.0
+    },
+    {
+      "quality": "512",
+      "group": "3ccc",
+      "sequence": "kongo",
+      "frames": 91,
+      "mean_pair_mae": 0.01007,
+      "worst_frame_mae": 0.17867,
+      "max_pix": 148,
+      "max_995": 25.0,
+      "worst_foreground_mae": 0.20974
+    },
+    {
+      "quality": "512",
+      "group": "3ccc",
+      "sequence": "orbit",
+      "frames": 25,
+      "mean_pair_mae": 0.23696,
+      "worst_frame_mae": 0.40972,
+      "max_pix": 131,
+      "max_995": 45.0,
+      "worst_foreground_mae": 7.80011
+    },
+    {
+      "quality": "512",
+      "group": "3ccc",
+      "sequence": "side0",
+      "frames": 32,
+      "mean_pair_mae": 0.01251,
+      "worst_frame_mae": 0.10134,
+      "max_pix": 45,
+      "max_995": 13.0,
+      "worst_foreground_mae": 1.28283
+    },
+    {
+      "quality": "512",
+      "group": "3ccc",
+      "sequence": "side1",
+      "frames": 32,
+      "mean_pair_mae": 0.00921,
+      "worst_frame_mae": 0.0865,
+      "max_pix": 37,
+      "max_995": 12.0,
+      "worst_foreground_mae": 1.52429
+    },
+    {
+      "quality": "512",
+      "group": "3ccc",
+      "sequence": "side2",
+      "frames": 32,
+      "mean_pair_mae": 0.0017,
+      "worst_frame_mae": 0.01951,
+      "max_pix": 13,
+      "max_995": 2.0,
+      "worst_foreground_mae": 0.39699
+    },
+    {
+      "quality": "512",
+      "group": "3ccc",
+      "sequence": "tail0",
+      "frames": 8,
+      "mean_pair_mae": 0.0,
+      "worst_frame_mae": 0.0,
+      "max_pix": 0,
+      "max_995": 0.0,
+      "worst_foreground_mae": 0.0
+    },
+    {
+      "quality": "512",
+      "group": "3ccc",
+      "sequence": "tail1",
+      "frames": 8,
+      "mean_pair_mae": 0.0,
+      "worst_frame_mae": 0.0,
+      "max_pix": 1,
+      "max_995": 0.0,
+      "worst_foreground_mae": 0.0
+    },
+    {
+      "quality": "512",
+      "group": "3ccc",
+      "sequence": "tail2",
+      "frames": 8,
+      "mean_pair_mae": 0.0,
+      "worst_frame_mae": 0.0,
+      "max_pix": 0,
+      "max_995": 0.0,
+      "worst_foreground_mae": 0.0
+    }
+  ],
+  "videos": [
+    {
+      "file": "01_Kongo_four_styles_1x.mp4",
+      "sha256": "4c239ff4003155c6d6dcdd86faa55815b8e0ac1b63597cfe42ea9a30ef3fcb87",
+      "decoded_frames": 91,
+      "fps": 30,
+      "seconds": 3.033333,
+      "geometry": [
+        1296,
+        812
+      ],
+      "source_order": [
+        "2ccc",
+        "3c",
+        "3cc",
+        "3ccc"
+      ]
+    },
+    {
+      "file": "02_Three_sizes_fire_to_smoke_1x.mp4",
+      "sha256": "67f0b99daec28d202b8448f895b939cc326364c59c085bf36b9a3b480c569605",
+      "decoded_frames": 32,
+      "fps": 20,
+      "seconds": 1.6,
+      "geometry": [
+        1408,
+        660
+      ],
+      "source_order": [
+        "2ccc | large",
+        "3c | large",
+        "3cc | large",
+        "3ccc | large",
+        "2ccc | medium",
+        "3c | medium",
+        "3cc | medium",
+        "3ccc | medium",
+        "2ccc | small",
+        "3c | small",
+        "3cc | small",
+        "3ccc | small"
+      ]
+    },
+    {
+      "file": "03_Frozen_orbits.mp4",
+      "sha256": "bd34c0d1df382e9af8a05c1f94d7359521a485b47e9a36cd45db5c4a47e62ca2",
+      "decoded_frames": 25,
+      "fps": 12,
+      "seconds": 2.083333,
+      "geometry": [
+        1080,
+        676
+      ],
+      "source_order": [
+        "2ccc",
+        "3c",
+        "3cc",
+        "3ccc"
+      ]
+    },
+    {
+      "file": "04_Mixed_overlap_HQ_and_Low.mp4",
+      "sha256": "e17f5b20a87ecf634a8416e916073c639d8fa4293977335112ce4dc641eab81f",
+      "decoded_frames": 49,
+      "fps": 24,
+      "seconds": 2.041667,
+      "geometry": [
+        1152,
+        360
+      ],
+      "source_order": [
+        "HQ | mixed styles",
+        "Low | mixed styles"
+      ]
+    },
+    {
+      "file": "05_Artist_HQ_Low_same_frame.mp4",
+      "sha256": "41ae86ebf4900c8b9efc82828573ad14a86131e0ca41ec3d911f957428b63af5",
+      "decoded_frames": 91,
+      "fps": 30,
+      "seconds": 3.033333,
+      "geometry": [
+        1296,
+        1080
+      ],
+      "source_order": [
+        "2ccc | artist",
+        "2ccc | HQ",
+        "2ccc | Low",
+        "3c | artist",
+        "3c | HQ",
+        "3c | Low",
+        "3cc | artist",
+        "3cc | HQ",
+        "3cc | Low",
+        "3ccc | artist",
+        "3ccc | HQ",
+        "3ccc | Low"
+      ]
+    }
+  ]
+}

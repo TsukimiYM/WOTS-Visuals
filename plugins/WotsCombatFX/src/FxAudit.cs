@@ -18,20 +18,23 @@ internal sealed class FxAudit {
         case "explosionLarge":return 7;
         case "explosionVerySmall":return 8;
         case "explosionMagazine":return 9;
-        case "airHitSea":return 10;
+        case "airHitSea":return -1;
         case "landSmall":return 11;
         case "landLarge":return 12;
         case "underwaterExplosion":return 13;
         case "implosion":return 14;
         case "torpedoPlume":return 15;
         case "depthChargeSurface":return 16;
-        case "airSplashShallow":return 17;
-        case "airSplashSteep":return 18;
+        case "airSplashShallow":return -1;
+        case "airSplashSteep":return -1;
         case "flakBurst":return 19;
         case "muzzleFlashLarge":return Large;
         case "muzzleFlashMedium":return Medium;
         case "muzzleFlashSmall":return Small;
         default:return -1;}}
+    // Visual-only provenance from the game's AmmoType; every accepted host enum is verified by qa/HostChecks.ps1.
+    // 1 Torpedo / 2 Aerial_Torpedo and any unknown value keep native plume particles.
+    internal static bool OtherPlumeOrigin(int kind){switch(kind){case 0:case 3:case 4:case 5:case 6:case 7:case 8:return true;default:return false;}}
     internal const int Large=20,Medium=21,Small=22;
     internal static bool MuzzleKey(int k){return k>=Large&&k<=Small;}
     internal enum Why{None,Original,Cold,Pool,DirectCap,NoRenderer,OtherCamera,Projection,Layer,TooFar,Angle,Frustum,Blank,TooSmall,TooBig,Pixels,Material,NativeOff,DrawLimit,ClipDepth}
@@ -52,7 +55,7 @@ internal sealed class FxAudit {
     internal FxAudit(Action<string> write){log=write;for(int i=0;i<list.Length;i++)list[i]=new Count();}
     internal Count this[int k]{get{return list[k];}}
     internal static string F(float x){return x.ToString("0.###",CultureInfo.InvariantCulture);}
-    internal struct Mark{internal int Key,Id,VisualSize;internal bool Trace,Shell;internal string Origin;}
+    internal struct Mark{internal int Key,Id,VisualSize;internal bool Trace,Shell,OtherPlumeOwner;internal string Origin;}
     internal Mark New(int k,string origin,bool shell){return new Mark{Key=k,Id=++serial,Origin=origin,Shell=shell,Trace=log!=null&&samples[k]++<3};}
     internal void Log(Mark m,string text){if(m.Trace)log("FX#"+m.Id+" "+Names[m.Key]+" ["+m.Origin+"] "+text);}
     internal Mark Plan(int k,string origin,bool shell,float y){var m=New(k,origin,shell);list[k].Plan++;if(m.Trace)Log(m,"native-selected rawY="+F(y));return m;}

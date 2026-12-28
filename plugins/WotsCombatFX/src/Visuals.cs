@@ -35,7 +35,7 @@ internal sealed partial class Visuals {
         internal static readonly int DepthSlice=Shader.PropertyToID("_DepthSlice");
     }
     internal sealed class Slot {
-        internal GameObject Source;internal Mesh Mesh;internal VolumeArt Volume;
+        internal int Variant=-2; internal Cache1Library Pair;internal bool CacheOne;internal PlumeInstance Plume;internal GameObject Source;internal Mesh Mesh;internal VolumeArt Volume;
         internal MaterialPropertyBlock Params;
         internal readonly List<ParticleSystemRenderer> Native=new List<ParticleSystemRenderer>();
         internal readonly List<ParticleSystem> Smoke=new List<ParticleSystem>();
@@ -51,19 +51,16 @@ internal sealed partial class Visuals {
     }
     internal int DrawLimit { get; private set; } internal int TrackingCapacity {get{return pool.Length;}}
     internal int PeakDrawn,PeakTracked;internal long PeakFill;
-    readonly Slot[] pool;readonly Candidate[] candidates;readonly DrawCmd[] drawList;
+    Slot[] pool;Candidate[] candidates;DrawCmd[] drawList;
     struct Candidate {
         internal Slot Slot;internal int Fr,Ka,Kb,Pw,Ph,Rank;internal long Area;internal float Depth,Blend,Sec;
-        internal Vector3 UnionLo,UnionSize;internal Projection Bounds;
+        internal Vector3 UnionLo,UnionSize;internal Projection Bounds,VolumeBounds,RigBounds;
     }
     struct DrawCmd {
         internal Mesh Mesh,Drops;internal Matrix4x4 Matrix;internal Material Mat;internal float Depth;
         internal MaterialPropertyBlock Params;internal Projection Bounds;internal int Id;
-    }
-    sealed class ByPriority:System.Collections.Generic.IComparer<Candidate> {
-        internal static readonly ByPriority Instance=new ByPriority();
-        public int Compare(Candidate a,Candidate b){int i=b.Rank.CompareTo(a.Rank);if(i!=0)return i;
-            i=a.Depth.CompareTo(b.Depth);return i!=0?i:a.Slot.Event.Id.CompareTo(b.Slot.Event.Id);}
+        internal float SignalNear,SignalFar;
+        internal Candidate Rig; internal bool WithRig;
     }
     readonly Art art;readonly VolumeArt volArt;readonly Shader volShader;
     VolumeArt shell,bomb;Shader waterShader;
@@ -74,11 +71,11 @@ internal sealed partial class Visuals {
         case 0:case 1:case 2:case 3:return 0;
         case 4:return 1;
         case 5:return visualSize>0&&visualSize<=155?4:2;
-        case 6:case 10:case 12:return 2;
+        case 6:case 12:return 2;
         case 7:case 9:return 3;
         case 8:case 11:return 4;
         case 13:case 14:return 5;
-        case 15:case 16:case 17:case 18:return key-9;
+        case 15:case 16:return key-9;
         case FxAudit.Large:return Art.Large;
         case FxAudit.Medium:return Art.Medium;
         case FxAudit.Small:return Art.Small;
@@ -87,15 +84,29 @@ internal sealed partial class Visuals {
     }
     Material waterMaterial,blastMaterial;
     internal int WaterDraws,PeakWaterSteps,DropDraws;
-    const int DropLimit=6;
+    MuzzleChoice style;Cache1Library cache1;
+    internal void UseStyles(MuzzleChoice choice,Cache1Library lib){style=choice;cache1=lib;}
+    FourWarm four;HotResidency hot;internal int HotLive;internal bool IdleCameras{get{return depth==0&&overflow==0;}}
+    internal void BindBanks(FourWarm variants,HotResidency optional){four=variants;hot=optional;}
+    PlumeLibrary plumes;Func<Vector3> readWind;bool nativeOnly;
+    internal void UsePlumes(PlumeLibrary p,Func<Vector3> wind){plumes=p;readWind=wind;}
+    internal void SetNativeOnly(bool state){
+        if(nativeOnly==state)return;nativeOnly=state;if(!state){if(hot==null&&plumes!=null)plumes.SuspendCache(false);return;}
+        ResetPasses();
+        foreach(var slot in pool)if(slot!=null&&slot.Active)EndSlot(slot);
+        Audit.ClearTracked();if(hot!=null)hot.StandDown();else if(plumes!=null)plumes.SuspendCache(true);
+    }
+    void Grow(){int n=checked(pool.Length*2);Array.Resize(ref pool,n);Array.Resize(ref candidates,n);
+        Array.Resize(ref drawList,n);Array.Resize(ref groups,n);Array.Resize(ref passes,checked(n*MaxLayers));}
+
     internal void UseWater(VolumeArt shellCache,VolumeArt bombCache,Shader program){
         shell=shellCache;bomb=bombCache;waterShader=program;
     }
-    readonly int pixelCap;readonly float far;
+    
     readonly Func<Vector3,float> surfaceHeight;readonly Func<LightingState> lighting;
     internal readonly FxAudit Audit;
-    internal int Accepted,BudgetFallback,ColdFallback,Shown,Live,SuppressedNow;
-    internal int DirectSeen,DirectAccepted,DirectRendered,DirectBudget;internal string LastDirectRoute;
+    internal int Accepted,ColdFallback,Shown,Live,SuppressedNow;internal readonly int BudgetFallback=0;
+    internal int DirectSeen,DirectAccepted,DirectRendered;internal readonly int DirectBudget=0;internal string LastDirectRoute;
     const CameraEvent HookEvent=CameraEvent.AfterForwardAlpha;
     const int StackSize=16;
     readonly Camera[] stack=new Camera[StackSize];readonly bool[] allowed=new bool[StackSize];
@@ -104,14 +115,14 @@ internal sealed partial class Visuals {
     int depth,overflow;
     Mesh volCube;
     internal bool Seen(GameObject g){foreach(var s in pool)if(s!=null&&s.Active&&s.Source==g)return s.ShownOnce;return false;}
-    internal string DirectSummary(){return " retiredGunTails="+TailReclaims+" peakTracked="+PeakTracked+" peakDrawnPerCamera="+PeakDrawn+" peakCroppedPixels="+PeakFill+" water3DDraws="+WaterDraws+" peakWaterSteps="+PeakWaterSteps+" slicedVolumes="+SlicedVolumes+" peakVolumePasses="+PeakVolumePasses+Audit.Summary();}
+    internal string DirectSummary(){return " peakTracked="+PeakTracked+" peakDrawnPerCamera="+PeakDrawn+" peakCroppedPixels="+PeakFill+" water3DDraws="+WaterDraws+" peakWaterSteps="+PeakWaterSteps+" slicedVolumes="+SlicedVolumes+" peakVolumePasses="+PeakVolumePasses+" emptyPasses="+EmptyPasses+Audit.Summary();}
     internal Visuals(Art cache,int cap,int pixels,float distance,Func<Vector3,float> surface=null,Action<string> log=null)
         :this(cache,cap,pixels,distance,surface,log,null,null,null){}
     internal Visuals(Art cache,int cap,int pixels,float distance,Func<Vector3,float> surface,Action<string> log,VolumeArt vol,Shader vShader,Func<LightingState> lightFn){
         art=cache;volArt=vol;volShader=vShader;lighting=lightFn;
-        DrawLimit=Mathf.Clamp(cap,1,64);pool=new Slot[Mathf.Clamp(DrawLimit*2,48,96)];candidates=new Candidate[pool.Length];drawList=new DrawCmd[DrawLimit];
-        groups=new Group[DrawLimit];passes=new Pass[DrawLimit*MaxLayers];
-        pixelCap=pixels<=0?0:Mathf.Clamp(pixels,32,16384);far=Mathf.Clamp(distance,0,100000);surfaceHeight=surface;Audit=new FxAudit(log);
+        DrawLimit=int.MaxValue;pool=new Slot[16];candidates=new Candidate[pool.Length];drawList=new DrawCmd[pool.Length];
+        groups=new Group[pool.Length];passes=new Pass[pool.Length*MaxLayers];
+        surfaceHeight=surface;Audit=new FxAudit(log);
     }
     // Borrow Depth for this draw pass only. A changed mode (e.g. Ceto adding
     // Depth | DepthNormals in OnWillRenderObject) belongs to the other writer.
@@ -137,16 +148,19 @@ internal sealed partial class Visuals {
     }
     // Pool-only events cannot prove that a shared flash is a gun, even for a known template.
     internal void Fire(GameObject prefab,GameObject source,float now){
-        if(!prefab||!source)return;
+        if(nativeOnly||!prefab||!source)return;
         int key=FxAudit.Index(prefab.name);
         if(!FxAudit.MuzzleKey(key))return;
         var mark=Audit.Plan(key,"gun-offset",false,source.transform.position.y);
         Begin(source,now,key,mark);
     }
     internal void Spawn(GameObject prefab,GameObject source,float now,FxAudit.Mark planned=default(FxAudit.Mark)){
-        if(!prefab||!source)return;int key=FxAudit.Index(prefab.name);if(key<0)return;
+        if(nativeOnly||!prefab||!source)return;int key=FxAudit.Index(prefab.name);if(key<0)return;
         if(FxAudit.MuzzleKey(key))return;
-        Begin(source,now,key,planned.Id!=0&&planned.Key==key?planned:Audit.New(key,"pool-only",false));
+        bool matched=planned.Id!=0&&planned.Key==key;
+        // The checkout must belong to this exact non-torpedo selection. Unknown ownership fails native.
+        if(key==15&&(!matched||!planned.OtherPlumeOwner)){Recycle(source);return;}
+        Begin(source,now,key,matched?planned:Audit.New(key,"pool-only",false));
     }
     void Begin(GameObject source,float now,int key,FxAudit.Mark m){
         Audit[key].Out++;Audit.Watch(m,source);if(m.Trace)Audit.Log(m,"pool checkout rawY="+FxAudit.F(source.transform.position.y));
@@ -157,10 +171,19 @@ internal sealed partial class Visuals {
         if(muzzle&&m.Trace)Audit.Log(m,"chosen "+Art.Names[id]);
         if(direct){DirectSeen++;LastDirectRoute="native:no renderer";}
         var cache=families!=null&&id<families.Length?families[id]:(id==0?shell:id==1?bomb:id==2?volArt:null);
-        bool canUseVol=cache!=null&&!cache.Failed&&(waterArt?waterShader:volShader)!=null;
-        bool useVol=canUseVol&&cache.Ready&&art.Noise;
+        int choice=-2;Cache1Library pair=cache1;PlumeLibrary alt=plumes;bool one=false;
+        if(muzzle&&four!=null){
+            // Exactly one four-way draw at birth, outside camera/render code. Minus one is the explicitly selected hot family.
+            choice=style.ChooseVisual(hot!=null&&hot.Available);one=choice>=0;alt=hot==null?null:hot.Ready;
+            if(one)pair=four.Pairs[choice];
+        }else if(muzzle){one=style!=null&&style.ChooseOne();choice=one?0:-1;}
+        if(one){if(pair==null||pair.Rig==null||!pair.Rig.IsReady||!pair.Material){ColdFallback++;Audit.Route(m,Why.Cold);return;}
+            cache=pair.Volumes[id-10];if(cache==null||!cache.Ready){ColdFallback++;Audit.Route(m,Why.Cold);return;}}
+        if(muzzle&&!one&&(alt==null||!alt.Shader||!alt.Field)){ColdFallback++;Audit.Route(m,Why.Cold);return;}
+        bool canUseVol=one||!muzzle&&cache!=null&&!cache.Failed&&(waterArt?waterShader:volShader)!=null;
+        bool useVol=one||canUseVol&&cache.Ready&&art.Noise;
         Clip clip=null;
-        if(!useVol){
+        if(!useVol&&!muzzle){
             if(canUseVol){cache.Want();art.WarmNoise();}
             // Never show a generic legacy card as a newly supplied family.
             if(id<3)clip=art.Clips[id];
@@ -170,20 +193,8 @@ internal sealed partial class Visuals {
                 Audit.Route(m,Why.Cold);return;
             }
         }
-        // Reclaim expired seats before checkout, even if many events arrive ahead of LateUpdate.
-        // Tick polls draining systems once per update, independent of salvo size.
-        foreach(var q in pool)if(q!=null&&q.Active&&!q.Draining)AdvanceExpiry(q,now);
-        // Do not let long smoke tails fill every tracking seat during rapid fire.
-        if(muzzle){
-            int active=0;
-            foreach(var q in pool)if(q!=null&&q.Active&&q.Muzzle)active++;
-            if(active>=pool.Length/2&&!RetireOldGunTail(now)){BudgetFallback++;Audit.Route(m,Why.Pool);return;}
-        }
-        if(direct){int active=0;foreach(var q in pool)if(q!=null&&q.Active&&q.Direct&&!q.Draining)active++;
-            if(active>=Math.Min(24,Math.Max(1,DrawLimit/2))&&!ReclaimUnseen(now,true)){DirectBudget++;BudgetFallback++;LastDirectRoute="native:impact cap";Audit.Route(m,Why.DirectCap);return;}}
         int i;for(i=0;i<pool.Length;i++)if(pool[i]==null||!pool[i].Active)break;
-        if(i==pool.Length&&!muzzle&&ReclaimUnseen(now,false))for(i=0;i<pool.Length;i++)if(pool[i]==null||!pool[i].Active)break;
-        if(i==pool.Length){BudgetFallback++;if(direct){DirectBudget++;LastDirectRoute="native:pool cap";}Audit.Route(m,Why.Pool);return;}
+        if(i==pool.Length)Grow();
         var s=pool[i];if(s==null){s=new Slot();pool[i]=s;}
         var native=s.Native;
         source.GetComponentsInChildren(true,native);
@@ -192,10 +203,12 @@ internal sealed partial class Visuals {
         for(int k=0;k<native.Count;k++)if(native[k]&&native[k].enabled&&native[k].gameObject.activeInHierarchy){layer=native[k].gameObject.layer;break;}
         s.WillSeen=s.CoreSeen=s.Draining=false;s.LastCam=null;s.LastSubmit=float.NegativeInfinity;s.SubmittedMask=0;
         s.Event=m;s.CameraChanges=s.Reasons=0;s.LastReason=Why.None;s.LastPx=0;s.Direct=direct;s.Water=waterArt;s.Family=id;s.ShownOnce=false;s.Volume=useVol?cache:null;
-        if(useVol)s.Rotation=muzzle?source.transform.rotation:Quaternion.Euler(0f,key==17?source.transform.eulerAngles.y:(m.Id*137.508f)%360f,0f);
+        if(useVol||muzzle)s.Rotation=muzzle?source.transform.rotation:Quaternion.Euler(0f,key==17?source.transform.eulerAngles.y:(m.Id*137.508f)%360f,0f);
         s.Gain=key==0?.22f:key==1?.42f:key==2?.78f:key==6?1.05f:key==7?.85f:key==9?1.15f:key==10?.88f:1f;
         s.Source=source;s.Raw=source.transform.position;s.Pos=s.Raw;s.Follow=null;
-        s.Layer=layer;
+        s.Layer=layer;s.CacheOne=one;s.Pair=one?pair:null;s.Variant=choice;
+        if(muzzle&&!one){try{s.Plume=new PlumeInstance(alt,id,s.Raw,s.Rotation,layer,m.Id);HotLive++;}
+            catch(Exception){s.Source=null;s.Native.Clear();ColdFallback++;Audit.Route(m,Why.Cold);return;}}
         if(s.Hidden==null||s.Hidden.Length<native.Count)s.Hidden=new bool[native.Count];
         s.NextSurface=float.NegativeInfinity;s.Last=-1;s.Clip=clip;s.Born=now;s.Active=true;Live++;PeakTracked=Mathf.Max(PeakTracked,Live);Accepted++;Audit[key].Accepted++;if(direct){DirectAccepted++;LastDirectRoute=useVol?"eligible:3d":"eligible";}
     }
@@ -240,6 +253,7 @@ internal sealed partial class Visuals {
         return false;
     }
     bool IsPastEnd(Slot s,float now){
+        if(s.Plume!=null)return now-s.Born>=s.Plume.Lifetime;
         if(s.Volumetric)return (now-s.Born)>=s.Volume.StopSec;
         return s.Clip==null||(now-s.Born)*s.Clip.Rate>=s.Clip.Stop;
     }
@@ -259,33 +273,12 @@ internal sealed partial class Visuals {
         if(!s.CoreSeen&&s.RenderedFrame>=24&&s.RenderedFrame<=96){s.CoreSeen=true;Audit[s.Event.Key].CoreRendered++;
             if(s.Event.Trace)Audit.Log(s.Event,"coreRender "+c.name+(s.Volumetric?" [3D]":"")+" frame="+s.RenderedFrame+" projectedPx="+s.LastPx+" near/far="+FxAudit.F(c.nearClipPlane)+"/"+FxAudit.F(c.farClipPlane));}
     }
-    // Only detached, mature visual smoke may yield to a new muzzle. Native ownership,
-    // all fresh flashes and the half pool reserved for water/impacts are untouched.
-    int TailReclaims;
-    bool RetireOldGunTail(float now){
-        Slot tail=null;int bestIdle=-1;float oldest=-1f;
-        foreach(var q in pool){
-            if(q==null||!q.Active||!q.Muzzle||q.Source||q.Draining||q.Volume==null)continue;
-            float sec=now-q.Born;if(sec<1.25f)continue;
-            int idle=now-q.LastSubmit>.25f?1:0;
-            float progress=sec/q.Volume.StopSec;
-            if(idle>bestIdle||(idle==bestIdle&&progress>oldest)){tail=q;bestIdle=idle;oldest=progress;}
-        }
-        if(tail==null)return false;
-        EndSlot(tail);TailReclaims++;return true;
-    }
-    bool ReclaimUnseen(float now,bool directOnly){
-        Slot candidate=null;
-        foreach(var q in pool)if(q!=null&&q.Active&&!q.Draining&&(!directOnly||q.Direct)&&!q.ShownOnce&&now-q.Born>.5f&&
-            (q.LastReason==Why.TooFar||q.LastReason==Why.ClipDepth||q.LastReason==Why.Angle||q.LastReason==Why.Frustum||q.LastReason==Why.Layer||q.LastReason==Why.Projection))
-            if(candidate==null||q.Born<candidate.Born)candidate=q;
-        if(candidate==null)return false;EndSlot(candidate);return true;
-    }
     internal void ShiftOrigin(Vector3 delta){
         if(Live==0)return;
         foreach(var s in pool)if(s!=null&&s.Active){
+            if(s.Plume!=null)s.Plume.Shift(-delta);
             if(s.Muzzle||(s.Source==null&&s.Follow==null)){s.Raw-=delta;s.Pos-=delta;}
-            if(s.Water)s.NextSurface=float.NegativeInfinity;
+            if(s.Water||s.Muzzle)s.NextSurface=float.NegativeInfinity;
         }
     }
     internal void NativeReturn(GameObject prefab,GameObject obj){if(prefab)Audit.Returned(FxAudit.Index(prefab.name),obj);Recycle(obj);}
@@ -318,25 +311,25 @@ internal sealed partial class Visuals {
         foreach(var r in s.Native)if(r&&r.enabled&&r.gameObject.activeInHierarchy)return true;
         return false;
     }
-    void RestoreNative(Slot s){
+    void RestoreNative(Slot s){if(s.Plume!=null)s.Plume.LightForCamera(false);
         for(int k=0;k<s.Native.Count;k++)if(s.Hidden[k]){if(s.Native[k])s.Native[k].enabled=true;s.Hidden[k]=false;SuppressedNow--;}}
-    void SuppressNative(Slot s){
+    void SuppressNative(Slot s){if(s.Plume!=null)s.Plume.LightForCamera(true);
         for(int k=0;k<s.Native.Count;k++){var re=s.Native[k];if(re&&re.enabled&&!s.Hidden[k]){s.Hidden[k]=true;re.enabled=false;SuppressedNow++;}}}
     void RestoreAllNative(){if(Live==0)return;foreach(var s in pool)if(s!=null&&s.Active)RestoreNative(s);}
     void SuppressForDepth(int d){if(Live==0)return;uint bit=1u<<d;foreach(var s in pool)if(s!=null&&s.Active&&(s.SubmittedMask&bit)!=0)SuppressNative(s);}
     void ClearAllMasks(){if(Live==0)return;foreach(var s in pool)if(s!=null&&s.Active)s.SubmittedMask=0;}
-    void EndSlot(Slot s){RestoreNative(s);s.SubmittedMask=0;
+    void EndSlot(Slot s){RestoreNative(s);if(s.Plume!=null){s.Plume.Dispose();s.Plume=null;HotLive--;}s.SubmittedMask=0;
         if(!s.ShownOnce){Audit[s.Event.Key].NoView++;if(s.Event.Trace)Audit.Log(s.Event,"ended without submitting; last="+s.LastReason+" projected="+s.LastPx);}
-        s.Active=false;s.Draining=false;s.Volume=null;Live--;s.Source=null;s.Follow=null;s.Native.Clear();s.Smoke.Clear();s.Clip=null;s.LastCam=null;
+        s.Active=false;s.Draining=false;s.Pair=null;s.Variant=-2;s.Volume=null;Live--;s.Source=null;s.Follow=null;s.Native.Clear();s.Smoke.Clear();s.Clip=null;s.LastCam=null;
         if(s.Params!=null)s.Params.Clear();}
-    internal void Tick(float now){if(depth!=0||overflow!=0)ResetPasses();
+    internal void Tick(float now){if(depth!=0||overflow!=0)ResetPasses();var current=hot==null?plumes:hot.Ready;if(current!=null&&current.Effects!=null)current.Effects.Tick();
         if(Live==0)return;
         foreach(var s in pool){if(s==null||!s.Active)continue;
             AdvanceExpiry(s,now);if(!s.Active)continue;
             if(s.Source&&!s.Source.activeInHierarchy)Recycle(s.Source);
         }}
     internal void Pre(Camera cam,bool main,bool horizon,float now){
-        if(Live==0&&depth==0)return;
+        if(nativeOnly||(Live==0&&depth==0))return;
         bool player=main||horizon;
         RestoreAllNative();
         if(!player&&depth>0&&!allowed[depth-1]&&stack[depth-1]==cam)return;
@@ -368,6 +361,8 @@ internal sealed partial class Visuals {
         Vector3 dir=sd.sqrMagnitude>.001f?new Vector3(sd.x,sd.y,sd.z).normalized:new Vector3(.55f,.65f,-.52f).normalized;
         return new LightingState{SunDir=dir,SunColor=new Color(1f,.97f,.92f,1f),AmbientColor=new Color(.82f,.86f,.92f,1f)};
     }
+    internal Action<System.Collections.Generic.List<Transform>> HullRoots;
+    readonly MaterialPropertyBlock rigParams=new MaterialPropertyBlock();
     readonly Vector3[] corners=new Vector3[8];
     readonly float[] cornerZ=new float[8];
     bool ProjectBox(Camera cam,Vector3 originW,Quaternion rot,Vector3 sizeW,int width,int height,out int pw,out int ph,out Projection box){
@@ -408,22 +403,37 @@ internal sealed partial class Visuals {
     }
     void Apply(Camera cam,int depthIdx,float now,bool main){if(!cam)return;int drawn=0,n=0;
         int width=cam.pixelWidth,height=cam.pixelHeight;if(width<1||height<1)return;
-        long budget=pixelCap>0?(long)pixelCap*pixelCap:(long)width*height*3L;
+        bool gotEnvironment=false;Vector3 wind=Vector3.zero;
+        LightingState lit=default(LightingState);
+
+        Vector3 cameraPos=cam.transform.position;
+        bool projectionOK=!cam.orthographic&&!cam.stereoEnabled;
+        int layerMask=cam.cullingMask;
         uint depthBit=1u<<depthIdx;
         foreach(var s in pool){if(s==null||!s.Active)continue;
             if(s.Draining){
-                if(!cam.orthographic&&!cam.stereoEnabled&&(cam.cullingMask&(1<<s.Layer))!=0&&s.Native.Count!=0){
+                if(projectionOK&&(layerMask&(1<<s.Layer))!=0&&s.Native.Count!=0){
                     s.SubmittedMask|=depthBit;SuppressNative(s);}
                 continue;
             }
-            if(cam.orthographic||cam.stereoEnabled){Reject(s,Why.Projection,cam,0);continue;}
-            if((cam.cullingMask&(1<<s.Layer))==0){Reject(s,Why.Layer,cam,0);continue;}
+            if(!projectionOK){Reject(s,Why.Projection,cam,0);continue;}
+            if((layerMask&(1<<s.Layer))==0){Reject(s,Why.Layer,cam,0);continue;}
             if(s.Source&&!s.Source.activeInHierarchy){Reject(s,Why.NativeOff,cam,0);continue;}
-            Anchor(s,now);Vector3 delta=cam.transform.position-s.Pos;float d2=delta.sqrMagnitude;
-            if(far>0f&&d2>far*far){Reject(s,Why.TooFar,cam,0);continue;}
+            Anchor(s,now);
+            if(s.Plume!=null){
+                float age=Mathf.Max(0,now-s.Born);if(age>=s.Plume.Lifetime){Reject(s,Why.Blank,cam,0);continue;}
+                if(!NativeAvailable(s)){Reject(s,Why.NativeOff,cam,0);continue;}
+                if(!gotEnvironment){wind=readWind==null?new Vector3(1.36f,0,-3.26f):readWind();lit=ReadLighting();gotEnvironment=true;}
+                s.Plume.Sample(age,wind,lit.SunDir,MuzzleSea(s,now));
+                Transform t=s.Plume.Art.volume.transform;Vector3 size=t.lossyScale;
+                int pw,ph;Projection box;
+                if(!ProjectBox(cam,t.position-t.rotation*(size*.5f),t.rotation,size,width,height,out pw,out ph,out box)){Reject(s,Why.Frustum,cam,0);continue;}
+                candidates[n++]=new Candidate{Slot=s,Fr=(int)(age*24f),Sec=age,Pw=pw,Ph=ph,Area=(long)pw*ph,Depth=box.Center,Bounds=box};
+                continue;
+            }
             if(s.Volumetric){
                 VolumeArt cache=s.Volume;
-                if(!cache.Ready||!(s.Water?waterShader:volShader)){Reject(s,Why.Material,cam,0);continue;}
+                if(!cache.Ready||!(s.CacheOne?s.Pair.Material!=null:(s.Water?waterShader:volShader)!=null)){Reject(s,Why.Material,cam,0);continue;}
                 float sec=Mathf.Max(0f,now-s.Born);
                 if(sec>=cache.StopSec||(s.Water&&sec<cache.Frames[0].Time)){Reject(s,Why.Blank,cam,0);continue;}
                 int ka,kb;float blend;cache.Sample(sec,out ka,out kb,out blend);
@@ -431,7 +441,7 @@ internal sealed partial class Visuals {
                 var fa=cache.Frames[ka];var fb=cache.Frames[kb];
                 // A completely transparent pair must never spend budget or mask native art.
                 // Keep the last nonempty -> empty transition at its full authored duration.
-                if(s.Muzzle&&!fa.HasSignal&&!fb.HasSignal){Reject(s,Why.Blank,cam,0);continue;}
+                if(s.Muzzle&&!fa.HasSignal&&!fb.HasSignal&&(!s.CacheOne||!MuzzleFlashRig.IsActiveAt(MuzzleFlashRig.TierFromArtFamily(s.Family),sec))){Reject(s,Why.Blank,cam,0);continue;}
                 Vector3 uLo,uSize;
                 if(s.Water){
                     uLo=Vector3.Lerp(fa.Lo,fb.Lo,blend);
@@ -443,19 +453,40 @@ internal sealed partial class Visuals {
                 float scale=.1f*s.Gain;Quaternion rot=s.Rotation;
                 Vector3 originW=s.Pos+rot*(uLo*scale);
                 int pw,ph;Projection box;
-                if(!ProjectBox(cam,originW,rot,uSize*scale,width,height,out pw,out ph,out box)){
+                if(s.CacheOne&&!main&&(cam.depthTextureMode&DepthTextureMode.Depth)==0){Reject(s,Why.ClipDepth,cam,0);continue;}
+                bool volumeOnScreen=ProjectBox(cam,originW,rot,uSize*scale,width,height,out pw,out ph,out box);
+                Projection vb=box,rb=default(Projection);
+                bool rigOnScreen=false;
+                if(s.CacheOne && MuzzleFlashRig.IsActiveAt(MuzzleFlashRig.TierFromArtFamily(s.Family),sec)){
+                    var spec=MuzzleFlashRig.Presets[s.Family-10];
+                    // Bounds include the attached ribbons, lobes and their feather. Do not
+                    // infer culling from the tiny first NFV1 key or change its ray-grid box.
+                    float rigW=spec.PyroWidthM, l=spec.PyroLenM;
+                    Vector3 low=new Vector3(-rigW,-rigW,-.60f*rigW)*scale;
+                    Vector3 span=new Vector3(2*rigW,2*rigW,1.60f*l+.60f*rigW)*scale;
+                    int rw,rh;rigOnScreen=ProjectBox(cam,s.Pos+rot*low,rot,span,width,height,out rw,out rh,out rb);
+                    if(rigOnScreen){
+                        if(!volumeOnScreen)box=rb;
+                        else{
+                            box.Near=Mathf.Min(vb.Near,rb.Near);box.Far=Mathf.Max(vb.Far,rb.Far);box.Center=(box.Near+box.Far)*.5f;
+                            box.Screen=new Vector4(Mathf.Min(vb.Screen.x,rb.Screen.x),Mathf.Min(vb.Screen.y,rb.Screen.y),Mathf.Max(vb.Screen.z,rb.Screen.z),Mathf.Max(vb.Screen.w,rb.Screen.w));
+                        }
+                        pw=Mathf.CeilToInt((box.Screen.z-box.Screen.x)*width);ph=Mathf.CeilToInt((box.Screen.w-box.Screen.y)*height);
+                    }
+                }
+                if(!volumeOnScreen&&!rigOnScreen){
                     Reject(s,box.Near>=box.Far?Why.ClipDepth:Why.Frustum,cam,0);continue;
                 }
                 int px=Math.Max(pw,ph);
-                if(px<2){Reject(s,Why.TooSmall,cam,px);continue;}
-                long fill=(long)pw*ph;if(fill>budget){Reject(s,Why.TooBig,cam,px);continue;}
+                
+                long fill=(long)pw*ph;
                 if(!NativeAvailable(s)){Reject(s,Why.NativeOff,cam,px);continue;}
-                int fr=(int)(sec*24f);int phase=fr<96?2:1;
-                // Preserve existing water/blast admission. Gun flashes precede gun smoke.
-                int rank=(s.Muzzle?(sec<.25f?2:0):phase*4)+(s.LastCam==cam&&now-s.LastSubmit<=.22f?1:0);
-                candidates[n++]=new Candidate{Slot=s,Fr=fr,Ka=ka,Kb=kb,Blend=blend,Sec=sec,UnionLo=uLo,UnionSize=uSize,Pw=pw,Ph=ph,Area=fill,Depth=box.Center,Bounds=box,Rank=rank};
+                int fr=(int)(sec*24f),rank=-1;
+                if(rigOnScreen)rank=0;
+                candidates[n++]=new Candidate{Slot=s,Fr=fr,Ka=ka,Kb=kb,Blend=blend,Sec=sec,UnionLo=uLo,UnionSize=uSize,Pw=pw,Ph=ph,Area=fill,Depth=box.Center,Bounds=box,VolumeBounds=vb,RigBounds=rb,Rank=rank};
                 continue;
             }
+            Vector3 delta=cameraPos-s.Pos;float d2=delta.sqrMagnitude;
             if(d2<.001f){Reject(s,Why.TooFar,cam,0);continue;}
             // Only the optional legacy cards have a fixed-angle projection.
             if(delta.y< -1f||delta.y*delta.y>(s.Water?.90f:.88f)*d2){Reject(s,Why.Angle,cam,0);continue;}
@@ -471,39 +502,41 @@ internal sealed partial class Visuals {
             float ly=Mathf.Clamp01(Mathf.Min(ll.y,ur.y)),hy=Mathf.Clamp01(Mathf.Max(ll.y,ur.y));
             int pw2=Mathf.CeilToInt((hx-lx)*width),ph2=Mathf.CeilToInt((hy-ly)*height),px2=Math.Max(pw2,ph2);
             if(pw2<=0||ph2<=0){Reject(s,Why.Frustum,cam,0);continue;}
-            if(px2<2){Reject(s,Why.TooSmall,cam,px2);continue;}
-            long fill2=(long)pw2*ph2;if(fill2>budget){Reject(s,Why.TooBig,cam,px2);continue;}
+            
+            long fill2=(long)pw2*ph2;
             int page=fr2/32;if(!c.Mats[page]||!c.Tex[page]){Reject(s,Why.Material,cam,px2);continue;}
             if(!NativeAvailable(s)){Reject(s,Why.NativeOff,cam,px2);continue;}
-            int phase2=fr2<Math.Min(c.Stop,96)?2:1;
-            int rank2=phase2*4+(s.LastCam==cam&&now-s.LastSubmit<=.22f?1:0);
-            candidates[n++]=new Candidate{Slot=s,Fr=fr2,Pw=pw2,Ph=ph2,Area=fill2,Depth=vp.z,Rank=rank2};
+            candidates[n++]=new Candidate{Slot=s,Fr=fr2,Pw=pw2,Ph=ph2,Area=fill2,Depth=vp.z};
         }
-        if(n>1)Array.Sort(candidates,0,n,ByPriority.Instance);
+        if(n==0)return;
+        var cb=cmdBufs[depthIdx];if(cb==null){cb=new CommandBuffer();cb.name="NavalFX cache4_4";cmdBufs[depthIdx]=cb;}cb.Clear();
         // Resolve admission first. Swapping two accepted centre depths must
         // not change one column's ray density just because it was drawn last.
-        int admitted=0;long fillTotal=0;
-        for(int i=0;i<n;i++){
-            var z=candidates[i];
-            if(admitted>=DrawLimit){Reject(z.Slot,Why.DrawLimit,cam,Math.Max(z.Pw,z.Ph));continue;}
-            if(z.Area>budget-fillTotal){Reject(z.Slot,Why.Pixels,cam,Math.Max(z.Pw,z.Ph));continue;}
-            candidates[admitted++]=z;fillTotal+=z.Area;
-        }
+        long fillTotal=0;for(int j=0;j<n;j++)fillTotal+=candidates[j].Area;
         float pressure=fillTotal/Mathf.Min(1500000f,(float)width*height);
         float waterFactor=Mathf.Max(.48f,1f/Mathf.Sqrt(Mathf.Max(1f,pressure)));
-        LightingState lit=default(LightingState);Vector4 fogVec=Vector4.zero;
-        float useDepth=-1f;int drops=0;
-        for(int ci=0;ci<admitted;ci++){Candidate z=candidates[ci];Slot s=z.Slot;int pw=z.Pw,ph=z.Ph,px=Math.Max(pw,ph),fr=z.Fr;
-            if(s.Volumetric){
-                if(useDepth<0f){
-                    useDepth=VolumeDepth(cam,depthIdx,main);
-                    lit=ReadLighting();
+        bool gotFog=false;Vector4 fogVec=Vector4.zero;
+        float useDepth=-1f;
+        Vector3 depthAxis=Vector3.zero;float cameraMagnitude=0;
+        for(int ci=0;ci<n;ci++){Candidate z=candidates[ci];Slot s=z.Slot;int pw=z.Pw,ph=z.Ph,px=Math.Max(pw,ph),fr=z.Fr;
+            if(s.Plume!=null){
+                if(useDepth<0f)useDepth=VolumeDepth(cam,depthIdx,main);
+                if(hot!=null)hot.MarkSubmitted();
+                drawList[drawn]=new DrawCmd{Mesh=s.Plume.Art.Transparent?null:s.Plume.Mesh,Matrix=s.Plume.Art.volume.transform.localToWorldMatrix,Mat=s.Plume.ForDraw(z.Sec,cb),Depth=z.Depth,Bounds=z.Bounds,Id=s.Event.Id};
+            }else if(s.Volumetric){
+                if(useDepth<0f)useDepth=VolumeDepth(cam,depthIdx,main);
+                if(!gotFog){
+                    gotFog=true;
+                    if(!gotEnvironment)lit=ReadLighting();
+                    Vector4 row=cam.worldToCameraMatrix.GetRow(2);
+                    depthAxis=new Vector3(-row.x,-row.y,-row.z);
+                    cameraMagnitude=cameraPos.magnitude;
                     if(RenderSettings.fog){
                         Color fog=RenderSettings.fogColor;
                         fogVec=new Vector4(fog.r,fog.g,fog.b,RenderSettings.fogDensity);
                     }
                 }
-                EnsureVolCube();var material=SharedMaterial(s.Water);
+                EnsureVolCube();var material=s.CacheOne?s.Pair.Material:SharedMaterial(s.Water);
                 var cache=s.Volume;
                 float scale=.1f*s.Gain;Quaternion rot=s.Rotation;
                 Vector3 originW=s.Pos+rot*(z.UnionLo*scale);
@@ -512,7 +545,7 @@ internal sealed partial class Visuals {
                 var m=s.Params;m.Clear();
                 m.SetTexture(Property.FieldA,cache.Tex[z.Ka]);m.SetTexture(Property.FieldB,cache.Tex[z.Kb]);
                 m.SetVector(Property.UnionLo,z.UnionLo);m.SetVector(Property.UnionSize,z.UnionSize);
-                float steps=cache.Steps;
+                float steps=s.CacheOne?cache.Dim:cache.Steps;
                 Mesh spray=null;
                 if(s.Water){
                     // Reduce ray work gradually with size and fill pressure. Every LOD stays 3D.
@@ -522,16 +555,21 @@ internal sealed partial class Visuals {
                     steps*=waterFactor;
                     float fade=Mathf.Clamp01((cache.StopSec-z.Sec)*1.5f);
                     m.SetVector(Property.Water,new Vector4(cache==shell?1f/.556f:1f,detail,fade,1f/cache.Dim));
-                    if(px>160&&drops<DropLimit&&cache.Drops){
-                        spray=cache.Drops;drops++;DropDraws++;
+                    if(px>160&&cache.Drops){
+                        spray=cache.Drops;DropDraws++;
                         m.SetFloat(Property.DropFade,fade*Mathf.Clamp01((px-160f)/120f));
                     }
                     WaterDraws++;PeakWaterSteps=Mathf.Max(PeakWaterSteps,Mathf.CeilToInt(steps));
                 }else{
                     var fa=cache.Frames[z.Ka];var fb=cache.Frames[z.Kb];
-                    float style=s.Muzzle?Art.MuzzleStyle(s.Family):s.Family==4?.46f:s.Family==5?.60f:s.Family==3?1.25f:1f;
+                    float style=s.CacheOne?(s.Family==10?.65f:MuzzleFlashRig.Presets[(int)MuzzleFlashRig.TierFromArtFamily(s.Family)].VolBlastStyleX):s.Muzzle?Art.MuzzleStyle(s.Family):s.Family==4?.46f:s.Family==5?.60f:s.Family==3?1.25f:1f;
                     m.SetVector(Property.BlastStyle,new Vector4(style,s.Family==5?1:0,s.Event.Key==11||s.Event.Key==12?1:0,s.Event.Key==14?1:0));
                     // Keep the blast ray-grid density fixed across adjacent camera poses. Small changes in the projected budget must not re-grid the entire hot core.
+                    if(s.CacheOne){
+                        var tier=MuzzleFlashRig.TierFromArtFamily(s.Family);
+                        MuzzleFlashRig.ApplyVolumeHandoff(m,tier);
+                        m.SetVector(Cache1Library.RegId,s.Pair.Register((int)tier,z.Ka,z.Kb,z.Blend));
+                    }
                     m.SetVector(Property.LoA,fa.Lo);m.SetVector(Property.InvSizeA,fa.InvSize);
                     m.SetVector(Property.LoB,fb.Lo);m.SetVector(Property.InvSizeB,fb.InvSize);
                 }
@@ -540,6 +578,10 @@ internal sealed partial class Visuals {
                 m.SetFloat(Property.Blend,z.Blend);m.SetFloat(Property.Sec,z.Sec);m.SetFloat(Property.MeterScale,scale);
                 m.SetFloat(Property.Steps,steps);m.SetFloat(Property.UseDepth,useDepth);
                 drawList[drawn]=new DrawCmd{Mesh=volCube,Drops=spray,Matrix=Matrix4x4.TRS(originW,rot,z.UnionSize*scale),Mat=material,Params=m,Depth=z.Depth,Bounds=z.Bounds,Id=s.Event.Id};
+                if(!s.Water)SignalDepth(ref drawList[drawn],z,scale,steps,depthAxis,cameraMagnitude,n>1);
+                // Pack only live rig overlays in the already consumed prefix.
+                if(s.CacheOne&&z.Rank>=0){drawList[drawn].WithRig=true;drawList[drawn].Rig=z;}
+                if(s.CacheOne && z.VolumeBounds.Far<=z.VolumeBounds.Near)drawList[drawn].Mesh=null;
             }else{
                 var c=s.Clip;var b=c.Bounds[fr];int page=fr/32;EnsureMesh(s);
                 if(fr!=s.Last){
@@ -560,13 +602,22 @@ internal sealed partial class Visuals {
             s.LastReason=Why.None;s.LastPx=px;s.LastCam=cam;s.LastSubmit=now;
         }
         if(drawn>0){
-            var cb=cmdBufs[depthIdx];
-            if(cb==null){cb=new CommandBuffer();cb.name="NavalFX V12C1";cmdBufs[depthIdx]=cb;}
-            cb.Clear();
-            Submit(cb,drawn);
+            Submit(cb,drawn,cam,now,lit,fogVec);
+
             cam.AddCommandBuffer(HookEvent,cb);cmdOwners[depthIdx]=cam;
         }
         PeakDrawn=Mathf.Max(PeakDrawn,drawn);if(fillTotal>PeakFill)PeakFill=fillTotal;Array.Clear(candidates,0,n);Array.Clear(drawList,0,drawn);}
+    float MuzzleSea(Slot s,float now){
+        if(s.NextSurface!=now||s.SampleX!=s.Pos.x||s.SampleZ!=s.Pos.z){
+            s.Surface=surfaceHeight==null?0:surfaceHeight(s.Pos);
+            s.NextSurface=now;s.SampleX=s.Pos.x;s.SampleZ=s.Pos.z;
+        }
+        return s.Surface;
+    }
+    void RecordRig(CommandBuffer b,DrawCmd item,Camera cam,float now,LightingState lit,Vector4 fog,Vector4 layer,bool hull) {
+        var d=item.Rig; var s=d.Slot;var r=s.Pair.Rig;r.Receivers.Roots=HullRoots;
+        r.RecordLayer(b,MuzzleFlashRig.TierFromArtFamily(s.Family),s.Pos,s.Rotation,d.Sec,s.Gain,MuzzleSea(s,now),lit.SunColor,lit.AmbientColor,fog,cam,rigParams,layer,hull);
+    }
     internal void Close(){ResetPasses();
         for(int k=0;k<cmdBufs.Length;k++)if(cmdBufs[k]!=null){cmdBufs[k].Release();cmdBufs[k]=null;}
         foreach(var s in pool)if(s!=null){if(s.Active)EndSlot(s);if(s.Mesh)FxResources.Release(s.Mesh);s.Mesh=null;s.Params=null;}

@@ -1,0 +1,411 @@
+{
+  "baseline": "61e6225e760ef277e246535ce5fcc941c97af2db3d1a70e79ae62d62b5ade8b0",
+  "after": "1f39204796ac3042d1f1e7bcaec6cc39d53b5add17be60ffa1b1ddd2c52f3795",
+  "files": [
+    {
+      "path": "BepInEx/plugins/NavalFX/Art/512/Bomb/00.bc3",
+      "before": "38ab4a2fff63cd9fd4f2cffff716c978f0b5fa9fb03b97c3f60f9181f8f7af9e",
+      "after": "38ab4a2fff63cd9fd4f2cffff716c978f0b5fa9fb03b97c3f60f9181f8f7af9e"
+    },
+    {
+      "path": "BepInEx/plugins/NavalFX/Art/512/Bomb/01.bc3",
+      "before": "544030e4fea6051885993e47730627e54a0636ef405cb6e767d8769d5a94d4ac",
+      "after": "544030e4fea6051885993e47730627e54a0636ef405cb6e767d8769d5a94d4ac"
+    },
+    {
+      "path": "BepInEx/plugins/NavalFX/Art/512/Bomb/02.bc3",
+      "before": "8366f5232efff000c90b58e07dcb0d3fe7011dbb7cb7a6337e8a02d1d59d6b66",
+      "after": "8366f5232efff000c90b58e07dcb0d3fe7011dbb7cb7a6337e8a02d1d59d6b66"
+    },
+    {
+      "path": "BepInEx/plugins/NavalFX/Art/512/Bomb/03.bc3",
+      "before": "f55baabc50e9225b65e1192234832ecafaa470f45f88e8aa2e5c8982f2d4ddef",
+      "after": "f55baabc50e9225b65e1192234832ecafaa470f45f88e8aa2e5c8982f2d4ddef"
+    },
+    {
+      "path": "BepInEx/plugins/NavalFX/Art/512/Bomb/04.bc3",
+      "before": "505290a93534d1e1a2e3babe3fd26663df8ceb25ae1f9897b2173d2843b37cc5",
+      "after": "505290a93534d1e1a2e3babe3fd26663df8ceb25ae1f9897b2173d2843b37cc5"
+    },
+    {
+      "path": "BepInEx/plugins/NavalFX/Art/512/Bomb/05.bc3",
+      "before": "37cae1515e0bbbb039fb6c92e24be46a4859f55395dbde3f6bd29100542251c6",
+      "after": "37cae1515e0bbbb039fb6c92e24be46a4859f55395dbde3f6bd29100542251c6"
+    },
+    {
+      "path": "BepInEx/plugins/NavalFX/Art/512/Bomb/06.bc3",
+      "before": "b836cb5e02ec0101da507af4a4c58a29ef3a8d2ab0864be29858ec71fb706241",
+      "after": "b836cb5e02ec0101da507af4a4c58a29ef3a8d2ab0864be29858ec71fb706241"
+    },
+    {
+      "path": "BepInEx/plugins/NavalFX/Art/512/Bomb/07.bc3",
+      "before": "8d6c9f8f4f8532037a1039e86b27b8d48796525194d571c983df9783577abcb2",
+      "after": "8d6c9f8f4f8532037a1039e86b27b8d48796525194d571c983df9783577abcb2"
+    },
+    {
+      "path": "BepInEx/plugins/NavalFX/Art/512/Bomb/08.bc3",
+      "before": "69388c151dad7237a9b47d53c8e685b63aa0cae918d81c3f1f40725223575591",
+      "after": "69388c151dad7237a9b47d53c8e685b63aa0cae918d81c3f1f40725223575591"
+    },
+    {
+      "path": "BepInEx/plugins/NavalFX/Art/512/Bomb/bounds.nfx",
+      "before": "37601a44aa9a21c839fd9ef088f2effb642cc2882b27f2c3feb1e00b4cfaf43d",
+      "after": "37601a44aa9a21c839fd9ef088f2effb642cc2882b27f2c3feb1e00b4cfaf43d"
+    },
+    {
+      "path": "BepInEx/plugins/NavalFX/Art/512/Bomb/layout.nfx",
+      "before": "2fb78f6ef786c7122d8a68b91b53b37f3f8d10894065add2a22bce947c61d832",
+      "after": "2fb78f6ef786c7122d8a68b91b53b37f3f8d10894065add2a22bce947c61d832"
+    },
+    {
+      "path": "BepInEx/plugins/NavalFX/Art/512/BombVol/drops.nfxd",
+      "before": "93940854c81d29b67a9a0bcb7e474e75a9f405fb72b75ed171287ecd5004ddd5",
+      "after": "93940854c81d29b67a9a0bcb7e474e75a9f405fb72b75ed171287ecd5004ddd5"
+    },
+    {
+      "path": "BepInEx/plugins/NavalFX/Art/512/BombVol/volume.nfxv",
+      "before": "0b91203daae0381438d568e37875c57e27435daf15ef0e49b409bd0de4c4c0ae",
+      "after": "0b91203daae0381438d568e37875c57e27435daf15ef0e49b409bd0de4c4c0ae"
+    },
+    {
+      "path": "BepInEx/plugins/NavalFX/Art/512/DepthChargeVol/drops.nfxd",
+      "before": "4f424113812e0bdd4c3f2c5042dc1de8361ef94ff15996ccce70899d49cefb5b",
+      "after": "4f424113812e0bdd4c3f2c5042dc1de8361ef94ff15996ccce70899d49cefb5b"
+    },
+    {
+      "path": "BepInEx/plugins/NavalFX/Art/512/DepthChargeVol/volume.nfxv",
+      "before": "a930ad5ae30ef85e2b404385820ec3aab881485d336ef4e22fe38bd80cc35bbe",
+      "after": "a930ad5ae30ef85e2b404385820ec3aab881485d336ef4e22fe38bd80cc35bbe"
+    },
+    {
+      "path": "BepInEx/plugins/NavalFX/Art/512/Heavy/00.bc3",
+      "before": "3e42f7ee3fcc5e44fc7c918d86ad8933ff231cd6b63077047865fc65051a96b5",
+      "after": "3e42f7ee3fcc5e44fc7c918d86ad8933ff231cd6b63077047865fc65051a96b5"
+    },
+    {
+      "path": "BepInEx/plugins/NavalFX/Art/512/Heavy/01.bc3",
+      "before": "eea870ddbba35dced05d8d95b1a0d9ac89e48f898da4e83aa7242ee33ed64162",
+      "after": "eea870ddbba35dced05d8d95b1a0d9ac89e48f898da4e83aa7242ee33ed64162"
+    },
+    {
+      "path": "BepInEx/plugins/NavalFX/Art/512/Heavy/02.bc3",
+      "before": "58be0abdbc8c203deb24e92c472c62bda25a1b3e9c26805d0a2d0433a652bbe3",
+      "after": "58be0abdbc8c203deb24e92c472c62bda25a1b3e9c26805d0a2d0433a652bbe3"
+    },
+    {
+      "path": "BepInEx/plugins/NavalFX/Art/512/Heavy/03.bc3",
+      "before": "393e3abff6a73722e0bff48b23c9ef40b3fc4557db29a7e0e7f62abf8cfc442c",
+      "after": "393e3abff6a73722e0bff48b23c9ef40b3fc4557db29a7e0e7f62abf8cfc442c"
+    },
+    {
+      "path": "BepInEx/plugins/NavalFX/Art/512/Heavy/04.bc3",
+      "before": "9f196a7596493c448334074706a766e19716e2586e7b1e48fb3d916e95afd4f8",
+      "after": "9f196a7596493c448334074706a766e19716e2586e7b1e48fb3d916e95afd4f8"
+    },
+    {
+      "path": "BepInEx/plugins/NavalFX/Art/512/Heavy/05.bc3",
+      "before": "014a2ba8f23c504e753461205cb9d44fcc0f94ab76926709f43ed6f9c7f62eea",
+      "after": "014a2ba8f23c504e753461205cb9d44fcc0f94ab76926709f43ed6f9c7f62eea"
+    },
+    {
+      "path": "BepInEx/plugins/NavalFX/Art/512/Heavy/06.bc3",
+      "before": "8adec674b05413539c6ba4a7a0e094d54adb9cd923ea26dee029fd818a3849f0",
+      "after": "8adec674b05413539c6ba4a7a0e094d54adb9cd923ea26dee029fd818a3849f0"
+    },
+    {
+      "path": "BepInEx/plugins/NavalFX/Art/512/Heavy/07.bc3",
+      "before": "37a4f69447b785ea6fc6e64013a9c543a70e827f9e1208b1cfb2ea6a489855df",
+      "after": "37a4f69447b785ea6fc6e64013a9c543a70e827f9e1208b1cfb2ea6a489855df"
+    },
+    {
+      "path": "BepInEx/plugins/NavalFX/Art/512/Heavy/08.bc3",
+      "before": "c1e104f184f3da7aa8234b61a5036e38cb1c614599e3e29bd15328e4e5cf10ef",
+      "after": "c1e104f184f3da7aa8234b61a5036e38cb1c614599e3e29bd15328e4e5cf10ef"
+    },
+    {
+      "path": "BepInEx/plugins/NavalFX/Art/512/Heavy/bounds.nfx",
+      "before": "3468f56ee2420afe8dc5659843e5f137105cde6e8d1de522d3ecd0dfdfb1c832",
+      "after": "3468f56ee2420afe8dc5659843e5f137105cde6e8d1de522d3ecd0dfdfb1c832"
+    },
+    {
+      "path": "BepInEx/plugins/NavalFX/Art/512/Heavy/layout.nfx",
+      "before": "49b94cd1a20790fdc00d43d2b8ffa365718bce9a0b5f82bddc39e072274719c5",
+      "after": "49b94cd1a20790fdc00d43d2b8ffa365718bce9a0b5f82bddc39e072274719c5"
+    },
+    {
+      "path": "BepInEx/plugins/NavalFX/Art/512/HeavyVol/volume.nfxv",
+      "before": "d48322f233ab517d0540341057deed3bfe533a3dd74b7c451a66a08b3941c372",
+      "after": "d48322f233ab517d0540341057deed3bfe533a3dd74b7c451a66a08b3941c372"
+    },
+    {
+      "path": "BepInEx/plugins/NavalFX/Art/512/MagVol/volume.nfxv",
+      "before": "f5eb113a346e29903733159a216f0b620f22c55f0e65bda2573f1a9c06afcc2d",
+      "after": "f5eb113a346e29903733159a216f0b620f22c55f0e65bda2573f1a9c06afcc2d"
+    },
+    {
+      "path": "BepInEx/plugins/NavalFX/Art/512/Shell/00.bc3",
+      "before": "f04ccb96417e744a729177d457b5168a9d95e5096e03eaf191aa478a86858cb0",
+      "after": "f04ccb96417e744a729177d457b5168a9d95e5096e03eaf191aa478a86858cb0"
+    },
+    {
+      "path": "BepInEx/plugins/NavalFX/Art/512/Shell/01.bc3",
+      "before": "213e2b3a131104d214957a2fd52f5c098f79d7c50077392a61cfa4e2faaa74a6",
+      "after": "213e2b3a131104d214957a2fd52f5c098f79d7c50077392a61cfa4e2faaa74a6"
+    },
+    {
+      "path": "BepInEx/plugins/NavalFX/Art/512/Shell/02.bc3",
+      "before": "f171801fd2b2499fa3b1dd4304ea51767f9628b956c101b44667f345f59b3c2f",
+      "after": "f171801fd2b2499fa3b1dd4304ea51767f9628b956c101b44667f345f59b3c2f"
+    },
+    {
+      "path": "BepInEx/plugins/NavalFX/Art/512/Shell/03.bc3",
+      "before": "fd9fc275d733b144de4e56dc794afa4ed0a603bd9f1d13a7a18e8da937a72381",
+      "after": "fd9fc275d733b144de4e56dc794afa4ed0a603bd9f1d13a7a18e8da937a72381"
+    },
+    {
+      "path": "BepInEx/plugins/NavalFX/Art/512/Shell/04.bc3",
+      "before": "bbb37fa2e3d38a6ab9a7f3ba9230c4a16930b82e1a79d6de2a5b3d75f567f84b",
+      "after": "bbb37fa2e3d38a6ab9a7f3ba9230c4a16930b82e1a79d6de2a5b3d75f567f84b"
+    },
+    {
+      "path": "BepInEx/plugins/NavalFX/Art/512/Shell/05.bc3",
+      "before": "15d667c5c14a8b7337df3a11829729797b15738e70931c9f8b1a0a1c8382e7ff",
+      "after": "15d667c5c14a8b7337df3a11829729797b15738e70931c9f8b1a0a1c8382e7ff"
+    },
+    {
+      "path": "BepInEx/plugins/NavalFX/Art/512/Shell/06.bc3",
+      "before": "91111fb9d6259f2d2d541bef78bd41eb31d1bce730d3d4407cae84faac857a33",
+      "after": "91111fb9d6259f2d2d541bef78bd41eb31d1bce730d3d4407cae84faac857a33"
+    },
+    {
+      "path": "BepInEx/plugins/NavalFX/Art/512/Shell/bounds.nfx",
+      "before": "6ef78e2e197786d56a21939c7218b2a9e68421b3096603121827b60be15080f0",
+      "after": "6ef78e2e197786d56a21939c7218b2a9e68421b3096603121827b60be15080f0"
+    },
+    {
+      "path": "BepInEx/plugins/NavalFX/Art/512/Shell/layout.nfx",
+      "before": "323105b9661a16919db675fb06f38a19d8cb60787a167dcc1e31cf7dca492658",
+      "after": "323105b9661a16919db675fb06f38a19d8cb60787a167dcc1e31cf7dca492658"
+    },
+    {
+      "path": "BepInEx/plugins/NavalFX/Art/512/ShellVol/drops.nfxd",
+      "before": "e82387a53fb5867ae38e7cd62fd749bad9533f6980a8c00ae6ef68491f7a3928",
+      "after": "e82387a53fb5867ae38e7cd62fd749bad9533f6980a8c00ae6ef68491f7a3928"
+    },
+    {
+      "path": "BepInEx/plugins/NavalFX/Art/512/ShellVol/volume.nfxv",
+      "before": "c9d958e3f16f704474636b14652b15d1854174006a1945ab12c072727259f5bf",
+      "after": "c9d958e3f16f704474636b14652b15d1854174006a1945ab12c072727259f5bf"
+    },
+    {
+      "path": "BepInEx/plugins/NavalFX/Art/512/SmallVol/volume.nfxv",
+      "before": "3c06c61a4dbe23ea26cf55f60f40d20aa1baf818025ed0cf73457864af0c0575",
+      "after": "3c06c61a4dbe23ea26cf55f60f40d20aa1baf818025ed0cf73457864af0c0575"
+    },
+    {
+      "path": "BepInEx/plugins/NavalFX/Art/512/SubVol/volume.nfxv",
+      "before": "1c262c9ca8ef484fecc9fdc82fe6df148fa938c67d334f50d9f5ca69b9f419c3",
+      "after": "1c262c9ca8ef484fecc9fdc82fe6df148fa938c67d334f50d9f5ca69b9f419c3"
+    },
+    {
+      "path": "BepInEx/plugins/NavalFX/Art/512/TorpedoVol/drops.nfxd",
+      "before": "fafd7e2e1b7cedba5122cd6b1092f6d25d878a41209197ad656d1552ab693922",
+      "after": "fafd7e2e1b7cedba5122cd6b1092f6d25d878a41209197ad656d1552ab693922"
+    },
+    {
+      "path": "BepInEx/plugins/NavalFX/Art/512/TorpedoVol/volume.nfxv",
+      "before": "b5cd835ac6d6799e22ab7f6b895a3dba9a8044f52100f7ecee61451aa906cde9",
+      "after": "b5cd835ac6d6799e22ab7f6b895a3dba9a8044f52100f7ecee61451aa906cde9"
+    },
+    {
+      "path": "BepInEx/plugins/NavalFX/Cache1/512/Four/3c/muzzle_large_512.nfxv",
+      "before": "ABSENT",
+      "after": "928c453469754082fe54d1ace934aaf638c8a5ef47778fbcf182e61258de955f"
+    },
+    {
+      "path": "BepInEx/plugins/NavalFX/Cache1/512/Four/3c/muzzle_medium_512.nfxv",
+      "before": "ABSENT",
+      "after": "dcc32446fc13ec9bcc8e928f4da57e0dc6ad55ca446ebca887a2d3e7d5cbe3a1"
+    },
+    {
+      "path": "BepInEx/plugins/NavalFX/Cache1/512/Four/3c/muzzle_small_512.nfxv",
+      "before": "ABSENT",
+      "after": "af648fe69b934f549cccba940a39c89a5a5fc51970d8c8af615d735fb1650947"
+    },
+    {
+      "path": "BepInEx/plugins/NavalFX/Cache1/512/Four/3cc/muzzle_large_512.nfxv",
+      "before": "ABSENT",
+      "after": "50c3ccaf00c1631227a61eebe9b8961b9a521b64023fb9aabf7eda32c381c50b"
+    },
+    {
+      "path": "BepInEx/plugins/NavalFX/Cache1/512/Four/3cc/muzzle_medium_512.nfxv",
+      "before": "ABSENT",
+      "after": "9252f47038d3c4907063ef6bcef0720537a62ea454da8c2e9fd5480ae435a884"
+    },
+    {
+      "path": "BepInEx/plugins/NavalFX/Cache1/512/Four/3cc/muzzle_small_512.nfxv",
+      "before": "ABSENT",
+      "after": "4a23b9d72b1dcb54d8b291814e9ef04d3fa8d33c145768097d92d90861942f20"
+    },
+    {
+      "path": "BepInEx/plugins/NavalFX/Cache1/512/Four/3ccc/muzzle_large_512.nfxv",
+      "before": "ABSENT",
+      "after": "6cd994d47c79da0271f2f36d955004697ec663d6d9e3967e650ae22412f1c968"
+    },
+    {
+      "path": "BepInEx/plugins/NavalFX/Cache1/512/Four/3ccc/muzzle_medium_512.nfxv",
+      "before": "ABSENT",
+      "after": "da138199978170b59ba350ca5fb8619f2843810106305474c8bd0a8d80565b4a"
+    },
+    {
+      "path": "BepInEx/plugins/NavalFX/Cache1/512/Four/3ccc/muzzle_small_512.nfxv",
+      "before": "ABSENT",
+      "after": "dfd16c9515e4b03a0674f41f48af33050c83a0a5bbf1ce483856966c6c1055dc"
+    },
+    {
+      "path": "BepInEx/plugins/NavalFX/Cache1/512/Four/fire-3c.bundle",
+      "before": "ABSENT",
+      "after": "1006683e5b3a60321d8bbffc6d69ca22d3421d953c90510845fcf445aa8d8130"
+    },
+    {
+      "path": "BepInEx/plugins/NavalFX/Cache1/512/Four/fire-3cc.bundle",
+      "before": "ABSENT",
+      "after": "8c11207e17102b6f69dd51d9a25f0e725724287153a01b06d6b28e7070caf638"
+    },
+    {
+      "path": "BepInEx/plugins/NavalFX/Cache1/512/Four/fire-3ccc.bundle",
+      "before": "ABSENT",
+      "after": "f90979446ddf62c2985df226f7d52d8ffcbbaa85da919247e8cd8e89c8909887"
+    },
+    {
+      "path": "BepInEx/plugins/NavalFX/Cache1/512/Four/four-shaders.bundle",
+      "before": "ABSENT",
+      "after": "0088f1e1081e96cb87fc21ff14171e7879bd599112641a1526f7ec728cae992e"
+    },
+    {
+      "path": "BepInEx/plugins/NavalFX/Cache1/512/Four/registration.json",
+      "before": "ABSENT",
+      "after": "de7e628ff09367ee21ea98d9809256bc43cbd98d6ddb4afb333fef75760351b1"
+    },
+    {
+      "path": "BepInEx/plugins/NavalFX/Cache1/512/muzzle_jet_512.bc3",
+      "before": "45a7e43a0ffb0d9fd7cb0eab73734efed1fe21095d7ae0c1edcf7fb0d7ba7b9b",
+      "after": "45a7e43a0ffb0d9fd7cb0eab73734efed1fe21095d7ae0c1edcf7fb0d7ba7b9b"
+    },
+    {
+      "path": "BepInEx/plugins/NavalFX/Cache1/512/muzzle_large_512.nfxd",
+      "before": "6a09f5bc7a24ab3659575cd3d476e6929a19b6a501fc9ce0f077c88dafdb9731",
+      "after": "6a09f5bc7a24ab3659575cd3d476e6929a19b6a501fc9ce0f077c88dafdb9731"
+    },
+    {
+      "path": "BepInEx/plugins/NavalFX/Cache1/512/muzzle_large_512.nfxv",
+      "before": "45849b8850ee1b644398aec289708fddaf90d8001aa568d75a6ecefdb86c5e8a",
+      "after": "45849b8850ee1b644398aec289708fddaf90d8001aa568d75a6ecefdb86c5e8a"
+    },
+    {
+      "path": "BepInEx/plugins/NavalFX/Cache1/512/muzzle_medium_512.nfxd",
+      "before": "758286bd635dd14363d241e2c0e95c8b82d52a9573f54eeaf74e463342f97e8e",
+      "after": "758286bd635dd14363d241e2c0e95c8b82d52a9573f54eeaf74e463342f97e8e"
+    },
+    {
+      "path": "BepInEx/plugins/NavalFX/Cache1/512/muzzle_medium_512.nfxv",
+      "before": "7d282c2ebd2a42cd06ddaf8484952b103c7d063f433f3fd253c2038980994b46",
+      "after": "7d282c2ebd2a42cd06ddaf8484952b103c7d063f433f3fd253c2038980994b46"
+    },
+    {
+      "path": "BepInEx/plugins/NavalFX/Cache1/512/muzzle_small_512.nfxd",
+      "before": "99404e34f7841956fabb27565f5c437e70b7dba8736a258deadbb8704087c367",
+      "after": "99404e34f7841956fabb27565f5c437e70b7dba8736a258deadbb8704087c367"
+    },
+    {
+      "path": "BepInEx/plugins/NavalFX/Cache1/512/muzzle_small_512.nfxv",
+      "before": "24e9dc79129cdce3bd9d2b93d2fb4297c31aaa756c7521d7021240ecb9b98a26",
+      "after": "24e9dc79129cdce3bd9d2b93d2fb4297c31aaa756c7521d7021240ecb9b98a26"
+    },
+    {
+      "path": "BepInEx/plugins/NavalFX/Cache1/512/navalfx_cache1.bundle",
+      "before": "723378a6a7deee0d9fa370827c7531857648729cb2e64d95a59ada8c5ac55d15",
+      "after": "723378a6a7deee0d9fa370827c7531857648729cb2e64d95a59ada8c5ac55d15"
+    },
+    {
+      "path": "BepInEx/plugins/NavalFX/Cache1/512/registration.json",
+      "before": "f6e278d4d9c41315a6a1a258a0d60240ef378922d0b73e727550e8349107b18b",
+      "after": "f6e278d4d9c41315a6a1a258a0d60240ef378922d0b73e727550e8349107b18b"
+    },
+    {
+      "path": "BepInEx/plugins/NavalFX/Cache4_3c/512/navalfx_cache4_3c.bundle",
+      "before": "4cc1e4c426fd773946dc4734d545c4327965a066c4a6d4e77368fa53a04e0d2e",
+      "after": "4cc1e4c426fd773946dc4734d545c4327965a066c4a6d4e77368fa53a04e0d2e"
+    },
+    {
+      "path": "BepInEx/plugins/NavalFX/Cache4_3c/512/roll128.rgba",
+      "before": "499641327c0f3b85010aff33566ef0901e2ea6543b92bc0b4280e12bdbcec28a",
+      "after": "499641327c0f3b85010aff33566ef0901e2ea6543b92bc0b4280e12bdbcec28a"
+    },
+    {
+      "path": "BepInEx/plugins/NavalFX/Cache4_4/512/navalfx_hot44.bundle",
+      "before": "2fd6da37e773d52606de84446861dc3ded1b5e66ca9a34146e1380f11a93d597",
+      "after": "2fd6da37e773d52606de84446861dc3ded1b5e66ca9a34146e1380f11a93d597"
+    },
+    {
+      "path": "BepInEx/plugins/NavalFX/Cache4_4/512/pages.bin",
+      "before": "69683bc1196060e94203c13437fc71ae9b7813c9aeb2b26f83e4b34c8d5cf279",
+      "after": "69683bc1196060e94203c13437fc71ae9b7813c9aeb2b26f83e4b34c8d5cf279"
+    },
+    {
+      "path": "BepInEx/plugins/NavalFX/Cache4_4/512/pages.idx",
+      "before": "1ac3374060585552f6bc3c55bcf5d203e9f5a0395d9ccf2f6a99cb4c9ee2249f",
+      "after": "1ac3374060585552f6bc3c55bcf5d203e9f5a0395d9ccf2f6a99cb4c9ee2249f"
+    },
+    {
+      "path": "BepInEx/plugins/NavalFX/INSTALL.md",
+      "before": "8aeb49e99c3b5a2f8eddae5567a87ffb99c73579d4baaf2b7629b0dce24ab398",
+      "after": "4efa7accf7621cf1586e02327262e0ffc5c119a9d72ed3f0560df079bf5f3d96"
+    },
+    {
+      "path": "BepInEx/plugins/NavalFX/MANIFEST.sha256",
+      "before": "873ade4456d174c910688bf646f5ae05ee57764c70f5c5dbb9f7db5b080979ce",
+      "after": "49e1be76583379889150f34dc3fdad1ab78c7b86d515c71eef15e6f117a3e2d2"
+    },
+    {
+      "path": "BepInEx/plugins/NavalFX/NavalFX.dll",
+      "before": "6fb5febc2aa39b8f5e1deee334f43c764ff136b114dc36785a5b55b50c0218c6",
+      "after": "15f47a1b6a4099ecc5c099769f4350339e2d36c99f53e055619759073ff20723"
+    },
+    {
+      "path": "BepInEx/plugins/NavalFX/OCEAN_API.md",
+      "before": "a2d63d40aec5555e5065616dd8bf1055a39d040b392ad7dc8723b93e5f4a636a",
+      "after": "57682caad382f521d771c18f53cac333d6056b691f04a26fd1da89cc6a124de2"
+    },
+    {
+      "path": "BepInEx/plugins/NavalFX/licenses/ASSET-LICENSE.md",
+      "before": "787d0496d6eef0ec6f44cceb97aedfb0f13472b8e71aa252f20c675975c9a39c",
+      "after": "787d0496d6eef0ec6f44cceb97aedfb0f13472b8e71aa252f20c675975c9a39c"
+    },
+    {
+      "path": "BepInEx/plugins/NavalFX/licenses/CETO-MIT-NOTICE.txt",
+      "before": "3d351385e5d5da0244d933069519d32bb70335bfc4ca33c59a5087aa15cca89c",
+      "after": "3d351385e5d5da0244d933069519d32bb70335bfc4ca33c59a5087aa15cca89c"
+    },
+    {
+      "path": "BepInEx/plugins/NavalFX/licenses/LICENSE",
+      "before": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "after": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    {
+      "path": "BepInEx/plugins/NavalFX/licenses/LICENSE-EXCEPTION.md",
+      "before": "bc90bf60354583eef7e97820a9ec6626c99ded53288b485c71103f0f27ca91fc",
+      "after": "bc90bf60354583eef7e97820a9ec6626c99ded53288b485c71103f0f27ca91fc"
+    },
+    {
+      "path": "BepInEx/plugins/NavalFX/licenses/THIRD-PARTY-NOTICES.md",
+      "before": "b58b769cc8b0da95a4911a80396ece1126783a87334edb9b795fa0544cfbd33c",
+      "after": "b58b769cc8b0da95a4911a80396ece1126783a87334edb9b795fa0544cfbd33c"
+    },
+    {
+      "path": "BepInEx/plugins/NavalFX/navalfx_card.bundle",
+      "before": "5825e463337a683265bd4f7e15b63c69db92405fe9fcab307372df363f6ccacd",
+      "after": "5825e463337a683265bd4f7e15b63c69db92405fe9fcab307372df363f6ccacd"
+    }
+  ]
+}

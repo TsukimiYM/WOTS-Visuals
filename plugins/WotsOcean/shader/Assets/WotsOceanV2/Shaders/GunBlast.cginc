@@ -5,7 +5,6 @@
 // Sea-space coordinates (worldXZ + Ceto_PosOffset.xz) stay invariant across FloatingOrigin
 // rebases, pause, and time compression. Zero extra samplers; dynamic loop bounds keep
 // Unity 5.6 Cg analysis & SM5.0 DXBC lean and GPU-fast.
-#define WOTS_MAX_BLASTS 16
 
 float BlastHullKeepout(float2 seaPos, int idx)
 {
@@ -29,7 +28,7 @@ float EvaluateBlastDisplacement(float2 seaPos, float storm)
     #if defined(SHADER_TARGET_SURFACE_ANALYSIS)
     return (Wots_BlastPos[0].w + seaPos.x + storm) * 0.0;
     #else
-    int count = min(WOTS_MAX_BLASTS, (int)(Wots_BlastCount + 0.5));
+    int count = (int)(Wots_BlastCount + 0.5);
     if (count <= 0) return 0.0;
     float seaQuiet = 1.0 - 0.52 * storm;
     float dh = 0.0;
@@ -110,7 +109,7 @@ BlastSurface EvaluateBlastSurface(float2 seaPos, float footprint, float storm,
     o.rough = 0.0;
     return o;
     #else
-    int count = min(WOTS_MAX_BLASTS, (int)(Wots_BlastCount + 0.5));
+    int count = (int)(Wots_BlastCount + 0.5);
     if (count <= 0) return o;
 
     float seaQuiet = 1.0 - 0.50 * storm;

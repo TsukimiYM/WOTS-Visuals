@@ -1,0 +1,180 @@
+{
+  "roll_sha256": {
+    "3c": "1d6882a9c443a007bcfe3fbebb2067ab29f7ffdf038a1c02c312b5fede914829",
+    "3cc": "ffc6dfec1efacc8acb4cb415c5590fa5d5d45210216f52f832b0a4e74d253572",
+    "3ccc": "28629c656a6893dfb2f22b85332288426aae3ffc5881613111cf1685dc5472f3"
+  },
+  "decoded_frames": 878,
+  "source_crops": {
+    "side3c0": {
+      "crop_edge_delta_max": 0,
+      "largest_step_up_after_peak_pct": 0.254,
+      "largest_step_up_in_fade_pct": 0.0
+    },
+    "side3cc0": {
+      "crop_edge_delta_max": 0,
+      "largest_step_up_after_peak_pct": 0.27,
+      "largest_step_up_in_fade_pct": 0.0
+    },
+    "side3ccc0": {
+      "crop_edge_delta_max": 0,
+      "largest_step_up_after_peak_pct": 0.166,
+      "largest_step_up_in_fade_pct": 0.0
+    },
+    "sideccc0": {
+      "crop_edge_delta_max": 0,
+      "largest_step_up_after_peak_pct": 0.031,
+      "largest_step_up_in_fade_pct": 0.0
+    },
+    "ship3c0": {
+      "crop_edge_delta_max": 0
+    },
+    "ship3cc0": {
+      "crop_edge_delta_max": 0
+    },
+    "ship3ccc0": {
+      "crop_edge_delta_max": 0
+    },
+    "shipccc0": {
+      "crop_edge_delta_max": 0
+    },
+    "high3c1": {
+      "crop_edge_delta_max": 0,
+      "largest_step_up_after_peak_pct": 0.0,
+      "largest_step_up_in_fade_pct": 0.0
+    },
+    "high3c2": {
+      "crop_edge_delta_max": 0,
+      "largest_step_up_after_peak_pct": 0.0,
+      "largest_step_up_in_fade_pct": 0.0
+    },
+    "high3cc1": {
+      "crop_edge_delta_max": 0,
+      "largest_step_up_after_peak_pct": 0.0,
+      "largest_step_up_in_fade_pct": 0.0
+    },
+    "high3cc2": {
+      "crop_edge_delta_max": 0,
+      "largest_step_up_after_peak_pct": 0.0,
+      "largest_step_up_in_fade_pct": 0.0
+    },
+    "high3ccc1": {
+      "crop_edge_delta_max": 0,
+      "largest_step_up_after_peak_pct": 0.0,
+      "largest_step_up_in_fade_pct": 0.0
+    },
+    "high3ccc2": {
+      "crop_edge_delta_max": 0,
+      "largest_step_up_after_peak_pct": 0.0,
+      "largest_step_up_in_fade_pct": 0.0
+    },
+    "life3c0": {
+      "crop_edge_delta_max": 0,
+      "end_equals_blank": true
+    },
+    "life3c1": {
+      "crop_edge_delta_max": 0,
+      "end_equals_blank": true
+    },
+    "life3c2": {
+      "crop_edge_delta_max": 0,
+      "end_equals_blank": true
+    },
+    "life3cc0": {
+      "crop_edge_delta_max": 0,
+      "end_equals_blank": true
+    },
+    "life3cc1": {
+      "crop_edge_delta_max": 0,
+      "end_equals_blank": true
+    },
+    "life3cc2": {
+      "crop_edge_delta_max": 0,
+      "end_equals_blank": true
+    },
+    "life3ccc0": {
+      "crop_edge_delta_max": 0,
+      "end_equals_blank": true
+    },
+    "life3ccc1": {
+      "crop_edge_delta_max": 0,
+      "end_equals_blank": true
+    },
+    "life3ccc2": {
+      "crop_edge_delta_max": 0,
+      "end_equals_blank": true
+    }
+  },
+  "large_side_by_frame": {
+    "41": {
+      "3c vs 3cc": {
+        "iou": 0.8707,
+        "mean_abs_RGB_delta": 45.922
+      },
+      "3c vs 3ccc": {
+        "iou": 0.9019,
+        "mean_abs_RGB_delta": 37.652
+      },
+      "3cc vs 3ccc": {
+        "iou": 0.8432,
+        "mean_abs_RGB_delta": 47.065
+      }
+    },
+    "72": {
+      "3c vs 3cc": {
+        "iou": 0.9169,
+        "mean_abs_RGB_delta": 23.004
+      },
+      "3c vs 3ccc": {
+        "iou": 0.8877,
+        "mean_abs_RGB_delta": 24.143
+      },
+      "3cc vs 3ccc": {
+        "iou": 0.9231,
+        "mean_abs_RGB_delta": 24.437
+      }
+    },
+    "168": {
+      "3c vs 3cc": {
+        "iou": 0.85,
+        "mean_abs_RGB_delta": 16.392
+      },
+      "3c vs 3ccc": {
+        "iou": 0.8926,
+        "mean_abs_RGB_delta": 13.717
+      },
+      "3cc vs 3ccc": {
+        "iou": 0.8532,
+        "mean_abs_RGB_delta": 17.901
+      }
+    },
+    "198": {
+      "3c vs 3cc": {
+        "iou": 0.8342,
+        "mean_abs_RGB_delta": 18.077
+      },
+      "3c vs 3ccc": {
+        "iou": 0.902,
+        "mean_abs_RGB_delta": 12.469
+      },
+      "3cc vs 3ccc": {
+        "iou": 0.8354,
+        "mean_abs_RGB_delta": 18.98
+      }
+    },
+    "234": {
+      "3c vs 3cc": {
+        "iou": 0.838,
+        "mean_abs_RGB_delta": 17.383
+      },
+      "3c vs 3ccc": {
+        "iou": 0.8896,
+        "mean_abs_RGB_delta": 12.637
+      },
+      "3cc vs 3ccc": {
+        "iou": 0.8363,
+        "mean_abs_RGB_delta": 17.927
+      }
+    }
+  }
+}

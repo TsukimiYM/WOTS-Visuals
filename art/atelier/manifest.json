@@ -1,0 +1,3581 @@
+{
+  "schema": 1,
+  "entries": [
+    {
+      "target": "cache1_2c/README.md",
+      "path": "art/atelier/inputs/cache1_2c/README.md",
+      "size": 5177,
+      "sha256": "fe1d49112d6b2a62619f2f9a20c5a50dcfa93abba303e02f3f04d75b4ad0c3bf",
+      "origin": "blast/cache/cache1_2c/README.md"
+    },
+    {
+      "target": "cache1_2c/SHA256SUMS.txt",
+      "path": "art/atelier/inputs/cache1_2c/SHA256SUMS.txt",
+      "size": 37370,
+      "sha256": "dee820ee285fcc57d162291af5b468a3efe6ea7fd0533122b5a58ac809225454",
+      "origin": "blast/cache/cache1_2c/SHA256SUMS.txt"
+    },
+    {
+      "target": "cache1_2c/VERSION",
+      "path": "art/atelier/inputs/cache1_2c/VERSION",
+      "size": 5,
+      "sha256": "0c236d864db6a03cb9daac14e09ad97e59be4af2b47c5bdbc028ded74f6b291e",
+      "origin": "blast/cache/cache1_2c/VERSION"
+    },
+    {
+      "target": "cache1_2c/assets/runtime-art/muzzle_jet_256.bc3",
+      "path": "art/atelier/inputs/cache1_2c/assets/runtime-art/muzzle_jet_256.bc3",
+      "size": 131072,
+      "sha256": "776f733c7c544891a6aa721f04c2c76fa31340f2d4efed72d79bb77d4a7369e6",
+      "origin": "blast/cache/cache1_2c/assets/runtime-art/muzzle_jet_256.bc3"
+    },
+    {
+      "target": "cache1_2c/assets/runtime-art/muzzle_jet_512.bc3",
+      "path": "art/atelier/inputs/cache1_2c/assets/runtime-art/muzzle_jet_512.bc3",
+      "size": 524288,
+      "sha256": "45a7e43a0ffb0d9fd7cb0eab73734efed1fe21095d7ae0c1edcf7fb0d7ba7b9b",
+      "origin": "blast/cache/cache1_2c/assets/runtime-art/muzzle_jet_512.bc3"
+    },
+    {
+      "target": "cache1_2c/assets/runtime-art/muzzle_large_256.nfxd",
+      "path": "art/atelier/inputs/cache1_2c/assets/runtime-art/muzzle_large_256.nfxd",
+      "size": 1688,
+      "sha256": "35e8bf804a6d6284a89d0767a793afeadb9865dd9e89d68bd545efdacc505c64",
+      "origin": "blast/cache/cache1_2c/assets/runtime-art/muzzle_large_256.nfxd"
+    },
+    {
+      "target": "cache1_2c/assets/runtime-art/muzzle_large_256.nfxv",
+      "path": "art/atelier/inputs/cache1_2c/assets/runtime-art/muzzle_large_256.nfxv",
+      "size": 1207106,
+      "sha256": "36956d0abf3498a3cad647b90a63836fa68dc544b9a0f3f06766c4529c2f14ce",
+      "origin": "blast/cache/cache1_2c/assets/runtime-art/muzzle_large_256.nfxv"
+    },
+    {
+      "target": "cache1_2c/assets/runtime-art/muzzle_large_512.nfxd",
+      "path": "art/atelier/inputs/cache1_2c/assets/runtime-art/muzzle_large_512.nfxd",
+      "size": 2888,
+      "sha256": "6a09f5bc7a24ab3659575cd3d476e6929a19b6a501fc9ce0f077c88dafdb9731",
+      "origin": "blast/cache/cache1_2c/assets/runtime-art/muzzle_large_512.nfxd"
+    },
+    {
+      "target": "cache1_2c/assets/runtime-art/muzzle_large_512.nfxv",
+      "path": "art/atelier/inputs/cache1_2c/assets/runtime-art/muzzle_large_512.nfxv",
+      "size": 3154551,
+      "sha256": "c8da7943cb053ef5195ea937208a74f359bc31839d5c18dc04ba7e9fa4a27685",
+      "origin": "blast/cache/cache1_2c/assets/runtime-art/muzzle_large_512.nfxv"
+    },
+    {
+      "target": "cache1_2c/assets/runtime-art/muzzle_medium_256.nfxd",
+      "path": "art/atelier/inputs/cache1_2c/assets/runtime-art/muzzle_medium_256.nfxd",
+      "size": 1288,
+      "sha256": "659f3449c500bbaab8943e11f8e20c9a2c7bd886a2277d73728f5392616ea6a9",
+      "origin": "blast/cache/cache1_2c/assets/runtime-art/muzzle_medium_256.nfxd"
+    },
+    {
+      "target": "cache1_2c/assets/runtime-art/muzzle_medium_256.nfxv",
+      "path": "art/atelier/inputs/cache1_2c/assets/runtime-art/muzzle_medium_256.nfxv",
+      "size": 664793,
+      "sha256": "c45b3db751179856506f5a22b2ad57117ad1a14e1a213bfa09ea1ccf6efb74cb",
+      "origin": "blast/cache/cache1_2c/assets/runtime-art/muzzle_medium_256.nfxv"
+    },
+    {
+      "target": "cache1_2c/assets/runtime-art/muzzle_medium_512.nfxd",
+      "path": "art/atelier/inputs/cache1_2c/assets/runtime-art/muzzle_medium_512.nfxd",
+      "size": 2168,
+      "sha256": "758286bd635dd14363d241e2c0e95c8b82d52a9573f54eeaf74e463342f97e8e",
+      "origin": "blast/cache/cache1_2c/assets/runtime-art/muzzle_medium_512.nfxd"
+    },
+    {
+      "target": "cache1_2c/assets/runtime-art/muzzle_medium_512.nfxv",
+      "path": "art/atelier/inputs/cache1_2c/assets/runtime-art/muzzle_medium_512.nfxv",
+      "size": 1665375,
+      "sha256": "a726ca1c13dd70e689c440bb20e8e922c3f232bf278b901e85fc6ac5957f60bd",
+      "origin": "blast/cache/cache1_2c/assets/runtime-art/muzzle_medium_512.nfxv"
+    },
+    {
+      "target": "cache1_2c/assets/runtime-art/muzzle_pyro_256.bc3",
+      "path": "art/atelier/inputs/cache1_2c/assets/runtime-art/muzzle_pyro_256.bc3",
+      "size": 1048576,
+      "sha256": "f01a7b310e75d55cfb71cae7181f9e1d3a74845d0fc734c9dc2bfade0f86e996",
+      "origin": "blast/cache/cache1_2c/assets/runtime-art/muzzle_pyro_256.bc3"
+    },
+    {
+      "target": "cache1_2c/assets/runtime-art/muzzle_pyro_512.bc3",
+      "path": "art/atelier/inputs/cache1_2c/assets/runtime-art/muzzle_pyro_512.bc3",
+      "size": 4194304,
+      "sha256": "123a1fea80c590297ec12189cd433037539df6bab864a6071291680facfb4e05",
+      "origin": "blast/cache/cache1_2c/assets/runtime-art/muzzle_pyro_512.bc3"
+    },
+    {
+      "target": "cache1_2c/assets/runtime-art/muzzle_small_256.nfxd",
+      "path": "art/atelier/inputs/cache1_2c/assets/runtime-art/muzzle_small_256.nfxd",
+      "size": 808,
+      "sha256": "bf90ee04103a3c68f5c0342a5e7ce19a0b80dbc3d8c19cf1a4ee51eb2ec60a50",
+      "origin": "blast/cache/cache1_2c/assets/runtime-art/muzzle_small_256.nfxd"
+    },
+    {
+      "target": "cache1_2c/assets/runtime-art/muzzle_small_256.nfxv",
+      "path": "art/atelier/inputs/cache1_2c/assets/runtime-art/muzzle_small_256.nfxv",
+      "size": 314292,
+      "sha256": "8023d56bf217042d174e1efc1fdc6eb6b124ae50386b48c6302acff6c74f304b",
+      "origin": "blast/cache/cache1_2c/assets/runtime-art/muzzle_small_256.nfxv"
+    },
+    {
+      "target": "cache1_2c/assets/runtime-art/muzzle_small_512.nfxd",
+      "path": "art/atelier/inputs/cache1_2c/assets/runtime-art/muzzle_small_512.nfxd",
+      "size": 1288,
+      "sha256": "99404e34f7841956fabb27565f5c437e70b7dba8736a258deadbb8704087c367",
+      "origin": "blast/cache/cache1_2c/assets/runtime-art/muzzle_small_512.nfxd"
+    },
+    {
+      "target": "cache1_2c/assets/runtime-art/muzzle_small_512.nfxv",
+      "path": "art/atelier/inputs/cache1_2c/assets/runtime-art/muzzle_small_512.nfxv",
+      "size": 748262,
+      "sha256": "a88163451324e3205888628016d05fc9778e5b530905b172a094bc98ddd136d9",
+      "origin": "blast/cache/cache1_2c/assets/runtime-art/muzzle_small_512.nfxv"
+    },
+    {
+      "target": "cache1_2c/assets/shaders/NavalFXMuzzle.shader",
+      "path": "art/atelier/inputs/cache1_2c/assets/shaders/NavalFXMuzzle.shader",
+      "size": 25133,
+      "sha256": "674bfd6982db08547a6529a3f073efbfaa86813624577881cb28d8c1e943d2ae",
+      "origin": "blast/cache/cache1_2c/assets/shaders/NavalFXMuzzle.shader"
+    },
+    {
+      "target": "cache1_2c/assets/shaders/NavalFXSlice.cginc",
+      "path": "art/atelier/inputs/cache1_2c/assets/shaders/NavalFXSlice.cginc",
+      "size": 798,
+      "sha256": "b12ce8c467aa851aba05ca45fb8727da79c35c6572c4068f6e84bbdcfdb77285",
+      "origin": "blast/cache/cache1_2c/assets/shaders/NavalFXSlice.cginc"
+    },
+    {
+      "target": "cache1_2c/assets/shaders/NavalFXVolume.shader",
+      "path": "art/atelier/inputs/cache1_2c/assets/shaders/NavalFXVolume.shader",
+      "size": 12720,
+      "sha256": "591334c633037402b297fc14e4ae4e4729f79a353572df0c88bd91363ae7bf7e",
+      "origin": "blast/cache/cache1_2c/assets/shaders/NavalFXVolume.shader"
+    },
+    {
+      "target": "cache1_2c/candidate/navalfx_cache1.bundle",
+      "path": "art/atelier/inputs/cache1_2c/candidate/navalfx_cache1.bundle",
+      "size": 14842813,
+      "sha256": "ad837cef99d2ed00762c88aea70e903adaac4701daa30efe64334f774f3004f0",
+      "origin": "blast/cache/cache1_2c/candidate/navalfx_cache1.bundle"
+    },
+    {
+      "target": "cache1_2c/candidate/navalfx_cache1.bundle.manifest",
+      "path": "art/atelier/inputs/cache1_2c/candidate/navalfx_cache1.bundle.manifest",
+      "size": 486,
+      "sha256": "64d431c9d4889f37ed2fc741d94868fb81cd275a37f582e5c69e98e6ec2745a6",
+      "origin": "blast/cache/cache1_2c/candidate/navalfx_cache1.bundle.manifest"
+    },
+    {
+      "target": "cache1_2c/licenses/ASSET-LICENSE.md",
+      "path": "art/atelier/inputs/cache1_2c/licenses/ASSET-LICENSE.md",
+      "size": 480,
+      "sha256": "787d0496d6eef0ec6f44cceb97aedfb0f13472b8e71aa252f20c675975c9a39c",
+      "origin": "blast/cache/cache1_2c/licenses/ASSET-LICENSE.md"
+    },
+    {
+      "target": "cache1_2c/licenses/CETO-MIT-NOTICE.txt",
+      "path": "art/atelier/inputs/cache1_2c/licenses/CETO-MIT-NOTICE.txt",
+      "size": 1866,
+      "sha256": "3d351385e5d5da0244d933069519d32bb70335bfc4ca33c59a5087aa15cca89c",
+      "origin": "blast/cache/cache1_2c/licenses/CETO-MIT-NOTICE.txt"
+    },
+    {
+      "target": "cache1_2c/licenses/LICENSE",
+      "path": "art/atelier/inputs/cache1_2c/licenses/LICENSE",
+      "size": 35149,
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "origin": "blast/cache/cache1_2c/licenses/LICENSE"
+    },
+    {
+      "target": "cache1_2c/licenses/LICENSE-EXCEPTION.md",
+      "path": "art/atelier/inputs/cache1_2c/licenses/LICENSE-EXCEPTION.md",
+      "size": 3536,
+      "sha256": "bc90bf60354583eef7e97820a9ec6626c99ded53288b485c71103f0f27ca91fc",
+      "origin": "blast/cache/cache1_2c/licenses/LICENSE-EXCEPTION.md"
+    },
+    {
+      "target": "cache1_2c/licenses/THIRD-PARTY-NOTICES.md",
+      "path": "art/atelier/inputs/cache1_2c/licenses/THIRD-PARTY-NOTICES.md",
+      "size": 2380,
+      "sha256": "b58b769cc8b0da95a4911a80396ece1126783a87334edb9b795fa0544cfbd33c",
+      "origin": "blast/cache/cache1_2c/licenses/THIRD-PARTY-NOTICES.md"
+    },
+    {
+      "target": "cache1_2c/reproduce/ArtViews.cs.txt",
+      "path": "art/atelier/inputs/cache1_2c/reproduce/ArtViews.cs.txt",
+      "size": 2317,
+      "sha256": "e59361646888e15d73b1ae3fc298b7f1eaa0d6711510302c6c0e824f82413089",
+      "origin": "blast/cache/cache1_2c/reproduce/ArtViews.cs.txt"
+    },
+    {
+      "target": "cache1_2c/reproduce/BakeWorld.cs",
+      "path": "art/atelier/inputs/cache1_2c/reproduce/BakeWorld.cs",
+      "size": 1548,
+      "sha256": "353436d99d4fe7337f6fff6ec1901b0d218c695726524117adc1c21b35c56389",
+      "origin": "blast/cache/cache1_2c/reproduce/BakeWorld.cs"
+    },
+    {
+      "target": "cache1_2c/reproduce/Bench12.cs",
+      "path": "art/atelier/inputs/cache1_2c/reproduce/Bench12.cs",
+      "size": 2514,
+      "sha256": "c28fb34ca4cc9b01ce1cbede51056f0998243742b6f412b3b273f803c1553570",
+      "origin": "blast/cache/cache1_2c/reproduce/Bench12.cs"
+    },
+    {
+      "target": "cache1_2c/reproduce/Paired12.cs",
+      "path": "art/atelier/inputs/cache1_2c/reproduce/Paired12.cs",
+      "size": 3666,
+      "sha256": "b017f79e8bf711c4b5ee731eb8bfaae530ddbb3f5171ec15a62634b1b0de75c6",
+      "origin": "blast/cache/cache1_2c/reproduce/Paired12.cs"
+    },
+    {
+      "target": "cache1_2c/reproduce/Review11.cs",
+      "path": "art/atelier/inputs/cache1_2c/reproduce/Review11.cs",
+      "size": 19579,
+      "sha256": "1400d7c6f681ffe3069bb2e6da258637f6b9be5098e256c21fe91a1f70222e85",
+      "origin": "blast/cache/cache1_2c/reproduce/Review11.cs"
+    },
+    {
+      "target": "cache1_2c/reproduce/build-bundle.ps1",
+      "path": "art/atelier/inputs/cache1_2c/reproduce/build-bundle.ps1",
+      "size": 1041,
+      "sha256": "662b21645a74a79b54114aa2774e6c465c1a9d945fa168d8c95dc556c3e185d4",
+      "origin": "blast/cache/cache1_2c/reproduce/build-bundle.ps1"
+    },
+    {
+      "target": "cache1_2c/reproduce/build.ps1",
+      "path": "art/atelier/inputs/cache1_2c/reproduce/build.ps1",
+      "size": 1479,
+      "sha256": "2b96aa2fdda4b45d458d35ff16fc82be778d69158021ba1b5193ba8e7bf28777",
+      "origin": "blast/cache/cache1_2c/reproduce/build.ps1"
+    },
+    {
+      "target": "cache1_2c/reproduce/cleanup-local.ps1",
+      "path": "art/atelier/inputs/cache1_2c/reproduce/cleanup-local.ps1",
+      "size": 4705,
+      "sha256": "a7d0534f22b35dff0aeb3a08e36707b770f8a0041176828d7469908f1378533b",
+      "origin": "blast/cache/cache1_2c/reproduce/cleanup-local.ps1"
+    },
+    {
+      "target": "cache1_2c/reproduce/compile.ps1",
+      "path": "art/atelier/inputs/cache1_2c/reproduce/compile.ps1",
+      "size": 1874,
+      "sha256": "66053c51ff0c6bc43463f359fc0ef5ab623769904698da36832b88c0cb05e04e",
+      "origin": "blast/cache/cache1_2c/reproduce/compile.ps1"
+    },
+    {
+      "target": "cache1_2c/reproduce/gpu_paired_summary.py",
+      "path": "art/atelier/inputs/cache1_2c/reproduce/gpu_paired_summary.py",
+      "size": 2026,
+      "sha256": "83a741f27df6c47a99fa9df3338f53665a538f87a0d766b5d2ffbbec52128428",
+      "origin": "blast/cache/cache1_2c/reproduce/gpu_paired_summary.py"
+    },
+    {
+      "target": "cache1_2c/reproduce/inspect_art.py",
+      "path": "art/atelier/inputs/cache1_2c/reproduce/inspect_art.py",
+      "size": 4378,
+      "sha256": "e92b6188977f2827932575771808a72fc6ad3e86bfbe1595d30c3955b2d88310",
+      "origin": "blast/cache/cache1_2c/reproduce/inspect_art.py"
+    },
+    {
+      "target": "cache1_2c/reproduce/navalfx_card.crc",
+      "path": "art/atelier/inputs/cache1_2c/reproduce/navalfx_card.crc",
+      "size": 10,
+      "sha256": "e80d2dbc95892d9caa5d848bb5388001f9e9ae963239c39a15ad738212d99027",
+      "origin": "blast/cache/cache1_2c/reproduce/navalfx_card.crc"
+    },
+    {
+      "target": "cache1_2c/reproduce/package.py",
+      "path": "art/atelier/inputs/cache1_2c/reproduce/package.py",
+      "size": 2177,
+      "sha256": "f96d549ab60947f6b554b81b0e90b044cd79d1c9ce4db1e02f91d910220665b0",
+      "origin": "blast/cache/cache1_2c/reproduce/package.py"
+    },
+    {
+      "target": "cache1_2c/reproduce/palette_swatch.py",
+      "path": "art/atelier/inputs/cache1_2c/reproduce/palette_swatch.py",
+      "size": 1828,
+      "sha256": "7b6e22dd7dd838dd965d7267f27f47b92ef30bf144cefeacba0e6e184de27acb",
+      "origin": "blast/cache/cache1_2c/reproduce/palette_swatch.py"
+    },
+    {
+      "target": "cache1_2c/reproduce/publish_media.py",
+      "path": "art/atelier/inputs/cache1_2c/reproduce/publish_media.py",
+      "size": 9374,
+      "sha256": "3b68ac07a88ab65a0e5600e3d1845a4c72020e018bafa87a66cd72d414eea827",
+      "origin": "blast/cache/cache1_2c/reproduce/publish_media.py"
+    },
+    {
+      "target": "cache1_2c/reproduce/restore_frames.py",
+      "path": "art/atelier/inputs/cache1_2c/reproduce/restore_frames.py",
+      "size": 2019,
+      "sha256": "68ede63c766e5433bf6432830264cb3609df77dff6510dde8e18f7f07ed88f01",
+      "origin": "blast/cache/cache1_2c/reproduce/restore_frames.py"
+    },
+    {
+      "target": "cache1_2c/reproduce/run-review.ps1",
+      "path": "art/atelier/inputs/cache1_2c/reproduce/run-review.ps1",
+      "size": 890,
+      "sha256": "30947cceb8c64759fa345d6999593a34754a74c5b90a38a56d7b407e8d4cd802",
+      "origin": "blast/cache/cache1_2c/reproduce/run-review.ps1"
+    },
+    {
+      "target": "cache1_2c/reproduce/sculpt.py",
+      "path": "art/atelier/inputs/cache1_2c/reproduce/sculpt.py",
+      "size": 8164,
+      "sha256": "d61f8f67fef0d08accb7dc8854a5a8580b980e190278ebdd82c0d97673a03feb",
+      "origin": "blast/cache/cache1_2c/reproduce/sculpt.py"
+    },
+    {
+      "target": "cache1_2c/reproduce/seal.py",
+      "path": "art/atelier/inputs/cache1_2c/reproduce/seal.py",
+      "size": 2083,
+      "sha256": "e308f3adaefade8d0df0c1b52f38d05a214d5d3ac59d50310cd4dad3edbaa439",
+      "origin": "blast/cache/cache1_2c/reproduce/seal.py"
+    },
+    {
+      "target": "cache1_2c/reproduce/selfpack.py",
+      "path": "art/atelier/inputs/cache1_2c/reproduce/selfpack.py",
+      "size": 2401,
+      "sha256": "37d8a64cceb3bce2719578537da0e2cdf5669512de0ca05bf379b3a6de69b5bd",
+      "origin": "blast/cache/cache1_2c/reproduce/selfpack.py"
+    },
+    {
+      "target": "cache1_2c/reproduce/stage.py",
+      "path": "art/atelier/inputs/cache1_2c/reproduce/stage.py",
+      "size": 2708,
+      "sha256": "e3d82c2bf24e4254a1a4da83d31d52459a11df72de22775437e54e86163ad0e3",
+      "origin": "blast/cache/cache1_2c/reproduce/stage.py"
+    },
+    {
+      "target": "cache1_2c/sources/NavalFXMuzzle_1_1.shader",
+      "path": "art/atelier/inputs/cache1_2c/sources/NavalFXMuzzle_1_1.shader",
+      "size": 25112,
+      "sha256": "536b5aa3d182abe3e094edc182dc688c51fc19dcd3558d1f2aa894b4fbf02b19",
+      "origin": "blast/cache/cache1_2c/sources/NavalFXMuzzle_1_1.shader"
+    },
+    {
+      "target": "cache1_2c/sources/Review_1_1.cs",
+      "path": "art/atelier/inputs/cache1_2c/sources/Review_1_1.cs",
+      "size": 16981,
+      "sha256": "0cffc2e9af30c9ba1cd7a3637f7808db1a27ebe4d7617967ee6eefb36f5e6f26",
+      "origin": "blast/cache/cache1_2c/sources/Review_1_1.cs"
+    },
+    {
+      "target": "cache1_2c/sources/bake_1_1.py",
+      "path": "art/atelier/inputs/cache1_2c/sources/bake_1_1.py",
+      "size": 4629,
+      "sha256": "8439e204d493cfa69466b0595fbec735879ca2e7cf752daea395dc71ae16957a",
+      "origin": "blast/cache/cache1_2c/sources/bake_1_1.py"
+    },
+    {
+      "target": "cache1_2c/sources/baselineQA/Art.cs",
+      "path": "art/atelier/inputs/cache1_2c/sources/baselineQA/Art.cs",
+      "size": 8779,
+      "sha256": "eb1018ca42a8d34b6fa740053589c6f31b62a4e30141d059e85b17bf3227fe04",
+      "origin": "blast/cache/cache1_2c/sources/baselineQA/Art.cs"
+    },
+    {
+      "target": "cache1_2c/sources/baselineQA/AssetIdentity.cs",
+      "path": "art/atelier/inputs/cache1_2c/sources/baselineQA/AssetIdentity.cs",
+      "size": 4952,
+      "sha256": "86551c6ab8eb864d7bdbb98f4364654ebbbd40cb6f56b2c5d019cfdc844ec102",
+      "origin": "blast/cache/cache1_2c/sources/baselineQA/AssetIdentity.cs"
+    },
+    {
+      "target": "cache1_2c/sources/baselineQA/C2Plume.cs",
+      "path": "art/atelier/inputs/cache1_2c/sources/baselineQA/C2Plume.cs",
+      "size": 7463,
+      "sha256": "2c9ba1fd772b700be61019f9fce456035ca121ed4f2e1f5a51c881493e94b9a9",
+      "origin": "blast/cache/cache1_2c/sources/baselineQA/C2Plume.cs"
+    },
+    {
+      "target": "cache1_2c/sources/baselineQA/Cache1Library.cs",
+      "path": "art/atelier/inputs/cache1_2c/sources/baselineQA/Cache1Library.cs",
+      "size": 5707,
+      "sha256": "85d1dd33aef086fdc13b91b16762080fb4d5d39487319368454f073bf0922d57",
+      "origin": "blast/cache/cache1_2c/sources/baselineQA/Cache1Library.cs"
+    },
+    {
+      "target": "cache1_2c/sources/baselineQA/CachePlume.cs",
+      "path": "art/atelier/inputs/cache1_2c/sources/baselineQA/CachePlume.cs",
+      "size": 3574,
+      "sha256": "abd5383ba94685d3d160d3e5262d7435fe730ec5e8d9d66bf41d75057ee51815",
+      "origin": "blast/cache/cache1_2c/sources/baselineQA/CachePlume.cs"
+    },
+    {
+      "target": "cache1_2c/sources/baselineQA/DepthSlices.cs",
+      "path": "art/atelier/inputs/cache1_2c/sources/baselineQA/DepthSlices.cs",
+      "size": 6848,
+      "sha256": "856a19558a348317ca6076974bb8fcadc582f20356a9538b3c180f9d36074cef",
+      "origin": "blast/cache/cache1_2c/sources/baselineQA/DepthSlices.cs"
+    },
+    {
+      "target": "cache1_2c/sources/baselineQA/FrameGuard.cs",
+      "path": "art/atelier/inputs/cache1_2c/sources/baselineQA/FrameGuard.cs",
+      "size": 1106,
+      "sha256": "5217bdfc941a9a822b93264c2a6171aea0717706590902a46b38148c405143cf",
+      "origin": "blast/cache/cache1_2c/sources/baselineQA/FrameGuard.cs"
+    },
+    {
+      "target": "cache1_2c/sources/baselineQA/FxAudit.cs",
+      "path": "art/atelier/inputs/cache1_2c/sources/baselineQA/FxAudit.cs",
+      "size": 5211,
+      "sha256": "d68281c270ba6dd652347a2c5223d2ddf9d5a817572ee5de7807d27a5b369790",
+      "origin": "blast/cache/cache1_2c/sources/baselineQA/FxAudit.cs"
+    },
+    {
+      "target": "cache1_2c/sources/baselineQA/HullReceivers.cs",
+      "path": "art/atelier/inputs/cache1_2c/sources/baselineQA/HullReceivers.cs",
+      "size": 2397,
+      "sha256": "82ef632bc9080dd85f6f34ddae9d9ce658ba4bc73e76fb95ff37d8ded1f8a604",
+      "origin": "blast/cache/cache1_2c/sources/baselineQA/HullReceivers.cs"
+    },
+    {
+      "target": "cache1_2c/sources/baselineQA/MuzzleFlashRig.cs",
+      "path": "art/atelier/inputs/cache1_2c/sources/baselineQA/MuzzleFlashRig.cs",
+      "size": 18197,
+      "sha256": "91bee9ea779f41ff244ff1a1ec908940dce5f9075def7cc26e3b62103b754605",
+      "origin": "blast/cache/cache1_2c/sources/baselineQA/MuzzleFlashRig.cs"
+    },
+    {
+      "target": "cache1_2c/sources/baselineQA/MuzzleStyle.cs",
+      "path": "art/atelier/inputs/cache1_2c/sources/baselineQA/MuzzleStyle.cs",
+      "size": 1812,
+      "sha256": "9003e5bc8de10b10d117c60ff992647102c266bf81d7d6d697d6ebda34b23bd1",
+      "origin": "blast/cache/cache1_2c/sources/baselineQA/MuzzleStyle.cs"
+    },
+    {
+      "target": "cache1_2c/sources/baselineQA/SpriteShader.cs",
+      "path": "art/atelier/inputs/cache1_2c/sources/baselineQA/SpriteShader.cs",
+      "size": 1094,
+      "sha256": "59458175018bb625fba0104382b06ded53229d59564c2719f854f13486bc4b94",
+      "origin": "blast/cache/cache1_2c/sources/baselineQA/SpriteShader.cs"
+    },
+    {
+      "target": "cache1_2c/sources/baselineQA/Tier.cs",
+      "path": "art/atelier/inputs/cache1_2c/sources/baselineQA/Tier.cs",
+      "size": 833,
+      "sha256": "e7e0e16cf8363c77488e0c7f07372f54ffe34546c75508e401ca7b840d1de928",
+      "origin": "blast/cache/cache1_2c/sources/baselineQA/Tier.cs"
+    },
+    {
+      "target": "cache1_2c/sources/baselineQA/Visuals.cs",
+      "path": "art/atelier/inputs/cache1_2c/sources/baselineQA/Visuals.cs",
+      "size": 41727,
+      "sha256": "82dd00a7dc33661425cbab4034eaa818b6cacdf4d3fb191a4be78c8b937e2718",
+      "origin": "blast/cache/cache1_2c/sources/baselineQA/Visuals.cs"
+    },
+    {
+      "target": "cache1_2c/sources/baselineQA/VolumeArt.cs",
+      "path": "art/atelier/inputs/cache1_2c/sources/baselineQA/VolumeArt.cs",
+      "size": 12802,
+      "sha256": "4cf43c9b862312033aa9795d87833fee74de1d90e55c1cf362048d67693c76f3",
+      "origin": "blast/cache/cache1_2c/sources/baselineQA/VolumeArt.cs"
+    },
+    {
+      "target": "cache1_2c/sources/gputimer/NavalGpuTimer.cpp",
+      "path": "art/atelier/inputs/cache1_2c/sources/gputimer/NavalGpuTimer.cpp",
+      "size": 4599,
+      "sha256": "87e0d8dab4a3a4642bb8d08f1249d4b2611e79ce6b6753a2427f898964198ade",
+      "origin": "blast/cache/cache1_2c/sources/gputimer/NavalGpuTimer.cpp"
+    },
+    {
+      "target": "cache1_2c/sources/gputimer/NavalGpuTimer.cs",
+      "path": "art/atelier/inputs/cache1_2c/sources/gputimer/NavalGpuTimer.cs",
+      "size": 2044,
+      "sha256": "ff530dc93e8199c4e9c244bbdd59e2a6569b67cb2addc66e61747bc4a301bcd3",
+      "origin": "blast/cache/cache1_2c/sources/gputimer/NavalGpuTimer.cs"
+    },
+    {
+      "target": "cache1_2c/sources/gputimer/README.md",
+      "path": "art/atelier/inputs/cache1_2c/sources/gputimer/README.md",
+      "size": 1559,
+      "sha256": "24def54015e751e1b3ef63e30e36afa468f0bb94ccde4dd2d72af79aad913bb2",
+      "origin": "blast/cache/cache1_2c/sources/gputimer/README.md"
+    },
+    {
+      "target": "cache1_2c/sources/gputimer/build.cmd",
+      "path": "art/atelier/inputs/cache1_2c/sources/gputimer/build.cmd",
+      "size": 384,
+      "sha256": "33a896f5a77a31ba4cd4eacba97046358ee6dec01c6a23fe4e87ef714f61631d",
+      "origin": "blast/cache/cache1_2c/sources/gputimer/build.cmd"
+    },
+    {
+      "target": "cache1_2c/sources/muzzle_large_256.nfxv",
+      "path": "art/atelier/inputs/cache1_2c/sources/muzzle_large_256.nfxv",
+      "size": 1206320,
+      "sha256": "f06ec903c82df42e6d1ea3d08d5979714316ddc911990c415ac34e70d98ce4e1",
+      "origin": "blast/cache/cache1_2c/sources/muzzle_large_256.nfxv"
+    },
+    {
+      "target": "cache1_2c/sources/muzzle_large_512.nfxv",
+      "path": "art/atelier/inputs/cache1_2c/sources/muzzle_large_512.nfxv",
+      "size": 3170611,
+      "sha256": "0548b75c99808a7c617ef036fb3318884b4e54744dea18e68eb95db6747f0d60",
+      "origin": "blast/cache/cache1_2c/sources/muzzle_large_512.nfxv"
+    },
+    {
+      "target": "cache1_2c/sources/muzzle_medium_256.nfxv",
+      "path": "art/atelier/inputs/cache1_2c/sources/muzzle_medium_256.nfxv",
+      "size": 659761,
+      "sha256": "e133c79dbe273cd2e2417643352457a5aebff566d6066b19b1e10f4b941155c0",
+      "origin": "blast/cache/cache1_2c/sources/muzzle_medium_256.nfxv"
+    },
+    {
+      "target": "cache1_2c/sources/muzzle_medium_512.nfxv",
+      "path": "art/atelier/inputs/cache1_2c/sources/muzzle_medium_512.nfxv",
+      "size": 1663942,
+      "sha256": "5ecf5c43c138c985cf70036f7a63e324fce29b6d7ea991c268641613e5a98134",
+      "origin": "blast/cache/cache1_2c/sources/muzzle_medium_512.nfxv"
+    },
+    {
+      "target": "cache1_2c/sources/muzzle_small_256.nfxv",
+      "path": "art/atelier/inputs/cache1_2c/sources/muzzle_small_256.nfxv",
+      "size": 310283,
+      "sha256": "862c61057c5f8e29c49db47e12bc624d3985ffa515a83d1800cfd3af7ebef98c",
+      "origin": "blast/cache/cache1_2c/sources/muzzle_small_256.nfxv"
+    },
+    {
+      "target": "cache1_2c/sources/muzzle_small_512.nfxv",
+      "path": "art/atelier/inputs/cache1_2c/sources/muzzle_small_512.nfxv",
+      "size": 745322,
+      "sha256": "248a18d4ecfa2010d07c54dea28210ef71a1fc5edd9f8882df64fb9ce8b58bec",
+      "origin": "blast/cache/cache1_2c/sources/muzzle_small_512.nfxv"
+    },
+    {
+      "target": "cache1_2c/src/Art.cs",
+      "path": "art/atelier/inputs/cache1_2c/src/Art.cs",
+      "size": 8779,
+      "sha256": "eb1018ca42a8d34b6fa740053589c6f31b62a4e30141d059e85b17bf3227fe04",
+      "origin": "blast/cache/cache1_2c/src/Art.cs"
+    },
+    {
+      "target": "cache1_2c/src/AssetIdentity.cs",
+      "path": "art/atelier/inputs/cache1_2c/src/AssetIdentity.cs",
+      "size": 4952,
+      "sha256": "86551c6ab8eb864d7bdbb98f4364654ebbbd40cb6f56b2c5d019cfdc844ec102",
+      "origin": "blast/cache/cache1_2c/src/AssetIdentity.cs"
+    },
+    {
+      "target": "cache1_2c/src/C2Plume.cs",
+      "path": "art/atelier/inputs/cache1_2c/src/C2Plume.cs",
+      "size": 7463,
+      "sha256": "2c9ba1fd772b700be61019f9fce456035ca121ed4f2e1f5a51c881493e94b9a9",
+      "origin": "blast/cache/cache1_2c/src/C2Plume.cs"
+    },
+    {
+      "target": "cache1_2c/src/Cache1Library.cs",
+      "path": "art/atelier/inputs/cache1_2c/src/Cache1Library.cs",
+      "size": 5707,
+      "sha256": "aaed34c419ba3a38588f939b1f55146119c9fcb1d7d9fa2af2566401b0b1a579",
+      "origin": "blast/cache/cache1_2c/src/Cache1Library.cs"
+    },
+    {
+      "target": "cache1_2c/src/CachePlume.cs",
+      "path": "art/atelier/inputs/cache1_2c/src/CachePlume.cs",
+      "size": 3574,
+      "sha256": "abd5383ba94685d3d160d3e5262d7435fe730ec5e8d9d66bf41d75057ee51815",
+      "origin": "blast/cache/cache1_2c/src/CachePlume.cs"
+    },
+    {
+      "target": "cache1_2c/src/DepthSlices.cs",
+      "path": "art/atelier/inputs/cache1_2c/src/DepthSlices.cs",
+      "size": 6848,
+      "sha256": "856a19558a348317ca6076974bb8fcadc582f20356a9538b3c180f9d36074cef",
+      "origin": "blast/cache/cache1_2c/src/DepthSlices.cs"
+    },
+    {
+      "target": "cache1_2c/src/Diagnostics.cs",
+      "path": "art/atelier/inputs/cache1_2c/src/Diagnostics.cs",
+      "size": 682,
+      "sha256": "9d5675a23555d6b95829b1da5bb208ea6979816ebe57ed8631ad90ffff987785",
+      "origin": "blast/cache/cache1_2c/src/Diagnostics.cs"
+    },
+    {
+      "target": "cache1_2c/src/FrameGuard.cs",
+      "path": "art/atelier/inputs/cache1_2c/src/FrameGuard.cs",
+      "size": 1106,
+      "sha256": "5217bdfc941a9a822b93264c2a6171aea0717706590902a46b38148c405143cf",
+      "origin": "blast/cache/cache1_2c/src/FrameGuard.cs"
+    },
+    {
+      "target": "cache1_2c/src/FxAudit.cs",
+      "path": "art/atelier/inputs/cache1_2c/src/FxAudit.cs",
+      "size": 5211,
+      "sha256": "d68281c270ba6dd652347a2c5223d2ddf9d5a817572ee5de7807d27a5b369790",
+      "origin": "blast/cache/cache1_2c/src/FxAudit.cs"
+    },
+    {
+      "target": "cache1_2c/src/GunVisual.cs",
+      "path": "art/atelier/inputs/cache1_2c/src/GunVisual.cs",
+      "size": 5144,
+      "sha256": "e39c94a090e37d716f8df67847dc86adc86edf235a43cf0f3302d6eec771978c",
+      "origin": "blast/cache/cache1_2c/src/GunVisual.cs"
+    },
+    {
+      "target": "cache1_2c/src/HitProbe.cs",
+      "path": "art/atelier/inputs/cache1_2c/src/HitProbe.cs",
+      "size": 2411,
+      "sha256": "9d6e1d8fa24151194bf029d71c5d539cd1455c4a057628c7f8839d396475de3d",
+      "origin": "blast/cache/cache1_2c/src/HitProbe.cs"
+    },
+    {
+      "target": "cache1_2c/src/HullReceivers.cs",
+      "path": "art/atelier/inputs/cache1_2c/src/HullReceivers.cs",
+      "size": 2397,
+      "sha256": "82ef632bc9080dd85f6f34ddae9d9ce658ba4bc73e76fb95ff37d8ded1f8a604",
+      "origin": "blast/cache/cache1_2c/src/HullReceivers.cs"
+    },
+    {
+      "target": "cache1_2c/src/MuzzleFlashRig.cs",
+      "path": "art/atelier/inputs/cache1_2c/src/MuzzleFlashRig.cs",
+      "size": 18316,
+      "sha256": "821def938109be661eaa5aecd19e03b93bfd700af3d82303ee3cbfe1797ed64c",
+      "origin": "blast/cache/cache1_2c/src/MuzzleFlashRig.cs"
+    },
+    {
+      "target": "cache1_2c/src/MuzzleStyle.cs",
+      "path": "art/atelier/inputs/cache1_2c/src/MuzzleStyle.cs",
+      "size": 1812,
+      "sha256": "9003e5bc8de10b10d117c60ff992647102c266bf81d7d6d697d6ebda34b23bd1",
+      "origin": "blast/cache/cache1_2c/src/MuzzleStyle.cs"
+    },
+    {
+      "target": "cache1_2c/src/Plugin.cs",
+      "path": "art/atelier/inputs/cache1_2c/src/Plugin.cs",
+      "size": 16338,
+      "sha256": "a2f0dfb4abb7824b3a14ede37f14c4b750ffe735493e7f3032435623170543fe",
+      "origin": "blast/cache/cache1_2c/src/Plugin.cs"
+    },
+    {
+      "target": "cache1_2c/src/SpriteShader.cs",
+      "path": "art/atelier/inputs/cache1_2c/src/SpriteShader.cs",
+      "size": 1094,
+      "sha256": "59458175018bb625fba0104382b06ded53229d59564c2719f854f13486bc4b94",
+      "origin": "blast/cache/cache1_2c/src/SpriteShader.cs"
+    },
+    {
+      "target": "cache1_2c/src/Tier.cs",
+      "path": "art/atelier/inputs/cache1_2c/src/Tier.cs",
+      "size": 833,
+      "sha256": "e7e0e16cf8363c77488e0c7f07372f54ffe34546c75508e401ca7b840d1de928",
+      "origin": "blast/cache/cache1_2c/src/Tier.cs"
+    },
+    {
+      "target": "cache1_2c/src/Visuals.cs",
+      "path": "art/atelier/inputs/cache1_2c/src/Visuals.cs",
+      "size": 41727,
+      "sha256": "82dd00a7dc33661425cbab4034eaa818b6cacdf4d3fb191a4be78c8b937e2718",
+      "origin": "blast/cache/cache1_2c/src/Visuals.cs"
+    },
+    {
+      "target": "cache1_2c/src/VolumeArt.cs",
+      "path": "art/atelier/inputs/cache1_2c/src/VolumeArt.cs",
+      "size": 12802,
+      "sha256": "4cf43c9b862312033aa9795d87833fee74de1d90e55c1cf362048d67693c76f3",
+      "origin": "blast/cache/cache1_2c/src/VolumeArt.cs"
+    },
+    {
+      "target": "cache1_2ccc/README.md",
+      "path": "plugins/WotsCombatFX/reproduction/cache1_2ccc/Cache1_2ccc-source.zip",
+      "size": 4508,
+      "sha256": "1b2163ee024846dcad42f90c508cc2fa30325e584e4b4f4ff6494c325d08a9ac",
+      "origin": "blast/cache/cache1_2ccc/README.md",
+      "zip_member": "README.md"
+    },
+    {
+      "target": "cache1_2ccc/SHA256SUMS.txt",
+      "path": "art/atelier/inputs/cache1_2ccc/SHA256SUMS.txt",
+      "size": 9837,
+      "sha256": "79da300ca7ecafb1d8044307927679b6375cd5bdaf989a80ae8a919ebd8258b5",
+      "origin": "blast/cache/cache1_2ccc/SHA256SUMS.txt"
+    },
+    {
+      "target": "cache1_2ccc/art/plates/Kongo_day.png",
+      "path": "plugins/WotsCombatFX/reproduction/cache1_2ccc/Cache1_2ccc-source.zip",
+      "size": 360503,
+      "sha256": "9c79f434e4f3c69a70801d5ca9bcf28a72fb063f9fc03d66e31acab3be7c4803",
+      "origin": "blast/cache/cache1_2ccc/art/plates/Kongo_day.png",
+      "zip_member": "art/plates/Kongo_day.png"
+    },
+    {
+      "target": "cache1_2ccc/art/plates/Kongo_depth.png",
+      "path": "plugins/WotsCombatFX/reproduction/cache1_2ccc/Cache1_2ccc-source.zip",
+      "size": 49028,
+      "sha256": "4dd50c0effda2622cb92ec6a18959b6465485f15ed191f2b11259dc76f392d0d",
+      "origin": "blast/cache/cache1_2ccc/art/plates/Kongo_depth.png",
+      "zip_member": "art/plates/Kongo_depth.png"
+    },
+    {
+      "target": "cache1_2ccc/art/registration.json",
+      "path": "plugins/WotsCombatFX/reproduction/cache1_2ccc/Cache1_2ccc-source.zip",
+      "size": 223,
+      "sha256": "f6e278d4d9c41315a6a1a258a0d60240ef378922d0b73e727550e8349107b18b",
+      "origin": "blast/cache/cache1_2ccc/art/registration.json",
+      "zip_member": "art/registration.json"
+    },
+    {
+      "target": "cache1_2ccc/art/roll.rgba",
+      "path": "plugins/WotsCombatFX/reproduction/cache1_2ccc/Cache1_2ccc-source.zip",
+      "size": 169869312,
+      "sha256": "2da833ede74c25867c2256ce2eb6f922b724db5c1e2c8a36a07f90e20b354f4a",
+      "origin": "blast/cache/cache1_2ccc/art/roll.rgba",
+      "zip_member": "art/roll.rgba"
+    },
+    {
+      "target": "cache1_2ccc/art/runtime-art/muzzle_jet_512.bc3",
+      "path": "plugins/WotsCombatFX/reproduction/cache1_2ccc/Cache1_2ccc-source.zip",
+      "size": 524288,
+      "sha256": "45a7e43a0ffb0d9fd7cb0eab73734efed1fe21095d7ae0c1edcf7fb0d7ba7b9b",
+      "origin": "blast/cache/cache1_2ccc/art/runtime-art/muzzle_jet_512.bc3",
+      "zip_member": "art/runtime-art/muzzle_jet_512.bc3"
+    },
+    {
+      "target": "cache1_2ccc/art/runtime-art/muzzle_large_512.nfxd",
+      "path": "plugins/WotsCombatFX/reproduction/cache1_2ccc/Cache1_2ccc-source.zip",
+      "size": 2888,
+      "sha256": "6a09f5bc7a24ab3659575cd3d476e6929a19b6a501fc9ce0f077c88dafdb9731",
+      "origin": "blast/cache/cache1_2ccc/art/runtime-art/muzzle_large_512.nfxd",
+      "zip_member": "art/runtime-art/muzzle_large_512.nfxd"
+    },
+    {
+      "target": "cache1_2ccc/art/runtime-art/muzzle_large_512.nfxv",
+      "path": "plugins/WotsCombatFX/reproduction/cache1_2ccc/Cache1_2ccc-source.zip",
+      "size": 3170611,
+      "sha256": "45849b8850ee1b644398aec289708fddaf90d8001aa568d75a6ecefdb86c5e8a",
+      "origin": "blast/cache/cache1_2ccc/art/runtime-art/muzzle_large_512.nfxv",
+      "zip_member": "art/runtime-art/muzzle_large_512.nfxv"
+    },
+    {
+      "target": "cache1_2ccc/art/runtime-art/muzzle_medium_512.nfxd",
+      "path": "plugins/WotsCombatFX/reproduction/cache1_2ccc/Cache1_2ccc-source.zip",
+      "size": 2168,
+      "sha256": "758286bd635dd14363d241e2c0e95c8b82d52a9573f54eeaf74e463342f97e8e",
+      "origin": "blast/cache/cache1_2ccc/art/runtime-art/muzzle_medium_512.nfxd",
+      "zip_member": "art/runtime-art/muzzle_medium_512.nfxd"
+    },
+    {
+      "target": "cache1_2ccc/art/runtime-art/muzzle_medium_512.nfxv",
+      "path": "plugins/WotsCombatFX/reproduction/cache1_2ccc/Cache1_2ccc-source.zip",
+      "size": 1663942,
+      "sha256": "7d282c2ebd2a42cd06ddaf8484952b103c7d063f433f3fd253c2038980994b46",
+      "origin": "blast/cache/cache1_2ccc/art/runtime-art/muzzle_medium_512.nfxv",
+      "zip_member": "art/runtime-art/muzzle_medium_512.nfxv"
+    },
+    {
+      "target": "cache1_2ccc/art/runtime-art/muzzle_small_512.nfxd",
+      "path": "plugins/WotsCombatFX/reproduction/cache1_2ccc/Cache1_2ccc-source.zip",
+      "size": 1288,
+      "sha256": "99404e34f7841956fabb27565f5c437e70b7dba8736a258deadbb8704087c367",
+      "origin": "blast/cache/cache1_2ccc/art/runtime-art/muzzle_small_512.nfxd",
+      "zip_member": "art/runtime-art/muzzle_small_512.nfxd"
+    },
+    {
+      "target": "cache1_2ccc/art/runtime-art/muzzle_small_512.nfxv",
+      "path": "plugins/WotsCombatFX/reproduction/cache1_2ccc/Cache1_2ccc-source.zip",
+      "size": 745322,
+      "sha256": "24e9dc79129cdce3bd9d2b93d2fb4297c31aaa756c7521d7021240ecb9b98a26",
+      "origin": "blast/cache/cache1_2ccc/art/runtime-art/muzzle_small_512.nfxv",
+      "zip_member": "art/runtime-art/muzzle_small_512.nfxv"
+    },
+    {
+      "target": "cache1_2ccc/art/shaders/ContextDepth.shader",
+      "path": "plugins/WotsCombatFX/reproduction/cache1_2ccc/Cache1_2ccc-source.zip",
+      "size": 448,
+      "sha256": "2ff276631af094d6f2b4d63dbd68428b2d7cff8f4fdaaa7c20332292ee34f477",
+      "origin": "blast/cache/cache1_2ccc/art/shaders/ContextDepth.shader",
+      "zip_member": "art/shaders/ContextDepth.shader"
+    },
+    {
+      "target": "cache1_2ccc/art/shaders/ContextSea.shader",
+      "path": "plugins/WotsCombatFX/reproduction/cache1_2ccc/Cache1_2ccc-source.zip",
+      "size": 922,
+      "sha256": "7d7125d4335e3465ecbb92caf2f711312eb4b77e23833b313d44f717befde3a7",
+      "origin": "blast/cache/cache1_2ccc/art/shaders/ContextSea.shader",
+      "zip_member": "art/shaders/ContextSea.shader"
+    },
+    {
+      "target": "cache1_2ccc/art/shaders/NavalFXMuzzle.shader",
+      "path": "plugins/WotsCombatFX/reproduction/cache1_2ccc/Cache1_2ccc-source.zip",
+      "size": 18335,
+      "sha256": "d6644209ab53f401eca2a3b94d0b1a2bfd2b2345946d953aea0924b25a66589b",
+      "origin": "blast/cache/cache1_2ccc/art/shaders/NavalFXMuzzle.shader",
+      "zip_member": "art/shaders/NavalFXMuzzle.shader"
+    },
+    {
+      "target": "cache1_2ccc/art/shaders/NavalFXSlice.cginc",
+      "path": "plugins/WotsCombatFX/reproduction/cache1_2ccc/Cache1_2ccc-source.zip",
+      "size": 798,
+      "sha256": "b12ce8c467aa851aba05ca45fb8727da79c35c6572c4068f6e84bbdcfdb77285",
+      "origin": "blast/cache/cache1_2ccc/art/shaders/NavalFXSlice.cginc",
+      "zip_member": "art/shaders/NavalFXSlice.cginc"
+    },
+    {
+      "target": "cache1_2ccc/art/shaders/NavalFXVolume.shader",
+      "path": "plugins/WotsCombatFX/reproduction/cache1_2ccc/Cache1_2ccc-source.zip",
+      "size": 13267,
+      "sha256": "a994211a3f99267abf50d9091ded0b524d8f942a96aadaaac9eb53b75a7f73cb",
+      "origin": "blast/cache/cache1_2ccc/art/shaders/NavalFXVolume.shader",
+      "zip_member": "art/shaders/NavalFXVolume.shader"
+    },
+    {
+      "target": "cache1_2ccc/delivery/01_Kongo_before_after_1x.mp4",
+      "path": "art/atelier/inputs/cache1_2ccc/delivery/01_Kongo_before_after_1x.mp4",
+      "size": 536909,
+      "sha256": "092441ded9ca380b2894bb13b127d75720725814a4a40fb0ffe38de9cb4ff0f5",
+      "origin": "blast/cache/cache1_2ccc/delivery/01_Kongo_before_after_1x.mp4"
+    },
+    {
+      "target": "cache1_2ccc/delivery/02_Kongo_source_before_new_1x.mp4",
+      "path": "art/atelier/inputs/cache1_2ccc/delivery/02_Kongo_source_before_new_1x.mp4",
+      "size": 478904,
+      "sha256": "35aa4faaed8474daee5ac460cb873a9fe23262be137071bcc9c9ab68e13fa05d",
+      "origin": "blast/cache/cache1_2ccc/delivery/02_Kongo_source_before_new_1x.mp4"
+    },
+    {
+      "target": "cache1_2ccc/delivery/03_Three_sizes_side_oblique_1x.mp4",
+      "path": "art/atelier/inputs/cache1_2ccc/delivery/03_Three_sizes_side_oblique_1x.mp4",
+      "size": 846787,
+      "sha256": "97422831056ffc5b4abb91ef968ceb7bc81fe45bacdd591ead8d56276f4c357a",
+      "origin": "blast/cache/cache1_2ccc/delivery/03_Three_sizes_side_oblique_1x.mp4"
+    },
+    {
+      "target": "cache1_2ccc/delivery/04_Complete_lifetimes_1x.mp4",
+      "path": "art/atelier/inputs/cache1_2ccc/delivery/04_Complete_lifetimes_1x.mp4",
+      "size": 354655,
+      "sha256": "677a5ce1957fe596b7ffe7be4e33cd7bb78603c074aa6cb321a32df6ecbcfe87",
+      "origin": "blast/cache/cache1_2ccc/delivery/04_Complete_lifetimes_1x.mp4"
+    },
+    {
+      "target": "cache1_2ccc/delivery/05_Frozen_orbits.mp4",
+      "path": "art/atelier/inputs/cache1_2ccc/delivery/05_Frozen_orbits.mp4",
+      "size": 443373,
+      "sha256": "488a8811ed0bd5890aabe7de6a8ae2dc089edd5aab1330279d0e57ecf3cf10a9",
+      "origin": "blast/cache/cache1_2ccc/delivery/05_Frozen_orbits.mp4"
+    },
+    {
+      "target": "cache1_2ccc/licenses/ASSET-LICENSE.md",
+      "path": "plugins/WotsCombatFX/reproduction/cache1_2ccc/Cache1_2ccc-source.zip",
+      "size": 480,
+      "sha256": "787d0496d6eef0ec6f44cceb97aedfb0f13472b8e71aa252f20c675975c9a39c",
+      "origin": "blast/cache/cache1_2ccc/licenses/ASSET-LICENSE.md",
+      "zip_member": "licenses/ASSET-LICENSE.md"
+    },
+    {
+      "target": "cache1_2ccc/licenses/CETO-MIT-NOTICE.txt",
+      "path": "plugins/WotsCombatFX/reproduction/cache1_2ccc/Cache1_2ccc-source.zip",
+      "size": 1866,
+      "sha256": "3d351385e5d5da0244d933069519d32bb70335bfc4ca33c59a5087aa15cca89c",
+      "origin": "blast/cache/cache1_2ccc/licenses/CETO-MIT-NOTICE.txt",
+      "zip_member": "licenses/CETO-MIT-NOTICE.txt"
+    },
+    {
+      "target": "cache1_2ccc/licenses/LICENSE",
+      "path": "plugins/WotsCombatFX/reproduction/cache1_2ccc/Cache1_2ccc-source.zip",
+      "size": 35149,
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "origin": "blast/cache/cache1_2ccc/licenses/LICENSE",
+      "zip_member": "licenses/LICENSE"
+    },
+    {
+      "target": "cache1_2ccc/licenses/LICENSE-EXCEPTION.md",
+      "path": "plugins/WotsCombatFX/reproduction/cache1_2ccc/Cache1_2ccc-source.zip",
+      "size": 3536,
+      "sha256": "bc90bf60354583eef7e97820a9ec6626c99ded53288b485c71103f0f27ca91fc",
+      "origin": "blast/cache/cache1_2ccc/licenses/LICENSE-EXCEPTION.md",
+      "zip_member": "licenses/LICENSE-EXCEPTION.md"
+    },
+    {
+      "target": "cache1_2ccc/licenses/PREVIEW-SCENE.md",
+      "path": "plugins/WotsCombatFX/reproduction/cache1_2ccc/Cache1_2ccc-source.zip",
+      "size": 678,
+      "sha256": "d1da1e7e1faa43713983cc317ca1086c4f015dc8149aa0848149ea038902bd4b",
+      "origin": "blast/cache/cache1_2ccc/licenses/PREVIEW-SCENE.md",
+      "zip_member": "licenses/PREVIEW-SCENE.md"
+    },
+    {
+      "target": "cache1_2ccc/licenses/THIRD-PARTY-NOTICES.md",
+      "path": "plugins/WotsCombatFX/reproduction/cache1_2ccc/Cache1_2ccc-source.zip",
+      "size": 2380,
+      "sha256": "b58b769cc8b0da95a4911a80396ece1126783a87334edb9b795fa0544cfbd33c",
+      "origin": "blast/cache/cache1_2ccc/licenses/THIRD-PARTY-NOTICES.md",
+      "zip_member": "licenses/THIRD-PARTY-NOTICES.md"
+    },
+    {
+      "target": "cache1_2ccc/reference/2ccc_r2/runtime-art/muzzle_large_512.nfxv",
+      "path": "plugins/WotsCombatFX/reproduction/cache1_2ccc/Cache1_2ccc-source.zip",
+      "size": 3170611,
+      "sha256": "0548b75c99808a7c617ef036fb3318884b4e54744dea18e68eb95db6747f0d60",
+      "origin": "blast/cache/cache1_2ccc/reference/2ccc_r2/runtime-art/muzzle_large_512.nfxv",
+      "zip_member": "reference/2ccc_r2/runtime-art/muzzle_large_512.nfxv"
+    },
+    {
+      "target": "cache1_2ccc/reference/2ccc_r2/runtime-art/muzzle_medium_512.nfxv",
+      "path": "plugins/WotsCombatFX/reproduction/cache1_2ccc/Cache1_2ccc-source.zip",
+      "size": 1663942,
+      "sha256": "5ecf5c43c138c985cf70036f7a63e324fce29b6d7ea991c268641613e5a98134",
+      "origin": "blast/cache/cache1_2ccc/reference/2ccc_r2/runtime-art/muzzle_medium_512.nfxv",
+      "zip_member": "reference/2ccc_r2/runtime-art/muzzle_medium_512.nfxv"
+    },
+    {
+      "target": "cache1_2ccc/reference/2ccc_r2/runtime-art/muzzle_small_512.nfxv",
+      "path": "plugins/WotsCombatFX/reproduction/cache1_2ccc/Cache1_2ccc-source.zip",
+      "size": 745322,
+      "sha256": "248a18d4ecfa2010d07c54dea28210ef71a1fc5edd9f8882df64fb9ce8b58bec",
+      "origin": "blast/cache/cache1_2ccc/reference/2ccc_r2/runtime-art/muzzle_small_512.nfxv",
+      "zip_member": "reference/2ccc_r2/runtime-art/muzzle_small_512.nfxv"
+    },
+    {
+      "target": "cache1_2ccc/reference/previous_r3/runtime-art/muzzle_large_512.nfxv",
+      "path": "plugins/WotsCombatFX/reproduction/cache1_2ccc/Cache1_2ccc-source.zip",
+      "size": 8492932,
+      "sha256": "35902f3a6c17b311995d8ccdf1dd5758d6105fbbb4a0b6b462663dd1193ddaa7",
+      "origin": "blast/cache/cache1_2ccc/reference/previous_r3/runtime-art/muzzle_large_512.nfxv",
+      "zip_member": "reference/previous_r3/runtime-art/muzzle_large_512.nfxv"
+    },
+    {
+      "target": "cache1_2ccc/reference/previous_r3/runtime-art/muzzle_medium_512.nfxv",
+      "path": "plugins/WotsCombatFX/reproduction/cache1_2ccc/Cache1_2ccc-source.zip",
+      "size": 4857762,
+      "sha256": "acafb2afd0e37a7a923de39a0cf9aeb22c66cbbfa82f41041b76210d434441d5",
+      "origin": "blast/cache/cache1_2ccc/reference/previous_r3/runtime-art/muzzle_medium_512.nfxv",
+      "zip_member": "reference/previous_r3/runtime-art/muzzle_medium_512.nfxv"
+    },
+    {
+      "target": "cache1_2ccc/reference/previous_r3/runtime-art/muzzle_small_512.nfxv",
+      "path": "plugins/WotsCombatFX/reproduction/cache1_2ccc/Cache1_2ccc-source.zip",
+      "size": 3384912,
+      "sha256": "465c615b7d3246787964106a535423347925316a0cfde1e0b6ee00ddd31725b2",
+      "origin": "blast/cache/cache1_2ccc/reference/previous_r3/runtime-art/muzzle_small_512.nfxv",
+      "zip_member": "reference/previous_r3/runtime-art/muzzle_small_512.nfxv"
+    },
+    {
+      "target": "cache1_2ccc/reference/previous_r3/shaders/NavalFXSlice.cginc",
+      "path": "plugins/WotsCombatFX/reproduction/cache1_2ccc/Cache1_2ccc-source.zip",
+      "size": 798,
+      "sha256": "b12ce8c467aa851aba05ca45fb8727da79c35c6572c4068f6e84bbdcfdb77285",
+      "origin": "blast/cache/cache1_2ccc/reference/previous_r3/shaders/NavalFXSlice.cginc",
+      "zip_member": "reference/previous_r3/shaders/NavalFXSlice.cginc"
+    },
+    {
+      "target": "cache1_2ccc/reference/previous_r3/shaders/NavalFXVolume.shader",
+      "path": "plugins/WotsCombatFX/reproduction/cache1_2ccc/Cache1_2ccc-source.zip",
+      "size": 14674,
+      "sha256": "e5b763eb284bb91f075fb0add9d23cad6eafb3ce06d34cd1a80e44084ff35e21",
+      "origin": "blast/cache/cache1_2ccc/reference/previous_r3/shaders/NavalFXVolume.shader",
+      "zip_member": "reference/previous_r3/shaders/NavalFXVolume.shader"
+    },
+    {
+      "target": "cache1_2ccc/reference/source/shaders/NavalFXVolume.shader",
+      "path": "plugins/WotsCombatFX/reproduction/cache1_2ccc/Cache1_2ccc-source.zip",
+      "size": 12720,
+      "sha256": "591334c633037402b297fc14e4ae4e4729f79a353572df0c88bd91363ae7bf7e",
+      "origin": "blast/cache/cache1_2ccc/reference/source/shaders/NavalFXVolume.shader",
+      "zip_member": "reference/source/shaders/NavalFXVolume.shader"
+    },
+    {
+      "target": "cache1_2ccc/reference/unchanged_fire.json",
+      "path": "plugins/WotsCombatFX/reproduction/cache1_2ccc/Cache1_2ccc-source.zip",
+      "size": 749,
+      "sha256": "6c3c36598cb5d00c337029c0590d831ef079c0f3d9ed422f95cb97e58c424cf6",
+      "origin": "blast/cache/cache1_2ccc/reference/unchanged_fire.json",
+      "zip_member": "reference/unchanged_fire.json"
+    },
+    {
+      "target": "cache1_2ccc/reference/visual/Original_Cache1_Kongo_first6s.mp4",
+      "path": "plugins/WotsCombatFX/reproduction/cache1_2ccc/Cache1_2ccc-source.zip",
+      "size": 1024294,
+      "sha256": "bb058d8c164b94b1c92ac3d04ae78af2beabb24fffbfe61bce47582bfa310a5a",
+      "origin": "blast/cache/cache1_2ccc/reference/visual/Original_Cache1_Kongo_first6s.mp4",
+      "zip_member": "reference/visual/Original_Cache1_Kongo_first6s.mp4"
+    },
+    {
+      "target": "cache1_2ccc/reproduce/Context.cs",
+      "path": "plugins/WotsCombatFX/reproduction/cache1_2ccc/Cache1_2ccc-source.zip",
+      "size": 5542,
+      "sha256": "b3c2571fce2d8d4f3977f39a0525c13ba9b6880231ae6ea20c33d326b5ce3416",
+      "origin": "blast/cache/cache1_2ccc/reproduce/Context.cs",
+      "zip_member": "reproduce/Context.cs"
+    },
+    {
+      "target": "cache1_2ccc/reproduce/Meshes.cs",
+      "path": "plugins/WotsCombatFX/reproduction/cache1_2ccc/Cache1_2ccc-source.zip",
+      "size": 5381,
+      "sha256": "2478542474e0142e88c913e35876da8867f348f57402aac6f9f4edcc11902aed",
+      "origin": "blast/cache/cache1_2ccc/reproduce/Meshes.cs",
+      "zip_member": "reproduce/Meshes.cs"
+    },
+    {
+      "target": "cache1_2ccc/reproduce/Table.cs",
+      "path": "plugins/WotsCombatFX/reproduction/cache1_2ccc/Cache1_2ccc-source.zip",
+      "size": 10515,
+      "sha256": "edb93684d16004b693365253b51174f2d9bf47a18d2642d2ea088a8627482410",
+      "origin": "blast/cache/cache1_2ccc/reproduce/Table.cs",
+      "zip_member": "reproduce/Table.cs"
+    },
+    {
+      "target": "cache1_2ccc/reproduce/bake.cmd",
+      "path": "plugins/WotsCombatFX/reproduction/cache1_2ccc/Cache1_2ccc-source.zip",
+      "size": 293,
+      "sha256": "9dbe490e509d106f9b3fbab5558fa781a7352c28c97f01a7d1560ca00bc9ccea",
+      "origin": "blast/cache/cache1_2ccc/reproduce/bake.cmd",
+      "zip_member": "reproduce/bake.cmd"
+    },
+    {
+      "target": "cache1_2ccc/reproduce/check4.py",
+      "path": "plugins/WotsCombatFX/reproduction/cache1_2ccc/Cache1_2ccc-source.zip",
+      "size": 3577,
+      "sha256": "dbad083297faf8a82fe5a741df91d40dc97927841e84de730bacf60e8c8fdfd3",
+      "origin": "blast/cache/cache1_2ccc/reproduce/check4.py",
+      "zip_member": "reproduce/check4.py"
+    },
+    {
+      "target": "cache1_2ccc/reproduce/guard-render.ps1",
+      "path": "plugins/WotsCombatFX/reproduction/cache1_2ccc/Cache1_2ccc-source.zip",
+      "size": 1059,
+      "sha256": "bc1cdd878625ee0749f2da5faa1884eb02f4f1ad02644e6dabacc3cbcd7abbf0",
+      "origin": "blast/cache/cache1_2ccc/reproduce/guard-render.ps1",
+      "zip_member": "reproduce/guard-render.ps1"
+    },
+    {
+      "target": "cache1_2ccc/reproduce/media4.py",
+      "path": "plugins/WotsCombatFX/reproduction/cache1_2ccc/Cache1_2ccc-source.zip",
+      "size": 3754,
+      "sha256": "dbf5074e84543d7c52fc4230674dbb38b68bbf3d52a7828211b96d8bc1cae9ce",
+      "origin": "blast/cache/cache1_2ccc/reproduce/media4.py",
+      "zip_member": "reproduce/media4.py"
+    },
+    {
+      "target": "cache1_2ccc/reproduce/pack_source.py",
+      "path": "plugins/WotsCombatFX/reproduction/cache1_2ccc/Cache1_2ccc-source.zip",
+      "size": 1739,
+      "sha256": "1cb53278b7ed91cc188e56e7630b231b793f21c8386476ce411dfcc00b889503",
+      "origin": "blast/cache/cache1_2ccc/reproduce/pack_source.py",
+      "zip_member": "reproduce/pack_source.py"
+    },
+    {
+      "target": "cache1_2ccc/reproduce/registration.py",
+      "path": "plugins/WotsCombatFX/reproduction/cache1_2ccc/Cache1_2ccc-source.zip",
+      "size": 1237,
+      "sha256": "6ca38d965be831b280d73c6bf8fdb2e53a68bcc97703f42b8f0e1876a0592170",
+      "origin": "blast/cache/cache1_2ccc/reproduce/registration.py",
+      "zip_member": "reproduce/registration.py"
+    },
+    {
+      "target": "cache1_2ccc/reproduce/render.ps1",
+      "path": "plugins/WotsCombatFX/reproduction/cache1_2ccc/Cache1_2ccc-source.zip",
+      "size": 1580,
+      "sha256": "960c2622ff57ddd011cc7197bc83a8fb26e8e8ecee21d28cde779e260f650b3a",
+      "origin": "blast/cache/cache1_2ccc/reproduce/render.ps1",
+      "zip_member": "reproduce/render.ps1"
+    },
+    {
+      "target": "cache1_2ccc/reproduce/review4.py",
+      "path": "plugins/WotsCombatFX/reproduction/cache1_2ccc/Cache1_2ccc-source.zip",
+      "size": 3232,
+      "sha256": "a5d0384d902675b2a73066186cca51e448b8fde5f13eb22f0de08eb30c45604b",
+      "origin": "blast/cache/cache1_2ccc/reproduce/review4.py",
+      "zip_member": "reproduce/review4.py"
+    },
+    {
+      "target": "cache1_2ccc/reproduce/roll.cpp",
+      "path": "plugins/WotsCombatFX/reproduction/cache1_2ccc/Cache1_2ccc-source.zip",
+      "size": 5278,
+      "sha256": "afde229a2cbe1f5c585fde84652ea979b59d1b418a108c1b766ff964c5ebf1a2",
+      "origin": "blast/cache/cache1_2ccc/reproduce/roll.cpp",
+      "zip_member": "reproduce/roll.cpp"
+    },
+    {
+      "target": "cache1_2ccc/review/01_all_01.jpg",
+      "path": "art/atelier/inputs/cache1_2ccc/review/01_all_01.jpg",
+      "size": 741365,
+      "sha256": "4269a986216567a0ce247c7f60f05e3d03c9f7533d4f6e9794d1267915532eeb",
+      "origin": "blast/cache/cache1_2ccc/review/01_all_01.jpg"
+    },
+    {
+      "target": "cache1_2ccc/review/01_all_02.jpg",
+      "path": "art/atelier/inputs/cache1_2ccc/review/01_all_02.jpg",
+      "size": 732739,
+      "sha256": "7558644e50eee5767a3a3db6d8e9f410707d260f91ff8a4722fd1d35a4a9b492",
+      "origin": "blast/cache/cache1_2ccc/review/01_all_02.jpg"
+    },
+    {
+      "target": "cache1_2ccc/review/01_all_03.jpg",
+      "path": "art/atelier/inputs/cache1_2ccc/review/01_all_03.jpg",
+      "size": 382839,
+      "sha256": "3dda86d87c6826da58b9690cb63259cdee1f2227cf3fb6456376f5a483ada57b",
+      "origin": "blast/cache/cache1_2ccc/review/01_all_03.jpg"
+    },
+    {
+      "target": "cache1_2ccc/review/02_all_01.jpg",
+      "path": "art/atelier/inputs/cache1_2ccc/review/02_all_01.jpg",
+      "size": 570838,
+      "sha256": "def9c9472af862699682ad62125b8fea2edc216d89eb6de3e3a67acb86990416",
+      "origin": "blast/cache/cache1_2ccc/review/02_all_01.jpg"
+    },
+    {
+      "target": "cache1_2ccc/review/02_all_02.jpg",
+      "path": "art/atelier/inputs/cache1_2ccc/review/02_all_02.jpg",
+      "size": 569489,
+      "sha256": "0237b16e68757b11009da8df8e36fbed56204687a7609fce406ed6a4f6738786",
+      "origin": "blast/cache/cache1_2ccc/review/02_all_02.jpg"
+    },
+    {
+      "target": "cache1_2ccc/review/02_all_03.jpg",
+      "path": "art/atelier/inputs/cache1_2ccc/review/02_all_03.jpg",
+      "size": 295509,
+      "sha256": "dc8f747656dd7aa3392ab8724f5cf165006767757cdcb02775aa1e3cc59f2fd6",
+      "origin": "blast/cache/cache1_2ccc/review/02_all_03.jpg"
+    },
+    {
+      "target": "cache1_2ccc/review/03_all_01.jpg",
+      "path": "art/atelier/inputs/cache1_2ccc/review/03_all_01.jpg",
+      "size": 263599,
+      "sha256": "9a516bda7c390c094e7d6a5caaed6c5d80abb3148aa9ff0eb5a442516641731f",
+      "origin": "blast/cache/cache1_2ccc/review/03_all_01.jpg"
+    },
+    {
+      "target": "cache1_2ccc/review/03_all_02.jpg",
+      "path": "art/atelier/inputs/cache1_2ccc/review/03_all_02.jpg",
+      "size": 341357,
+      "sha256": "46f082930c37f94e4505614168c450cf4d929dcf1103e2b15103b39c0abaf1e6",
+      "origin": "blast/cache/cache1_2ccc/review/03_all_02.jpg"
+    },
+    {
+      "target": "cache1_2ccc/review/03_all_03.jpg",
+      "path": "art/atelier/inputs/cache1_2ccc/review/03_all_03.jpg",
+      "size": 326364,
+      "sha256": "c742e1d2093971572782884ce73bcf5614e6c085191d7d22f5abf73b0028ad4b",
+      "origin": "blast/cache/cache1_2ccc/review/03_all_03.jpg"
+    },
+    {
+      "target": "cache1_2ccc/review/03_all_04.jpg",
+      "path": "art/atelier/inputs/cache1_2ccc/review/03_all_04.jpg",
+      "size": 275590,
+      "sha256": "034fa6fbab0d9891f0f3c74e271e5fd42b6fc548325548aec4909bce6e97c031",
+      "origin": "blast/cache/cache1_2ccc/review/03_all_04.jpg"
+    },
+    {
+      "target": "cache1_2ccc/review/03_all_05.jpg",
+      "path": "art/atelier/inputs/cache1_2ccc/review/03_all_05.jpg",
+      "size": 352643,
+      "sha256": "b75dd8a6001e0a6d8d11e9472f26a28083f20320933df0bd8bc2ace7541a5ecd",
+      "origin": "blast/cache/cache1_2ccc/review/03_all_05.jpg"
+    },
+    {
+      "target": "cache1_2ccc/review/03_all_06.jpg",
+      "path": "art/atelier/inputs/cache1_2ccc/review/03_all_06.jpg",
+      "size": 248155,
+      "sha256": "8a4abfbeb5da62e6130aa4756700a82d75bd7d3a8605bc90e4a187cd24c2e540",
+      "origin": "blast/cache/cache1_2ccc/review/03_all_06.jpg"
+    },
+    {
+      "target": "cache1_2ccc/review/03_all_07.jpg",
+      "path": "art/atelier/inputs/cache1_2ccc/review/03_all_07.jpg",
+      "size": 306291,
+      "sha256": "56ffff31961884b67fa299973fe95055b12d130686ab82e7d5f2cabcdfd2322c",
+      "origin": "blast/cache/cache1_2ccc/review/03_all_07.jpg"
+    },
+    {
+      "target": "cache1_2ccc/review/03_all_08.jpg",
+      "path": "art/atelier/inputs/cache1_2ccc/review/03_all_08.jpg",
+      "size": 187906,
+      "sha256": "320f81b9092c7d5a9d6fc1bac76d6c69bffb5d71a98d0d0a3ef833900396cc7f",
+      "origin": "blast/cache/cache1_2ccc/review/03_all_08.jpg"
+    },
+    {
+      "target": "cache1_2ccc/review/04_all_01.jpg",
+      "path": "art/atelier/inputs/cache1_2ccc/review/04_all_01.jpg",
+      "size": 275884,
+      "sha256": "48401f31b229b02b0a2dbf9835cc8a28d5740f32419b7e05a088ab18c50af9ac",
+      "origin": "blast/cache/cache1_2ccc/review/04_all_01.jpg"
+    },
+    {
+      "target": "cache1_2ccc/review/04_all_02.jpg",
+      "path": "art/atelier/inputs/cache1_2ccc/review/04_all_02.jpg",
+      "size": 279454,
+      "sha256": "0d22302c71d142bc2fe8d42fdf7595221f50c3e8e48426926582b9d853b86a59",
+      "origin": "blast/cache/cache1_2ccc/review/04_all_02.jpg"
+    },
+    {
+      "target": "cache1_2ccc/review/04_all_03.jpg",
+      "path": "art/atelier/inputs/cache1_2ccc/review/04_all_03.jpg",
+      "size": 276409,
+      "sha256": "accc5e1b51456b1df6acdc3c9c2cc34b9cd92c3104fc9794a78eec50af8f0d4d",
+      "origin": "blast/cache/cache1_2ccc/review/04_all_03.jpg"
+    },
+    {
+      "target": "cache1_2ccc/review/04_all_04.jpg",
+      "path": "art/atelier/inputs/cache1_2ccc/review/04_all_04.jpg",
+      "size": 268347,
+      "sha256": "506314739d9e1b9595f4ae470febf10c843e6ead082f04dc94643f6726a983ff",
+      "origin": "blast/cache/cache1_2ccc/review/04_all_04.jpg"
+    },
+    {
+      "target": "cache1_2ccc/review/04_all_05.jpg",
+      "path": "art/atelier/inputs/cache1_2ccc/review/04_all_05.jpg",
+      "size": 278961,
+      "sha256": "37359a7b548646024abc8c2404f2df4ed566efaecba4f65b1eba508f4b91274b",
+      "origin": "blast/cache/cache1_2ccc/review/04_all_05.jpg"
+    },
+    {
+      "target": "cache1_2ccc/review/04_all_06.jpg",
+      "path": "art/atelier/inputs/cache1_2ccc/review/04_all_06.jpg",
+      "size": 267934,
+      "sha256": "fd73c96d17d7474c2d599369510a4f4cb7e6afe0a9eade2ff68a9bf98a5278c4",
+      "origin": "blast/cache/cache1_2ccc/review/04_all_06.jpg"
+    },
+    {
+      "target": "cache1_2ccc/review/04_all_07.jpg",
+      "path": "art/atelier/inputs/cache1_2ccc/review/04_all_07.jpg",
+      "size": 273068,
+      "sha256": "aed25a50429f8c4a740969083713182b2a60741cec30ace953ec70e5458120db",
+      "origin": "blast/cache/cache1_2ccc/review/04_all_07.jpg"
+    },
+    {
+      "target": "cache1_2ccc/review/04_all_08.jpg",
+      "path": "art/atelier/inputs/cache1_2ccc/review/04_all_08.jpg",
+      "size": 229894,
+      "sha256": "32db01a1a39acd3e147c168a6a98e64fe567e2698c27d47302720500cb7c7f8a",
+      "origin": "blast/cache/cache1_2ccc/review/04_all_08.jpg"
+    },
+    {
+      "target": "cache1_2ccc/review/04_overview.jpg",
+      "path": "art/atelier/inputs/cache1_2ccc/review/04_overview.jpg",
+      "size": 132275,
+      "sha256": "40281beecd2bfc1143c1de6427cfd43b0efb2a5640e38ccc5e3837b8d9fcab99",
+      "origin": "blast/cache/cache1_2ccc/review/04_overview.jpg"
+    },
+    {
+      "target": "cache1_2ccc/review/05_all_01.jpg",
+      "path": "art/atelier/inputs/cache1_2ccc/review/05_all_01.jpg",
+      "size": 389264,
+      "sha256": "ddf497aa19f7a0d4f7c733c0e8f132686216775c424d1dd5fc97b4d875345b93",
+      "origin": "blast/cache/cache1_2ccc/review/05_all_01.jpg"
+    },
+    {
+      "target": "cache1_2ccc/review/05_all_02.jpg",
+      "path": "art/atelier/inputs/cache1_2ccc/review/05_all_02.jpg",
+      "size": 378336,
+      "sha256": "50c7deac91be53ab972c35f5f54f8200d3e6c621524bd05d268788544d6bcfdb",
+      "origin": "blast/cache/cache1_2ccc/review/05_all_02.jpg"
+    },
+    {
+      "target": "cache1_2ccc/review/05_all_03.jpg",
+      "path": "art/atelier/inputs/cache1_2ccc/review/05_all_03.jpg",
+      "size": 393868,
+      "sha256": "9283b61f31bfdde9305de0f2992e5096364e3f1744181a5b4968ea1329c40ce9",
+      "origin": "blast/cache/cache1_2ccc/review/05_all_03.jpg"
+    },
+    {
+      "target": "cache1_2ccc/review/05_all_04.jpg",
+      "path": "art/atelier/inputs/cache1_2ccc/review/05_all_04.jpg",
+      "size": 361236,
+      "sha256": "4919513ed121a7c4185af6772494e7991862f7e19f1ed6625be940a8f9359a57",
+      "origin": "blast/cache/cache1_2ccc/review/05_all_04.jpg"
+    },
+    {
+      "target": "cache1_2ccc/review/05_all_05.jpg",
+      "path": "art/atelier/inputs/cache1_2ccc/review/05_all_05.jpg",
+      "size": 197402,
+      "sha256": "d0baab1718abfb12aafb9a550c5ae67a51f4cd9702afe03e01856748602eaf4a",
+      "origin": "blast/cache/cache1_2ccc/review/05_all_05.jpg"
+    },
+    {
+      "target": "cache1_2ccc/review/05_overview.jpg",
+      "path": "art/atelier/inputs/cache1_2ccc/review/05_overview.jpg",
+      "size": 110266,
+      "sha256": "97201e5fad1c14b8a817328660cc425036c227f3138eff568a3c90dcdd88f3ba",
+      "origin": "blast/cache/cache1_2ccc/review/05_overview.jpg"
+    },
+    {
+      "target": "cache1_2ccc/review/cleanup.json",
+      "path": "art/atelier/inputs/cache1_2ccc/review/cleanup.json",
+      "size": 215,
+      "sha256": "757727c21dbfa004d0dd3b1bf1a6410367634a1fd85ebfc0bd7fdc1e54053c29",
+      "origin": "blast/cache/cache1_2ccc/review/cleanup.json"
+    },
+    {
+      "target": "cache1_2ccc/review/decoded.json",
+      "path": "art/atelier/inputs/cache1_2ccc/review/decoded.json",
+      "size": 973,
+      "sha256": "5e329ff5500ad26243c450e776f845b44f21aa6fc5a45f19492611e6252c1344",
+      "origin": "blast/cache/cache1_2ccc/review/decoded.json"
+    },
+    {
+      "target": "cache1_2ccc/review/ff_handoff.jpg",
+      "path": "art/atelier/inputs/cache1_2ccc/review/ff_handoff.jpg",
+      "size": 198407,
+      "sha256": "fa2bfe43b7f044b7d9e32371c47322df25643ff78a70ebe008d923410beb2942",
+      "origin": "blast/cache/cache1_2ccc/review/ff_handoff.jpg"
+    },
+    {
+      "target": "cache1_2ccc/review/high_0_late.jpg",
+      "path": "art/atelier/inputs/cache1_2ccc/review/high_0_late.jpg",
+      "size": 55327,
+      "sha256": "18fafd3626e8acb7036da6475c10c1b1279ddba7df936466f2594e8439759a84",
+      "origin": "blast/cache/cache1_2ccc/review/high_0_late.jpg"
+    },
+    {
+      "target": "cache1_2ccc/review/high_0_motion.jpg",
+      "path": "art/atelier/inputs/cache1_2ccc/review/high_0_motion.jpg",
+      "size": 208104,
+      "sha256": "dbe97f68300367e2360c71ff0b3103fe74d90e853bd8c356579b0aa389e73dff",
+      "origin": "blast/cache/cache1_2ccc/review/high_0_motion.jpg"
+    },
+    {
+      "target": "cache1_2ccc/review/high_1_late.jpg",
+      "path": "art/atelier/inputs/cache1_2ccc/review/high_1_late.jpg",
+      "size": 47115,
+      "sha256": "4eddeb3924619a28143784dfbaa369f7442b29c120a1962c5cee86107b0d5400",
+      "origin": "blast/cache/cache1_2ccc/review/high_1_late.jpg"
+    },
+    {
+      "target": "cache1_2ccc/review/high_1_motion.jpg",
+      "path": "art/atelier/inputs/cache1_2ccc/review/high_1_motion.jpg",
+      "size": 178737,
+      "sha256": "db985343bd428846531f02356c6ccd060a11e9887a683b8f2f48789a137055f5",
+      "origin": "blast/cache/cache1_2ccc/review/high_1_motion.jpg"
+    },
+    {
+      "target": "cache1_2ccc/review/high_2_late.jpg",
+      "path": "art/atelier/inputs/cache1_2ccc/review/high_2_late.jpg",
+      "size": 42527,
+      "sha256": "a48aa481749fa8acd99a0506461e379e11ffd7865038294eef832bc547ad148a",
+      "origin": "blast/cache/cache1_2ccc/review/high_2_late.jpg"
+    },
+    {
+      "target": "cache1_2ccc/review/high_2_motion.jpg",
+      "path": "art/atelier/inputs/cache1_2ccc/review/high_2_motion.jpg",
+      "size": 160564,
+      "sha256": "3c19eba88165eb44983a7109c3eeb129c52ae6f04115176e66a8af9633a8efdb",
+      "origin": "blast/cache/cache1_2ccc/review/high_2_motion.jpg"
+    },
+    {
+      "target": "cache1_2ccc/review/kongo_raw.jpg",
+      "path": "art/atelier/inputs/cache1_2ccc/review/kongo_raw.jpg",
+      "size": 188728,
+      "sha256": "fdfb45e62a22cda8139a4fa388b9c74f1e6f632305ee34515323265aeef28ea6",
+      "origin": "blast/cache/cache1_2ccc/review/kongo_raw.jpg"
+    },
+    {
+      "target": "cache1_2ccc/review/pilot_pilot_0.jpg",
+      "path": "art/atelier/inputs/cache1_2ccc/review/pilot_pilot_0.jpg",
+      "size": 29142,
+      "sha256": "5ba00ab886e7ce87e0eed7eafe8bc3283b385217377b034c635e2b135c91b7eb",
+      "origin": "blast/cache/cache1_2ccc/review/pilot_pilot_0.jpg"
+    },
+    {
+      "target": "cache1_2ccc/review/pilot_pilot_2.jpg",
+      "path": "art/atelier/inputs/cache1_2ccc/review/pilot_pilot_2.jpg",
+      "size": 22164,
+      "sha256": "7123cabdd12098287f9caf9a960e7623c775fddc13513ee7017fd9c01c5ea8c3",
+      "origin": "blast/cache/cache1_2ccc/review/pilot_pilot_2.jpg"
+    },
+    {
+      "target": "cache1_2ccc/review/pilot_pilothigh_1.jpg",
+      "path": "art/atelier/inputs/cache1_2ccc/review/pilot_pilothigh_1.jpg",
+      "size": 31421,
+      "sha256": "b740d980bee76a09cc68bd13403c78cc17696dacb14361744d22214880c40f24",
+      "origin": "blast/cache/cache1_2ccc/review/pilot_pilothigh_1.jpg"
+    },
+    {
+      "target": "cache1_2ccc/review/portable.json",
+      "path": "art/atelier/inputs/cache1_2ccc/review/portable.json",
+      "size": 428,
+      "sha256": "ad69c3277bab5e1ea9dd181fcf73cc89399f3f002b8a4db11c714cd3215235f7",
+      "origin": "blast/cache/cache1_2ccc/review/portable.json"
+    },
+    {
+      "target": "cache1_2ccc/review/side_0_late.jpg",
+      "path": "art/atelier/inputs/cache1_2ccc/review/side_0_late.jpg",
+      "size": 44601,
+      "sha256": "b712bb746a0acaa467b4c64f4f23a25af4ab37c3147ef95ad35a4db1c41221ca",
+      "origin": "blast/cache/cache1_2ccc/review/side_0_late.jpg"
+    },
+    {
+      "target": "cache1_2ccc/review/side_0_motion.jpg",
+      "path": "art/atelier/inputs/cache1_2ccc/review/side_0_motion.jpg",
+      "size": 176670,
+      "sha256": "a67da5e8318690ad90ac030b62ed11996943d7592ac5621baedb42c9dc862f62",
+      "origin": "blast/cache/cache1_2ccc/review/side_0_motion.jpg"
+    },
+    {
+      "target": "cache1_2ccc/review/side_1_late.jpg",
+      "path": "art/atelier/inputs/cache1_2ccc/review/side_1_late.jpg",
+      "size": 36940,
+      "sha256": "192f9db17b98a9760eb90f4d3cb27e1c88dc2ffe30a3ce5cf0bc180c01002a18",
+      "origin": "blast/cache/cache1_2ccc/review/side_1_late.jpg"
+    },
+    {
+      "target": "cache1_2ccc/review/side_1_motion.jpg",
+      "path": "art/atelier/inputs/cache1_2ccc/review/side_1_motion.jpg",
+      "size": 148457,
+      "sha256": "e78e3f86be45f25c7d83624e682bb8616ed4337f8c8ce27447fe0dee4280d156",
+      "origin": "blast/cache/cache1_2ccc/review/side_1_motion.jpg"
+    },
+    {
+      "target": "cache1_2ccc/review/side_2_late.jpg",
+      "path": "art/atelier/inputs/cache1_2ccc/review/side_2_late.jpg",
+      "size": 32693,
+      "sha256": "d069dd6f9a614998ea373a87a900ed2eb6f90e367967f5d56b9e8a99c8df9595",
+      "origin": "blast/cache/cache1_2ccc/review/side_2_late.jpg"
+    },
+    {
+      "target": "cache1_2ccc/review/side_2_motion.jpg",
+      "path": "art/atelier/inputs/cache1_2ccc/review/side_2_motion.jpg",
+      "size": 125408,
+      "sha256": "1134245caf07661db1843437b76ba2a69f933d192fdea20c7c2997598156153f",
+      "origin": "blast/cache/cache1_2ccc/review/side_2_motion.jpg"
+    },
+    {
+      "target": "cache1_2ccc/review/unity_runs.txt",
+      "path": "art/atelier/inputs/cache1_2ccc/review/unity_runs.txt",
+      "size": 1084,
+      "sha256": "b366a73ecf066ff31bee8c6a0db50d01f01fb015c19e1ddd2c90fdb6969bb0ec",
+      "origin": "blast/cache/cache1_2ccc/review/unity_runs.txt"
+    },
+    {
+      "target": "cache1_2ccc/review/verified.json",
+      "path": "art/atelier/inputs/cache1_2ccc/review/verified.json",
+      "size": 34290,
+      "sha256": "d22e05baf7ac2830fa58212c37f8d02af644d74a66f00b6e574ccd670f0c31f8",
+      "origin": "blast/cache/cache1_2ccc/review/verified.json"
+    },
+    {
+      "target": "cache1_2ccc/review/visual_review.md",
+      "path": "art/atelier/inputs/cache1_2ccc/review/visual_review.md",
+      "size": 1905,
+      "sha256": "f4a4ce28ac78adc79ed4f5709d05dc990482c8f599306fdcecfec2260355738c",
+      "origin": "blast/cache/cache1_2ccc/review/visual_review.md"
+    },
+    {
+      "target": "cache1_3c/README.md",
+      "path": "art/atelier/inputs/cache1_3c/README.md",
+      "size": 4902,
+      "sha256": "641ab27932b2421338ddaf40d28edb6aa5683879e87ecda64be2e3f5c89dc390",
+      "origin": "blast/cache/cache1_3c/README.md"
+    },
+    {
+      "target": "cache1_3c/SHA256SUMS.txt",
+      "path": "art/atelier/inputs/cache1_3c/SHA256SUMS.txt",
+      "size": 4360,
+      "sha256": "70b6beece8b87f8c7bf937c8bfea6594e6e516d4e3b6fcf19db63ad5818d4251",
+      "origin": "blast/cache/cache1_3c/SHA256SUMS.txt"
+    },
+    {
+      "target": "cache1_3c/art/plates/Kongo_day.png",
+      "path": "art/atelier/inputs/cache1_3c/art/plates/Kongo_day.png",
+      "size": 360503,
+      "sha256": "9c79f434e4f3c69a70801d5ca9bcf28a72fb063f9fc03d66e31acab3be7c4803",
+      "origin": "blast/cache/cache1_3c/art/plates/Kongo_day.png"
+    },
+    {
+      "target": "cache1_3c/art/plates/Kongo_depth.png",
+      "path": "art/atelier/inputs/cache1_3c/art/plates/Kongo_depth.png",
+      "size": 49028,
+      "sha256": "4dd50c0effda2622cb92ec6a18959b6465485f15ed191f2b11259dc76f392d0d",
+      "origin": "blast/cache/cache1_3c/art/plates/Kongo_depth.png"
+    },
+    {
+      "target": "cache1_3c/art/registration.json",
+      "path": "art/atelier/inputs/cache1_3c/art/registration.json",
+      "size": 136,
+      "sha256": "de7e628ff09367ee21ea98d9809256bc43cbd98d6ddb4afb333fef75760351b1",
+      "origin": "blast/cache/cache1_3c/art/registration.json"
+    },
+    {
+      "target": "cache1_3c/art/roll.rgba",
+      "path": "plugins/WotsCombatFX/reproduction/four/four-rolls-source.zip",
+      "size": 169869312,
+      "sha256": "1d6882a9c443a007bcfe3fbebb2067ab29f7ffdf038a1c02c312b5fede914829",
+      "origin": "blast/cache/cache1_3c/art/roll.rgba",
+      "zip_member": "3c/roll.rgba"
+    },
+    {
+      "target": "cache1_3c/art/runtime-art/muzzle_jet_512.bc3",
+      "path": "art/atelier/inputs/cache1_3c/art/runtime-art/muzzle_jet_512.bc3",
+      "size": 524288,
+      "sha256": "45a7e43a0ffb0d9fd7cb0eab73734efed1fe21095d7ae0c1edcf7fb0d7ba7b9b",
+      "origin": "blast/cache/cache1_3c/art/runtime-art/muzzle_jet_512.bc3"
+    },
+    {
+      "target": "cache1_3c/art/runtime-art/muzzle_large_512.nfxd",
+      "path": "art/atelier/inputs/cache1_3c/art/runtime-art/muzzle_large_512.nfxd",
+      "size": 2888,
+      "sha256": "6a09f5bc7a24ab3659575cd3d476e6929a19b6a501fc9ce0f077c88dafdb9731",
+      "origin": "blast/cache/cache1_3c/art/runtime-art/muzzle_large_512.nfxd"
+    },
+    {
+      "target": "cache1_3c/art/runtime-art/muzzle_large_512.nfxv",
+      "path": "plugins/WotsCombatFX/assets/four/3c/muzzle_large_512.nfxv",
+      "size": 3195164,
+      "sha256": "928c453469754082fe54d1ace934aaf638c8a5ef47778fbcf182e61258de955f",
+      "origin": "blast/cache/cache1_3c/art/runtime-art/muzzle_large_512.nfxv"
+    },
+    {
+      "target": "cache1_3c/art/runtime-art/muzzle_medium_512.nfxd",
+      "path": "art/atelier/inputs/cache1_3c/art/runtime-art/muzzle_medium_512.nfxd",
+      "size": 2168,
+      "sha256": "758286bd635dd14363d241e2c0e95c8b82d52a9573f54eeaf74e463342f97e8e",
+      "origin": "blast/cache/cache1_3c/art/runtime-art/muzzle_medium_512.nfxd"
+    },
+    {
+      "target": "cache1_3c/art/runtime-art/muzzle_medium_512.nfxv",
+      "path": "plugins/WotsCombatFX/assets/four/3c/muzzle_medium_512.nfxv",
+      "size": 1702286,
+      "sha256": "dcc32446fc13ec9bcc8e928f4da57e0dc6ad55ca446ebca887a2d3e7d5cbe3a1",
+      "origin": "blast/cache/cache1_3c/art/runtime-art/muzzle_medium_512.nfxv"
+    },
+    {
+      "target": "cache1_3c/art/runtime-art/muzzle_pyro_512.bc3",
+      "path": "art/atelier/inputs/cache1_3c/art/runtime-art/muzzle_pyro_512.bc3",
+      "size": 4194304,
+      "sha256": "123a1fea80c590297ec12189cd433037539df6bab864a6071291680facfb4e05",
+      "origin": "blast/cache/cache1_3c/art/runtime-art/muzzle_pyro_512.bc3"
+    },
+    {
+      "target": "cache1_3c/art/runtime-art/muzzle_small_512.nfxd",
+      "path": "art/atelier/inputs/cache1_3c/art/runtime-art/muzzle_small_512.nfxd",
+      "size": 1288,
+      "sha256": "99404e34f7841956fabb27565f5c437e70b7dba8736a258deadbb8704087c367",
+      "origin": "blast/cache/cache1_3c/art/runtime-art/muzzle_small_512.nfxd"
+    },
+    {
+      "target": "cache1_3c/art/runtime-art/muzzle_small_512.nfxv",
+      "path": "plugins/WotsCombatFX/assets/four/3c/muzzle_small_512.nfxv",
+      "size": 767132,
+      "sha256": "af648fe69b934f549cccba940a39c89a5a5fc51970d8c8af615d735fb1650947",
+      "origin": "blast/cache/cache1_3c/art/runtime-art/muzzle_small_512.nfxv"
+    },
+    {
+      "target": "cache1_3c/art/shaders/NavalFXMuzzle.shader",
+      "path": "art/atelier/inputs/cache1_3c/art/shaders/NavalFXMuzzle.shader",
+      "size": 18652,
+      "sha256": "e3407bd98f5ebaf0a24475dd4c6bee298c37242ec43c4c4d8cb9be7ec12b1c6f",
+      "origin": "blast/cache/cache1_3c/art/shaders/NavalFXMuzzle.shader"
+    },
+    {
+      "target": "cache1_3c/art/shaders/NavalFXSlice.cginc",
+      "path": "art/atelier/inputs/cache1_3c/art/shaders/NavalFXSlice.cginc",
+      "size": 798,
+      "sha256": "b12ce8c467aa851aba05ca45fb8727da79c35c6572c4068f6e84bbdcfdb77285",
+      "origin": "blast/cache/cache1_3c/art/shaders/NavalFXSlice.cginc"
+    },
+    {
+      "target": "cache1_3c/art/shaders/NavalFXVolume.shader",
+      "path": "art/atelier/inputs/cache1_3c/art/shaders/NavalFXVolume.shader",
+      "size": 15734,
+      "sha256": "5c1c8209c706fa73052173a2ce2747019814db78e07a3c9867d573cef44b2320",
+      "origin": "blast/cache/cache1_3c/art/shaders/NavalFXVolume.shader"
+    },
+    {
+      "target": "cache1_3c/delivery/00_Fire_detail.png",
+      "path": "art/atelier/inputs/cache1_3c/delivery/00_Fire_detail.png",
+      "size": 1445564,
+      "sha256": "4738ba68916afaf53b611cf4ecaf093cdbb842644a7e35666d780738bbedc745",
+      "origin": "blast/cache/cache1_3c/delivery/00_Fire_detail.png"
+    },
+    {
+      "target": "cache1_3c/delivery/01_Kongo_1x.mp4",
+      "path": "art/atelier/inputs/cache1_3c/delivery/01_Kongo_1x.mp4",
+      "size": 869862,
+      "sha256": "b72e3b6e9985262d17e5b9659d1fdb63584102fdbf1ce501272228cb6151323f",
+      "origin": "blast/cache/cache1_3c/delivery/01_Kongo_1x.mp4"
+    },
+    {
+      "target": "cache1_3c/delivery/02_Flame_to_smoke.mp4",
+      "path": "art/atelier/inputs/cache1_3c/delivery/02_Flame_to_smoke.mp4",
+      "size": 1823764,
+      "sha256": "e7a74324a32f8c932c55827f505ec097ca913b2a00134d5fb7b1a6d37355ef37",
+      "origin": "blast/cache/cache1_3c/delivery/02_Flame_to_smoke.mp4"
+    },
+    {
+      "target": "cache1_3c/delivery/03_Medium_Small.mp4",
+      "path": "art/atelier/inputs/cache1_3c/delivery/03_Medium_Small.mp4",
+      "size": 633611,
+      "sha256": "0b3682b4648979dcad6be0171b3e2b094d8e8da6fa9405eebbcdf25a86ac5c52",
+      "origin": "blast/cache/cache1_3c/delivery/03_Medium_Small.mp4"
+    },
+    {
+      "target": "cache1_3c/delivery/04_Full_life.mp4",
+      "path": "art/atelier/inputs/cache1_3c/delivery/04_Full_life.mp4",
+      "size": 1100453,
+      "sha256": "c24de15b6224ba1d5a2a99a909336b2315cf3d86af70f29c5030434ff8106714",
+      "origin": "blast/cache/cache1_3c/delivery/04_Full_life.mp4"
+    },
+    {
+      "target": "cache1_3c/delivery/05_From_1-2c.png",
+      "path": "art/atelier/inputs/cache1_3c/delivery/05_From_1-2c.png",
+      "size": 617633,
+      "sha256": "84e567fab513bcb4f9c62f97bf8e8585ef27924b6dbca88d200f3419efbdab87",
+      "origin": "blast/cache/cache1_3c/delivery/05_From_1-2c.png"
+    },
+    {
+      "target": "cache1_3c/delivery/06_1-3c_Revision.png",
+      "path": "art/atelier/inputs/cache1_3c/delivery/06_1-3c_Revision.png",
+      "size": 556010,
+      "sha256": "50df54cafd8e3bfce386cadc681a4603771a0e901e4c936d72bd1723838af336",
+      "origin": "blast/cache/cache1_3c/delivery/06_1-3c_Revision.png"
+    },
+    {
+      "target": "cache1_3c/licenses/ASSET-LICENSE.md",
+      "path": "art/atelier/inputs/cache1_3c/licenses/ASSET-LICENSE.md",
+      "size": 480,
+      "sha256": "787d0496d6eef0ec6f44cceb97aedfb0f13472b8e71aa252f20c675975c9a39c",
+      "origin": "blast/cache/cache1_3c/licenses/ASSET-LICENSE.md"
+    },
+    {
+      "target": "cache1_3c/licenses/CETO-MIT-NOTICE.txt",
+      "path": "art/atelier/inputs/cache1_3c/licenses/CETO-MIT-NOTICE.txt",
+      "size": 1866,
+      "sha256": "3d351385e5d5da0244d933069519d32bb70335bfc4ca33c59a5087aa15cca89c",
+      "origin": "blast/cache/cache1_3c/licenses/CETO-MIT-NOTICE.txt"
+    },
+    {
+      "target": "cache1_3c/licenses/LICENSE",
+      "path": "art/atelier/inputs/cache1_3c/licenses/LICENSE",
+      "size": 35149,
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "origin": "blast/cache/cache1_3c/licenses/LICENSE"
+    },
+    {
+      "target": "cache1_3c/licenses/LICENSE-EXCEPTION.md",
+      "path": "art/atelier/inputs/cache1_3c/licenses/LICENSE-EXCEPTION.md",
+      "size": 3536,
+      "sha256": "bc90bf60354583eef7e97820a9ec6626c99ded53288b485c71103f0f27ca91fc",
+      "origin": "blast/cache/cache1_3c/licenses/LICENSE-EXCEPTION.md"
+    },
+    {
+      "target": "cache1_3c/licenses/PREVIEW-SCENE.md",
+      "path": "art/atelier/inputs/cache1_3c/licenses/PREVIEW-SCENE.md",
+      "size": 678,
+      "sha256": "d1da1e7e1faa43713983cc317ca1086c4f015dc8149aa0848149ea038902bd4b",
+      "origin": "blast/cache/cache1_3c/licenses/PREVIEW-SCENE.md"
+    },
+    {
+      "target": "cache1_3c/licenses/THIRD-PARTY-NOTICES.md",
+      "path": "art/atelier/inputs/cache1_3c/licenses/THIRD-PARTY-NOTICES.md",
+      "size": 2380,
+      "sha256": "b58b769cc8b0da95a4911a80396ece1126783a87334edb9b795fa0544cfbd33c",
+      "origin": "blast/cache/cache1_3c/licenses/THIRD-PARTY-NOTICES.md"
+    },
+    {
+      "target": "cache1_3c/reproduce/Context.cs",
+      "path": "art/atelier/inputs/cache1_3c/reproduce/Context.cs",
+      "size": 1733,
+      "sha256": "0318c734a2a875a4da0ef1bdf65872c961b5fd03df2ef36250963c801ed37514",
+      "origin": "blast/cache/cache1_3c/reproduce/Context.cs"
+    },
+    {
+      "target": "cache1_3c/reproduce/Meshes.cs",
+      "path": "art/atelier/inputs/cache1_3c/reproduce/Meshes.cs",
+      "size": 5500,
+      "sha256": "1f2787d1d865eabfe25ae820760815fce4b255a973c46c238837b8e1f6bd546a",
+      "origin": "blast/cache/cache1_3c/reproduce/Meshes.cs"
+    },
+    {
+      "target": "cache1_3c/reproduce/Table.cs",
+      "path": "art/atelier/inputs/cache1_3c/reproduce/Table.cs",
+      "size": 12656,
+      "sha256": "67d308f93d96eeb53b706d1b4650fcb831224669f966aa7c48db755d910688d0",
+      "origin": "blast/cache/cache1_3c/reproduce/Table.cs"
+    },
+    {
+      "target": "cache1_3c/reproduce/bake.cmd",
+      "path": "art/atelier/inputs/cache1_3c/reproduce/bake.cmd",
+      "size": 555,
+      "sha256": "09688699eaeaa5ae5988c2e19f8000d44948ebbb73edbe526f9893edc9ad2091",
+      "origin": "blast/cache/cache1_3c/reproduce/bake.cmd"
+    },
+    {
+      "target": "cache1_3c/reproduce/check.py",
+      "path": "art/atelier/inputs/cache1_3c/reproduce/check.py",
+      "size": 3396,
+      "sha256": "9a58f93250dffd6ad165beebb4ec5fb960e353e1247095b818d643809cf475e3",
+      "origin": "blast/cache/cache1_3c/reproduce/check.py"
+    },
+    {
+      "target": "cache1_3c/reproduce/fields2c.py",
+      "path": "art/atelier/inputs/cache1_3c/reproduce/fields2c.py",
+      "size": 7138,
+      "sha256": "729a413995583c4d6d64f832bcc46e1d258ac1072015f58fba951db27e99b6db",
+      "origin": "blast/cache/cache1_3c/reproduce/fields2c.py"
+    },
+    {
+      "target": "cache1_3c/reproduce/media.py",
+      "path": "art/atelier/inputs/cache1_3c/reproduce/media.py",
+      "size": 5806,
+      "sha256": "22eb5181a1f8ea20523e1c295d9aedbc345fcf905f26820555f2f3c4a782f508",
+      "origin": "blast/cache/cache1_3c/reproduce/media.py"
+    },
+    {
+      "target": "cache1_3c/reproduce/motion.py",
+      "path": "art/atelier/inputs/cache1_3c/reproduce/motion.py",
+      "size": 3523,
+      "sha256": "df3d77144b7afa08bfd83f36aa47d28b573993cd01a68b1b9e61ab952082d2b3",
+      "origin": "blast/cache/cache1_3c/reproduce/motion.py"
+    },
+    {
+      "target": "cache1_3c/reproduce/plumes.py",
+      "path": "art/atelier/inputs/cache1_3c/reproduce/plumes.py",
+      "size": 6403,
+      "sha256": "2de78333130da56bdb9edc359292a69fa53ef99ec67ca66fbfdbae5930f1b6a3",
+      "origin": "blast/cache/cache1_3c/reproduce/plumes.py"
+    },
+    {
+      "target": "cache1_3c/reproduce/register.py",
+      "path": "art/atelier/inputs/cache1_3c/reproduce/register.py",
+      "size": 1029,
+      "sha256": "91046256605f4c531aaf9690b66afc3d5d4b94a32f33655d3420e7f91b48abd8",
+      "origin": "blast/cache/cache1_3c/reproduce/register.py"
+    },
+    {
+      "target": "cache1_3c/reproduce/render.ps1",
+      "path": "art/atelier/inputs/cache1_3c/reproduce/render.ps1",
+      "size": 1425,
+      "sha256": "c18039f8b07c7d9ecc42b1313e5a6a7d1e6d07b2114ed8e636e79cc8b76c4c66",
+      "origin": "blast/cache/cache1_3c/reproduce/render.ps1"
+    },
+    {
+      "target": "cache1_3c/reproduce/roll.cpp",
+      "path": "art/atelier/inputs/cache1_3c/reproduce/roll.cpp",
+      "size": 9470,
+      "sha256": "6aeb887714272dc62e3cc6ddfeea8d317c9b199135e571defa79d2d690d978b7",
+      "origin": "blast/cache/cache1_3c/reproduce/roll.cpp"
+    },
+    {
+      "target": "cache1_3c/reproduce/verify.py",
+      "path": "art/atelier/inputs/cache1_3c/reproduce/verify.py",
+      "size": 3218,
+      "sha256": "11f4ec19125d9b3dd3fd942c4e283d82de3eb4807f3c919a46f5d713704f0c47",
+      "origin": "blast/cache/cache1_3c/reproduce/verify.py"
+    },
+    {
+      "target": "cache1_3c/review/README.md",
+      "path": "art/atelier/inputs/cache1_3c/review/README.md",
+      "size": 3473,
+      "sha256": "19db82382f6d520b6fbf65fc9a889fadbeb853edf2af8e0b8bac071932a2e29e",
+      "origin": "blast/cache/cache1_3c/review/README.md"
+    },
+    {
+      "target": "cache1_3c/review/decoded.json",
+      "path": "art/atelier/inputs/cache1_3c/review/decoded.json",
+      "size": 2387,
+      "sha256": "82cccbb3fa2d66f2203937b00473458df57f05398c19cd895561f6c56a5cfc55",
+      "origin": "blast/cache/cache1_3c/review/decoded.json"
+    },
+    {
+      "target": "cache1_3c/review/motion.json",
+      "path": "art/atelier/inputs/cache1_3c/review/motion.json",
+      "size": 21725,
+      "sha256": "a02406ab3b5838ab91a1d6a0e01193633cee4a74a67032ed3ffbf3f04ef63300",
+      "origin": "blast/cache/cache1_3c/review/motion.json"
+    },
+    {
+      "target": "cache1_3c/review/smoke.json",
+      "path": "art/atelier/inputs/cache1_3c/review/smoke.json",
+      "size": 2415,
+      "sha256": "3a43136694ac7f1ec5001852aa0bb3ec705feb2e0e96492b47067b9c42bb4d76",
+      "origin": "blast/cache/cache1_3c/review/smoke.json"
+    },
+    {
+      "target": "cache1_3c/review/verification.json",
+      "path": "art/atelier/inputs/cache1_3c/review/verification.json",
+      "size": 4427,
+      "sha256": "e851ecdf88f455a47c355ef461d354b2ed3d51819cb86fc9b2a365ee92b7621b",
+      "origin": "blast/cache/cache1_3c/review/verification.json"
+    },
+    {
+      "target": "cache1_3c/四组特效逐实例随机接入评估.md",
+      "path": "art/atelier/inputs/cache1_3c/四组特效逐实例随机接入评估.md",
+      "size": 14821,
+      "sha256": "f6fd5b96558dbc2c7d0cd480d5816a004f721e53802535e51512f726f57a92f3",
+      "origin": "blast/cache/cache1_3c/四组特效逐实例随机接入评估.md"
+    },
+    {
+      "target": "cache1_3cc/README.md",
+      "path": "art/atelier/inputs/cache1_3cc/README.md",
+      "size": 551,
+      "sha256": "5866022e55b8b2804fca68fb66720aaf19774e7123b7558999ed06b2704f1c03",
+      "origin": "blast/cache/cache1_3cc/README.md"
+    },
+    {
+      "target": "cache1_3cc/SHA256SUMS.txt",
+      "path": "art/atelier/inputs/cache1_3cc/SHA256SUMS.txt",
+      "size": 474,
+      "sha256": "f997dab15e6ab6e8913ae44fe4ec2adcd585e95ceb21548d8ee21930fdc2291b",
+      "origin": "blast/cache/cache1_3cc/SHA256SUMS.txt"
+    },
+    {
+      "target": "cache1_3cc/art/roll.rgba",
+      "path": "plugins/WotsCombatFX/reproduction/four/four-rolls-source.zip",
+      "size": 169869312,
+      "sha256": "ffc6dfec1efacc8acb4cb415c5590fa5d5d45210216f52f832b0a4e74d253572",
+      "origin": "blast/cache/cache1_3cc/art/roll.rgba",
+      "zip_member": "3cc/roll.rgba"
+    },
+    {
+      "target": "cache1_3cc/art/runtime-art/muzzle_large_512.nfxv",
+      "path": "plugins/WotsCombatFX/assets/four/3cc/muzzle_large_512.nfxv",
+      "size": 3170655,
+      "sha256": "50c3ccaf00c1631227a61eebe9b8961b9a521b64023fb9aabf7eda32c381c50b",
+      "origin": "blast/cache/cache1_3cc/art/runtime-art/muzzle_large_512.nfxv"
+    },
+    {
+      "target": "cache1_3cc/art/runtime-art/muzzle_medium_512.nfxv",
+      "path": "plugins/WotsCombatFX/assets/four/3cc/muzzle_medium_512.nfxv",
+      "size": 1679114,
+      "sha256": "9252f47038d3c4907063ef6bcef0720537a62ea454da8c2e9fd5480ae435a884",
+      "origin": "blast/cache/cache1_3cc/art/runtime-art/muzzle_medium_512.nfxv"
+    },
+    {
+      "target": "cache1_3cc/art/runtime-art/muzzle_small_512.nfxv",
+      "path": "plugins/WotsCombatFX/assets/four/3cc/muzzle_small_512.nfxv",
+      "size": 770661,
+      "sha256": "4a23b9d72b1dcb54d8b291814e9ef04d3fa8d33c145768097d92d90861942f20",
+      "origin": "blast/cache/cache1_3cc/art/runtime-art/muzzle_small_512.nfxv"
+    },
+    {
+      "target": "cache1_3ccc/README.md",
+      "path": "art/atelier/inputs/cache1_3ccc/README.md",
+      "size": 532,
+      "sha256": "476fd0e590f0f722ae92282446ea4bbe049541f5d50052913c6dcff378567de8",
+      "origin": "blast/cache/cache1_3ccc/README.md"
+    },
+    {
+      "target": "cache1_3ccc/SHA256SUMS.txt",
+      "path": "art/atelier/inputs/cache1_3ccc/SHA256SUMS.txt",
+      "size": 474,
+      "sha256": "616f9961d7f5d6feb0e08251469806165940b248831ce930a6c2cc4494dc1a5b",
+      "origin": "blast/cache/cache1_3ccc/SHA256SUMS.txt"
+    },
+    {
+      "target": "cache1_3ccc/art/roll.rgba",
+      "path": "plugins/WotsCombatFX/reproduction/four/four-rolls-source.zip",
+      "size": 169869312,
+      "sha256": "28629c656a6893dfb2f22b85332288426aae3ffc5881613111cf1685dc5472f3",
+      "origin": "blast/cache/cache1_3ccc/art/roll.rgba",
+      "zip_member": "3ccc/roll.rgba"
+    },
+    {
+      "target": "cache1_3ccc/art/runtime-art/muzzle_large_512.nfxv",
+      "path": "plugins/WotsCombatFX/assets/four/3ccc/muzzle_large_512.nfxv",
+      "size": 3140159,
+      "sha256": "6cd994d47c79da0271f2f36d955004697ec663d6d9e3967e650ae22412f1c968",
+      "origin": "blast/cache/cache1_3ccc/art/runtime-art/muzzle_large_512.nfxv"
+    },
+    {
+      "target": "cache1_3ccc/art/runtime-art/muzzle_medium_512.nfxv",
+      "path": "plugins/WotsCombatFX/assets/four/3ccc/muzzle_medium_512.nfxv",
+      "size": 1652573,
+      "sha256": "da138199978170b59ba350ca5fb8619f2843810106305474c8bd0a8d80565b4a",
+      "origin": "blast/cache/cache1_3ccc/art/runtime-art/muzzle_medium_512.nfxv"
+    },
+    {
+      "target": "cache1_3ccc/art/runtime-art/muzzle_small_512.nfxv",
+      "path": "plugins/WotsCombatFX/assets/four/3ccc/muzzle_small_512.nfxv",
+      "size": 762356,
+      "sha256": "dfd16c9515e4b03a0674f41f48af33050c83a0a5bbf1ce483856966c6c1055dc",
+      "origin": "blast/cache/cache1_3ccc/art/runtime-art/muzzle_small_512.nfxv"
+    },
+    {
+      "target": "work-hot-empty-skip/CLEANUP.md",
+      "path": "art/atelier/inputs/work-hot-empty-skip/CLEANUP.md",
+      "size": 2119,
+      "sha256": "fe297b6ba088ff26db79d21ae25e1ccfa90f77b564f213f2b7ad52873b7adc49",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/CLEANUP.md"
+    },
+    {
+      "target": "work-hot-empty-skip/NEXT.md",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "NEXT.md",
+      "size": 963,
+      "sha256": "4f8ca0bd58caea801d02534d659a930433d604e44de5709cb447aa312d866698",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!NEXT.md"
+    },
+    {
+      "target": "work-hot-empty-skip/README.md",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "README.md",
+      "size": 3370,
+      "sha256": "8bf1141d3b2de74ce683ca5956207def69f3ccdda0782909bfe4a48a7b0c1d4b",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!README.md"
+    },
+    {
+      "target": "work-hot-empty-skip/RESULTS.md",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "RESULTS.md",
+      "size": 6604,
+      "sha256": "99605311a2c072b2fc4aef81695d6885f62462f789eff4bd2337445b4bc7a17d",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!RESULTS.md"
+    },
+    {
+      "target": "work-hot-empty-skip/Run-Hot.ps1",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "Run-Hot.ps1",
+      "size": 1338,
+      "sha256": "496f253596f4d94a39d4fdff04d9af1dd9ce959ef0088dc54978bd2920aa50ba",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!Run-Hot.ps1"
+    },
+    {
+      "target": "work-hot-empty-skip/Run-Recommended.ps1",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "Run-Recommended.ps1",
+      "size": 492,
+      "sha256": "04dcf35f2d8279e74393f4c1a44dd663956637902a2030c54a8be54aabdaa160",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!Run-Recommended.ps1"
+    },
+    {
+      "target": "work-hot-empty-skip/Run.ps1",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "Run.ps1",
+      "size": 1402,
+      "sha256": "4439f8fab02ac7e99e9edfc50b67dd2d8be69c6d7d21df4cc3e2c45ed78c8aaa",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!Run.ps1"
+    },
+    {
+      "target": "work-hot-empty-skip/SHA256SUMS.txt",
+      "path": "art/atelier/inputs/work-hot-empty-skip/SHA256SUMS.txt",
+      "size": 35538,
+      "sha256": "b8f9b94ff4d6d49d21356a7dac9d546453fc08d6affa65a5763cfc5af786e39c",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/SHA256SUMS.txt"
+    },
+    {
+      "target": "work-hot-empty-skip/Unity/Assets/C2Plume.cs",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "Unity/Assets/C2Plume.cs",
+      "size": 7463,
+      "sha256": "2c9ba1fd772b700be61019f9fce456035ca121ed4f2e1f5a51c881493e94b9a9",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!Unity/Assets/C2Plume.cs"
+    },
+    {
+      "target": "work-hot-empty-skip/Unity/Assets/C2Plume.cs.meta",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "Unity/Assets/C2Plume.cs.meta",
+      "size": 263,
+      "sha256": "78bfed5ad814c96935a564a862a057947b04ee289698d72dfcd1a8c10d4a7868",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!Unity/Assets/C2Plume.cs.meta"
+    },
+    {
+      "target": "work-hot-empty-skip/Unity/Assets/Compatibility.cs",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "Unity/Assets/Compatibility.cs",
+      "size": 153,
+      "sha256": "0d5346250183864626b0f25769de457be6ed38c05479a67991c6f3de4ca8d689",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!Unity/Assets/Compatibility.cs"
+    },
+    {
+      "target": "work-hot-empty-skip/Unity/Assets/Compatibility.cs.meta",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "Unity/Assets/Compatibility.cs.meta",
+      "size": 263,
+      "sha256": "73092c2b87d6284a598446b4f0df48b5b57ebab86004d4646b53cb6dbabf1314",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!Unity/Assets/Compatibility.cs.meta"
+    },
+    {
+      "target": "work-hot-empty-skip/Unity/Assets/CoverageBank.cs",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "Unity/Assets/CoverageBank.cs",
+      "size": 1933,
+      "sha256": "c354f366f27841ec45770a5d5337661b8a61d61b77ba91cd2b984fbf6dbba855",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!Unity/Assets/CoverageBank.cs"
+    },
+    {
+      "target": "work-hot-empty-skip/Unity/Assets/CoverageBank.cs.meta",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "Unity/Assets/CoverageBank.cs.meta",
+      "size": 263,
+      "sha256": "1f1b224bee713edfbab7700c979de6b97316ca29823d4a30fa2025404f4235d8",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!Unity/Assets/CoverageBank.cs.meta"
+    },
+    {
+      "target": "work-hot-empty-skip/Unity/Assets/CoverageOnly.shader",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "Unity/Assets/CoverageOnly.shader",
+      "size": 15296,
+      "sha256": "d0b3362a4632777cd2c197d09276d6328431a96e9dcecc7436634c4803bf4a16",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!Unity/Assets/CoverageOnly.shader"
+    },
+    {
+      "target": "work-hot-empty-skip/Unity/Assets/CoverageOnly.shader.meta",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "Unity/Assets/CoverageOnly.shader.meta",
+      "size": 196,
+      "sha256": "4137dc898154a830c8209ee22d15fe578c350950d43669b406af020b2c56cad4",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!Unity/Assets/CoverageOnly.shader.meta"
+    },
+    {
+      "target": "work-hot-empty-skip/Unity/Assets/Editor.meta",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "Unity/Assets/Editor.meta",
+      "size": 192,
+      "sha256": "5dfdceeb6641f6cffa2d897b5231196072c88a98b67518b7c783a1247765822d",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!Unity/Assets/Editor.meta"
+    },
+    {
+      "target": "work-hot-empty-skip/Unity/Assets/Editor/HotQA.cs",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "Unity/Assets/Editor/HotQA.cs",
+      "size": 23175,
+      "sha256": "284903e3066fb78198fe9178b0de0366b4e54d2ce0dd027077c3843790f632dc",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!Unity/Assets/Editor/HotQA.cs"
+    },
+    {
+      "target": "work-hot-empty-skip/Unity/Assets/Editor/HotQA.cs.meta",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "Unity/Assets/Editor/HotQA.cs.meta",
+      "size": 263,
+      "sha256": "62f82d31966b6186086b0d17ece623cd3d258d21cce1b2f2998331be3f03f17e",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!Unity/Assets/Editor/HotQA.cs.meta"
+    },
+    {
+      "target": "work-hot-empty-skip/Unity/Assets/Editor/HotTrials.cs",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "Unity/Assets/Editor/HotTrials.cs",
+      "size": 7449,
+      "sha256": "48eec3722eb48022bc59bf75ce2144ae98d189387d95c4833336fe58ee77ec24",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!Unity/Assets/Editor/HotTrials.cs"
+    },
+    {
+      "target": "work-hot-empty-skip/Unity/Assets/Editor/HotTrials.cs.meta",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "Unity/Assets/Editor/HotTrials.cs.meta",
+      "size": 263,
+      "sha256": "274fd47364d69aba6283ab92b4e20098f031d9adc7179b3c01c0fcea15e47911",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!Unity/Assets/Editor/HotTrials.cs.meta"
+    },
+    {
+      "target": "work-hot-empty-skip/Unity/Assets/Editor/LayerQA.cs",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "Unity/Assets/Editor/LayerQA.cs",
+      "size": 20364,
+      "sha256": "6a24d33236af2158b201c34ac196cc5bcaa51174676a813fb2dca46009c83fae",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!Unity/Assets/Editor/LayerQA.cs"
+    },
+    {
+      "target": "work-hot-empty-skip/Unity/Assets/Editor/LayerQA.cs.meta",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "Unity/Assets/Editor/LayerQA.cs.meta",
+      "size": 263,
+      "sha256": "822fad37b3bcdff512758db9e5d02f982491540f844be7c7d34b6186bbf9af99",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!Unity/Assets/Editor/LayerQA.cs.meta"
+    },
+    {
+      "target": "work-hot-empty-skip/Unity/Assets/Editor/MemoryEvidence.cs",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "Unity/Assets/Editor/MemoryEvidence.cs",
+      "size": 1187,
+      "sha256": "bce5c03e3afc0a3b25e84e45642e9b6aab31a97c640935c493cc85d8eac975cf",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!Unity/Assets/Editor/MemoryEvidence.cs"
+    },
+    {
+      "target": "work-hot-empty-skip/Unity/Assets/Editor/MemoryEvidence.cs.meta",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "Unity/Assets/Editor/MemoryEvidence.cs.meta",
+      "size": 263,
+      "sha256": "bed5a9e57bc37a5343d771ec3a207a8aa5666b8472cb3a9059be6b45f0ae2881",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!Unity/Assets/Editor/MemoryEvidence.cs.meta"
+    },
+    {
+      "target": "work-hot-empty-skip/Unity/Assets/Editor/NavalGpuTimer.cs",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "Unity/Assets/Editor/NavalGpuTimer.cs",
+      "size": 2044,
+      "sha256": "ff530dc93e8199c4e9c244bbdd59e2a6569b67cb2addc66e61747bc4a301bcd3",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!Unity/Assets/Editor/NavalGpuTimer.cs"
+    },
+    {
+      "target": "work-hot-empty-skip/Unity/Assets/Editor/NavalGpuTimer.cs.meta",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "Unity/Assets/Editor/NavalGpuTimer.cs.meta",
+      "size": 263,
+      "sha256": "3ed3a03e651bac13d4dfc65381df554d47e65ca6a9533bf2b7ef0f0cb10521a6",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!Unity/Assets/Editor/NavalGpuTimer.cs.meta"
+    },
+    {
+      "target": "work-hot-empty-skip/Unity/Assets/Editor/StreamProof.cs",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "Unity/Assets/Editor/StreamProof.cs",
+      "size": 4005,
+      "sha256": "011ef5ae16fe76c514a16fba6a6f6e3690a91c1f631def63193eb6d36d986967",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!Unity/Assets/Editor/StreamProof.cs"
+    },
+    {
+      "target": "work-hot-empty-skip/Unity/Assets/Editor/StreamProof.cs.meta",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "Unity/Assets/Editor/StreamProof.cs.meta",
+      "size": 263,
+      "sha256": "0582a7c76f3d7ddb611f915cd544e4bc25ad9a95d623ed68f1c972ab0a1eed9a",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!Unity/Assets/Editor/StreamProof.cs.meta"
+    },
+    {
+      "target": "work-hot-empty-skip/Unity/Assets/HotCounters.shader",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "Unity/Assets/HotCounters.shader",
+      "size": 14251,
+      "sha256": "9423434df1d8d6dbb0f39827101f980f7ae49db90a91ea0c034ca1e1fe7bcd1a",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!Unity/Assets/HotCounters.shader"
+    },
+    {
+      "target": "work-hot-empty-skip/Unity/Assets/HotCounters.shader.meta",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "Unity/Assets/HotCounters.shader.meta",
+      "size": 196,
+      "sha256": "615db7684e5ca1d4476cc6ea71d3c3adf2dce0f047837d56316921107f250814",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!Unity/Assets/HotCounters.shader.meta"
+    },
+    {
+      "target": "work-hot-empty-skip/Unity/Assets/HotExact.shader",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "Unity/Assets/HotExact.shader",
+      "size": 15148,
+      "sha256": "ea72371519934218ff20bc101ed27ce4247ad78d6b5646abbc246c5917f43c3c",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!Unity/Assets/HotExact.shader"
+    },
+    {
+      "target": "work-hot-empty-skip/Unity/Assets/HotExact.shader.meta",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "Unity/Assets/HotExact.shader.meta",
+      "size": 196,
+      "sha256": "b90bdfccee0bae7e7031d7545a8b31b91f457d92a83616bb3d015c23e1c8d3e7",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!Unity/Assets/HotExact.shader.meta"
+    },
+    {
+      "target": "work-hot-empty-skip/Unity/Assets/HotGrid.compute",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "Unity/Assets/HotGrid.compute",
+      "size": 6203,
+      "sha256": "3a3910780d7ebc3a1101367b516bca5f198726d7545771d96058181f75a01c1b",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!Unity/Assets/HotGrid.compute"
+    },
+    {
+      "target": "work-hot-empty-skip/Unity/Assets/HotGrid.compute.meta",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "Unity/Assets/HotGrid.compute.meta",
+      "size": 201,
+      "sha256": "e170cb106d3661594b8ce46a4587df78bdb9a502bc4ecfefea0e322c31914cca",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!Unity/Assets/HotGrid.compute.meta"
+    },
+    {
+      "target": "work-hot-empty-skip/Unity/Assets/HotGrid.cs",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "Unity/Assets/HotGrid.cs",
+      "size": 3735,
+      "sha256": "e53763b5f30650bd3ab472e318f1a3158ddae0fe6287e4cc9a75da5cc22d844d",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!Unity/Assets/HotGrid.cs"
+    },
+    {
+      "target": "work-hot-empty-skip/Unity/Assets/HotGrid.cs.meta",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "Unity/Assets/HotGrid.cs.meta",
+      "size": 263,
+      "sha256": "09757f4b88a4cf7028b2adb0a6af973ef3c9833fe3d36a8f73cefe8f8b4f5662",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!Unity/Assets/HotGrid.cs.meta"
+    },
+    {
+      "target": "work-hot-empty-skip/Unity/Assets/HotMaskCounters.shader",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "Unity/Assets/HotMaskCounters.shader",
+      "size": 14548,
+      "sha256": "9f7827f5b9532482390323881c9b38bdf2e425eb6b0a41e198ff025834c9dd40",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!Unity/Assets/HotMaskCounters.shader"
+    },
+    {
+      "target": "work-hot-empty-skip/Unity/Assets/HotMaskCounters.shader.meta",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "Unity/Assets/HotMaskCounters.shader.meta",
+      "size": 196,
+      "sha256": "20fee339f233d2a9d6a4dc6337f529170169e8bf57ac32da4ad2a9810448cceb",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!Unity/Assets/HotMaskCounters.shader.meta"
+    },
+    {
+      "target": "work-hot-empty-skip/Unity/Assets/HotProbeDiagnostic.shader",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "Unity/Assets/HotProbeDiagnostic.shader",
+      "size": 14148,
+      "sha256": "80d49265f91fb554adb1052b5c78006de8354f1da6e213cec6467851010451b8",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!Unity/Assets/HotProbeDiagnostic.shader"
+    },
+    {
+      "target": "work-hot-empty-skip/Unity/Assets/HotProbeDiagnostic.shader.meta",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "Unity/Assets/HotProbeDiagnostic.shader.meta",
+      "size": 196,
+      "sha256": "04708dfd606f5bf6ee22f72345340ad65237b90f3d1679a8ee0da7d9f96450a6",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!Unity/Assets/HotProbeDiagnostic.shader.meta"
+    },
+    {
+      "target": "work-hot-empty-skip/Unity/Assets/HotSlabs.shader",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "Unity/Assets/HotSlabs.shader",
+      "size": 15609,
+      "sha256": "f2272c820cdc7b0f2bcb0b4eb1048514778ec8bb90db0d742381e01b424d4f2a",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!Unity/Assets/HotSlabs.shader"
+    },
+    {
+      "target": "work-hot-empty-skip/Unity/Assets/HotSlabs.shader.meta",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "Unity/Assets/HotSlabs.shader.meta",
+      "size": 196,
+      "sha256": "8a124045bb06cbbef9b99c734cab1701a6392b03ed10f3d0f187675e9396d7e7",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!Unity/Assets/HotSlabs.shader.meta"
+    },
+    {
+      "target": "work-hot-empty-skip/Unity/Assets/HotTight.shader",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "Unity/Assets/HotTight.shader",
+      "size": 14334,
+      "sha256": "f73f176806cf4fec0007186af7772f5401df1166693fe84a4c0de8ba919f4d82",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!Unity/Assets/HotTight.shader"
+    },
+    {
+      "target": "work-hot-empty-skip/Unity/Assets/HotTight.shader.meta",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "Unity/Assets/HotTight.shader.meta",
+      "size": 196,
+      "sha256": "d1e5d3f6a6cabf29643aa15b3d08078802b5e4ca9a844d6c5974d21e2061868d",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!Unity/Assets/HotTight.shader.meta"
+    },
+    {
+      "target": "work-hot-empty-skip/Unity/Assets/Layered.shader",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "Unity/Assets/Layered.shader",
+      "size": 16979,
+      "sha256": "1cc3d05b110eec09f70a8fc4a3bf66b0b2cc30c3696ee793dcb4ed3acbffb041",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!Unity/Assets/Layered.shader"
+    },
+    {
+      "target": "work-hot-empty-skip/Unity/Assets/Layered.shader.meta",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "Unity/Assets/Layered.shader.meta",
+      "size": 196,
+      "sha256": "20f68aebcd537fa9cb45dd910580d86aa21b0b0b1c0639848560cd814cf77651",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!Unity/Assets/Layered.shader.meta"
+    },
+    {
+      "target": "work-hot-empty-skip/Unity/Assets/OfflineLayer.cs",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "Unity/Assets/OfflineLayer.cs",
+      "size": 7169,
+      "sha256": "02b49a6a33fbe5f6b6f2b450bcb4431575f72abfe3d04cc9b32685b1385ede63",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!Unity/Assets/OfflineLayer.cs"
+    },
+    {
+      "target": "work-hot-empty-skip/Unity/Assets/OfflineLayer.cs.meta",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "Unity/Assets/OfflineLayer.cs.meta",
+      "size": 263,
+      "sha256": "2a4f7a3eff00b79585410515534c1f6bf74a03c4979efb83db5ec9e9bce30a21",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!Unity/Assets/OfflineLayer.cs.meta"
+    },
+    {
+      "target": "work-hot-empty-skip/Unity/Assets/Original.shader",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "Unity/Assets/Original.shader",
+      "size": 13955,
+      "sha256": "0a2e1cb72ae0edeb4b97977f2e07de2c5cdc8cfdd0381ba6e6d98085b4144fc8",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!Unity/Assets/Original.shader"
+    },
+    {
+      "target": "work-hot-empty-skip/Unity/Assets/Original.shader.meta",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "Unity/Assets/Original.shader.meta",
+      "size": 196,
+      "sha256": "82b7fea88664e7e7e4a0b0e01fcc168a68df4a3d8cbd3e90fd5c7d4ec14a459b",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!Unity/Assets/Original.shader.meta"
+    },
+    {
+      "target": "work-hot-empty-skip/Unity/Assets/Plugins.meta",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "Unity/Assets/Plugins.meta",
+      "size": 192,
+      "sha256": "b9389b2e6fd790f326d77a7304af7bb71d5b2869dde0c55933e181534f432ea4",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!Unity/Assets/Plugins.meta"
+    },
+    {
+      "target": "work-hot-empty-skip/Unity/Assets/Plugins/x86_64.meta",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "Unity/Assets/Plugins/x86_64.meta",
+      "size": 192,
+      "sha256": "d518aba78cfcf18b46b145194534ea4a04617d6f2fbe85de9c469ab6851e72e4",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!Unity/Assets/Plugins/x86_64.meta"
+    },
+    {
+      "target": "work-hot-empty-skip/Unity/Assets/Plugins/x86_64/LayerMemory.dll",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "Unity/Assets/Plugins/x86_64/LayerMemory.dll",
+      "size": 103936,
+      "sha256": "43b6d12685f79384ff064e1d7a5952228a8f6e87390b35a054e82c84625c9a60",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!Unity/Assets/Plugins/x86_64/LayerMemory.dll"
+    },
+    {
+      "target": "work-hot-empty-skip/Unity/Assets/Plugins/x86_64/LayerMemory.dll.meta",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "Unity/Assets/Plugins/x86_64/LayerMemory.dll.meta",
+      "size": 1764,
+      "sha256": "5ab99701b26909b696ee351480948a94445acc1d9abd972b8708f96d219e5f6d",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!Unity/Assets/Plugins/x86_64/LayerMemory.dll.meta"
+    },
+    {
+      "target": "work-hot-empty-skip/Unity/Assets/Plugins/x86_64/NavalGpuTimer.dll",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "Unity/Assets/Plugins/x86_64/NavalGpuTimer.dll",
+      "size": 117760,
+      "sha256": "f753583794f0a4d987144de0bcb5b8000dcabb5ffee53879234dc27ecc724910",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!Unity/Assets/Plugins/x86_64/NavalGpuTimer.dll"
+    },
+    {
+      "target": "work-hot-empty-skip/Unity/Assets/Plugins/x86_64/NavalGpuTimer.dll.meta",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "Unity/Assets/Plugins/x86_64/NavalGpuTimer.dll.meta",
+      "size": 1764,
+      "sha256": "eb7ba4c3590da4f3f78b1b5bd53472941186c9c601b418ec74612b4a116d81a8",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!Unity/Assets/Plugins/x86_64/NavalGpuTimer.dll.meta"
+    },
+    {
+      "target": "work-hot-empty-skip/Unity/Assets/PresentationSea.shader",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "Unity/Assets/PresentationSea.shader",
+      "size": 959,
+      "sha256": "abd78c34f3edadb28f515755f52d0612915f5fa0b3d6defa1a8affcf2d1a7c7c",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!Unity/Assets/PresentationSea.shader"
+    },
+    {
+      "target": "work-hot-empty-skip/Unity/Assets/PresentationSea.shader.meta",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "Unity/Assets/PresentationSea.shader.meta",
+      "size": 196,
+      "sha256": "85561f7a14cd931449aef43d2ba7f15320bc8649b8eb6597710ee0ba1e5b301d",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!Unity/Assets/PresentationSea.shader.meta"
+    },
+    {
+      "target": "work-hot-empty-skip/Unity/Assets/ShadowLayer.compute",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "Unity/Assets/ShadowLayer.compute",
+      "size": 6994,
+      "sha256": "545abd01b541ccf1d508b1d5ef7932f515b3d28b3e76758741ea0655f8360cd5",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!Unity/Assets/ShadowLayer.compute"
+    },
+    {
+      "target": "work-hot-empty-skip/Unity/Assets/ShadowLayer.compute.meta",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "Unity/Assets/ShadowLayer.compute.meta",
+      "size": 201,
+      "sha256": "5a48209a9df4ee1352398d4caa0a1303898123e76fae04957755f3af7050748d",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!Unity/Assets/ShadowLayer.compute.meta"
+    },
+    {
+      "target": "work-hot-empty-skip/Unity/Assets/ShadowLayer.cs",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "Unity/Assets/ShadowLayer.cs",
+      "size": 2118,
+      "sha256": "192e6efc2e0e1cf7d462e1473a0fd3ffe961f8bc19e5c8e261561a7d8448d61d",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!Unity/Assets/ShadowLayer.cs"
+    },
+    {
+      "target": "work-hot-empty-skip/Unity/Assets/ShadowLayer.cs.meta",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "Unity/Assets/ShadowLayer.cs.meta",
+      "size": 263,
+      "sha256": "1cce2373f5ff1744f899135a24bdd73624e6650b8859a1d95c7882eb65348ea4",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!Unity/Assets/ShadowLayer.cs.meta"
+    },
+    {
+      "target": "work-hot-empty-skip/Unity/ProjectSettings/AudioManager.asset",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "Unity/ProjectSettings/AudioManager.asset",
+      "size": 4140,
+      "sha256": "761dcf4e5ee9abe4710cb27b75c50bac11f7c2c6946adbc86d5c36fb2e1e4b3b",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!Unity/ProjectSettings/AudioManager.asset"
+    },
+    {
+      "target": "work-hot-empty-skip/Unity/ProjectSettings/ClusterInputManager.asset",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "Unity/ProjectSettings/ClusterInputManager.asset",
+      "size": 4104,
+      "sha256": "acfa663cb840c8c3e44d0cb33c8cf9e5051c670ac55f091072df7d22c7d4c1d7",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!Unity/ProjectSettings/ClusterInputManager.asset"
+    },
+    {
+      "target": "work-hot-empty-skip/Unity/ProjectSettings/DynamicsManager.asset",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "Unity/ProjectSettings/DynamicsManager.asset",
+      "size": 4280,
+      "sha256": "74f04cc50fc188223a528dee549cb3a067b9a4ac693b0d695df69ca4f7e168d0",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!Unity/ProjectSettings/DynamicsManager.asset"
+    },
+    {
+      "target": "work-hot-empty-skip/Unity/ProjectSettings/EditorBuildSettings.asset",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "Unity/ProjectSettings/EditorBuildSettings.asset",
+      "size": 4104,
+      "sha256": "1cd19117f189aa93b8484f08ef42d13917a9bfb8060c4514e9ba4b613e71a1d9",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!Unity/ProjectSettings/EditorBuildSettings.asset"
+    },
+    {
+      "target": "work-hot-empty-skip/Unity/ProjectSettings/EditorSettings.asset",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "Unity/ProjectSettings/EditorSettings.asset",
+      "size": 4168,
+      "sha256": "3fb5bc0a18a5cce2dfa193f5f6131d3bfdf1fffdca38df87d6bb5242b7cb3794",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!Unity/ProjectSettings/EditorSettings.asset"
+    },
+    {
+      "target": "work-hot-empty-skip/Unity/ProjectSettings/GraphicsSettings.asset",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "Unity/ProjectSettings/GraphicsSettings.asset",
+      "size": 4390,
+      "sha256": "bddefbee388ff7a909bab255ff3b81ea6a67a50cd84e31e0f3a84c15099b0230",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!Unity/ProjectSettings/GraphicsSettings.asset"
+    },
+    {
+      "target": "work-hot-empty-skip/Unity/ProjectSettings/InputManager.asset",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "Unity/ProjectSettings/InputManager.asset",
+      "size": 5520,
+      "sha256": "79a4d9fcc5488e4461c5fd9f3dd99f535d4600cff9c5e595e4d4b0f81d31d0bf",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!Unity/ProjectSettings/InputManager.asset"
+    },
+    {
+      "target": "work-hot-empty-skip/Unity/ProjectSettings/NavMeshAreas.asset",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "Unity/ProjectSettings/NavMeshAreas.asset",
+      "size": 4460,
+      "sha256": "f5506688c53e01664a49739cb1e4dffbf84951b94828f6fe7f24e8a9eaabd496",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!Unity/ProjectSettings/NavMeshAreas.asset"
+    },
+    {
+      "target": "work-hot-empty-skip/Unity/ProjectSettings/NetworkManager.asset",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "Unity/ProjectSettings/NetworkManager.asset",
+      "size": 4112,
+      "sha256": "bea351f91989ce78bc7845b7b1acbbe80fd5795ac65de2d80c8053231faba084",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!Unity/ProjectSettings/NetworkManager.asset"
+    },
+    {
+      "target": "work-hot-empty-skip/Unity/ProjectSettings/Physics2DSettings.asset",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "Unity/ProjectSettings/Physics2DSettings.asset",
+      "size": 4380,
+      "sha256": "502d021c39f1498ae7c4297447a4074fa7a20e56c3089f5439879516aa9a3327",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!Unity/ProjectSettings/Physics2DSettings.asset"
+    },
+    {
+      "target": "work-hot-empty-skip/Unity/ProjectSettings/ProjectSettings.asset",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "Unity/ProjectSettings/ProjectSettings.asset",
+      "size": 54014,
+      "sha256": "51f23b66d560e7d90084557bce2023ec715299d5204f5baf89a9db81b315a1ed",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!Unity/ProjectSettings/ProjectSettings.asset"
+    },
+    {
+      "target": "work-hot-empty-skip/Unity/ProjectSettings/ProjectVersion.txt",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "Unity/ProjectSettings/ProjectVersion.txt",
+      "size": 25,
+      "sha256": "da076243ccfb019860d2cb9e118c9debd7865992f2770fae13390804f0a7a965",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!Unity/ProjectSettings/ProjectVersion.txt"
+    },
+    {
+      "target": "work-hot-empty-skip/Unity/ProjectSettings/QualitySettings.asset",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "Unity/ProjectSettings/QualitySettings.asset",
+      "size": 5000,
+      "sha256": "f9c425d068075884e472a0c1e049b3a2c09858f66a710cb012971fdb4ad10f9d",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!Unity/ProjectSettings/QualitySettings.asset"
+    },
+    {
+      "target": "work-hot-empty-skip/Unity/ProjectSettings/TagManager.asset",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "Unity/ProjectSettings/TagManager.asset",
+      "size": 4308,
+      "sha256": "b74ef95bdc81548c0e9b9f5566b369b0f309a1cb68ec05842b07002e6d78e18b",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!Unity/ProjectSettings/TagManager.asset"
+    },
+    {
+      "target": "work-hot-empty-skip/Unity/ProjectSettings/TimeManager.asset",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "Unity/ProjectSettings/TimeManager.asset",
+      "size": 4116,
+      "sha256": "fa6dc75d1cfa0bdc4992ee3f779dfd316ba674d51641e840744c6a990c210107",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!Unity/ProjectSettings/TimeManager.asset"
+    },
+    {
+      "target": "work-hot-empty-skip/Unity/ProjectSettings/UnityConnectSettings.asset",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "Unity/ProjectSettings/UnityConnectSettings.asset",
+      "size": 4216,
+      "sha256": "7d069e6826f8e97fda52d87e722024c9d0e414edb5e1a28fe5b5b86edebf1beb",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!Unity/ProjectSettings/UnityConnectSettings.asset"
+    },
+    {
+      "target": "work-hot-empty-skip/VISUAL-REVIEW.md",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "VISUAL-REVIEW.md",
+      "size": 3324,
+      "sha256": "28ee15a2e9d36941637330aaeb5050b9157a0ba96a03168ff62133b6311b0af9",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!VISUAL-REVIEW.md"
+    },
+    {
+      "target": "work-hot-empty-skip/assets/bounds128-max.rgba",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "assets/bounds128-max.rgba",
+      "size": 16384,
+      "sha256": "ce6045b876f91afdb02844c9cfea16fd7ff26c2b4c04ab0abc6ff85facdba427",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!assets/bounds128-max.rgba"
+    },
+    {
+      "target": "work-hot-empty-skip/assets/bounds128-min.rgba",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "assets/bounds128-min.rgba",
+      "size": 16384,
+      "sha256": "8ddafa1c2cb0c1d427e54c1efd6f60b661ef3dbe0fbce6ff1404d3066511ec0b",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!assets/bounds128-min.rgba"
+    },
+    {
+      "target": "work-hot-empty-skip/assets/bounds80-max.rgba",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "assets/bounds80-max.rgba",
+      "size": 4000,
+      "sha256": "f86cca1678d5c3c1a0ca1c5abd244854b21679a7b2d86a28ccdc624fe8aab039",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!assets/bounds80-max.rgba"
+    },
+    {
+      "target": "work-hot-empty-skip/assets/bounds80-min.rgba",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "assets/bounds80-min.rgba",
+      "size": 4000,
+      "sha256": "629580f8aee8bed791f2899bdcd37caa84fe03a38198a592396af98d2461b531",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!assets/bounds80-min.rgba"
+    },
+    {
+      "target": "work-hot-empty-skip/assets/navalfx_cache4_3c.bundle",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "assets/navalfx_cache4_3c.bundle",
+      "size": 19047,
+      "sha256": "4cc1e4c426fd773946dc4734d545c4327965a066c4a6d4e77368fa53a04e0d2e",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!assets/navalfx_cache4_3c.bundle"
+    },
+    {
+      "target": "work-hot-empty-skip/assets/roll128.rgba",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "assets/roll128.rgba",
+      "size": 8388608,
+      "sha256": "499641327c0f3b85010aff33566ef0901e2ea6543b92bc0b4280e12bdbcec28a",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!assets/roll128.rgba"
+    },
+    {
+      "target": "work-hot-empty-skip/assets/roll80.rgba",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "assets/roll80.rgba",
+      "size": 2048000,
+      "sha256": "3214f8a7f1de7b4ad1872f2fadf38168f1bbad2cacb59961c29cb712cea9e7da",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!assets/roll80.rgba"
+    },
+    {
+      "target": "work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip",
+      "path": "art/atelier/inputs/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip",
+      "size": 10002387,
+      "sha256": "3d6881a3dd08b46f19da8d9dfa38e795b5bb6ac92bd1a38ec54fba8f024635c4",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip"
+    },
+    {
+      "target": "work-hot-empty-skip/licenses/ASSET-LICENSE.md",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "licenses/ASSET-LICENSE.md",
+      "size": 480,
+      "sha256": "787d0496d6eef0ec6f44cceb97aedfb0f13472b8e71aa252f20c675975c9a39c",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!licenses/ASSET-LICENSE.md"
+    },
+    {
+      "target": "work-hot-empty-skip/licenses/CETO-MIT-NOTICE.txt",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "licenses/CETO-MIT-NOTICE.txt",
+      "size": 1866,
+      "sha256": "3d351385e5d5da0244d933069519d32bb70335bfc4ca33c59a5087aa15cca89c",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!licenses/CETO-MIT-NOTICE.txt"
+    },
+    {
+      "target": "work-hot-empty-skip/licenses/LICENSE",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "licenses/LICENSE",
+      "size": 35149,
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!licenses/LICENSE"
+    },
+    {
+      "target": "work-hot-empty-skip/licenses/LICENSE-EXCEPTION.md",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "licenses/LICENSE-EXCEPTION.md",
+      "size": 3536,
+      "sha256": "bc90bf60354583eef7e97820a9ec6626c99ded53288b485c71103f0f27ca91fc",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!licenses/LICENSE-EXCEPTION.md"
+    },
+    {
+      "target": "work-hot-empty-skip/licenses/THIRD-PARTY-NOTICES.md",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "licenses/THIRD-PARTY-NOTICES.md",
+      "size": 2380,
+      "sha256": "b58b769cc8b0da95a4911a80396ece1126783a87334edb9b795fa0544cfbd33c",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!licenses/THIRD-PARTY-NOTICES.md"
+    },
+    {
+      "target": "work-hot-empty-skip/source/UPSTREAM-README.md",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "source/UPSTREAM-README.md",
+      "size": 2409,
+      "sha256": "81a9d2b8f879280e7c2c066076055b86de18466a3463295af1ac3b7cb1c361b9",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!source/UPSTREAM-README.md"
+    },
+    {
+      "target": "work-hot-empty-skip/source/coverage_hlsl.inc",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "source/coverage_hlsl.inc",
+      "size": 985,
+      "sha256": "99e9e731537c72aaa8eb28365b032a6d9931915803f1b37e68c19dd5f0d22bd7",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!source/coverage_hlsl.inc"
+    },
+    {
+      "target": "work-hot-empty-skip/source/timer/LayerMemory.cpp",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "source/timer/LayerMemory.cpp",
+      "size": 1095,
+      "sha256": "f9e7149d05fbd59aaa9bc771ce0fcdf90b7210819b178eb97e2998c989be6aeb",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!source/timer/LayerMemory.cpp"
+    },
+    {
+      "target": "work-hot-empty-skip/source/timer/NavalGpuTimer.cpp",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "source/timer/NavalGpuTimer.cpp",
+      "size": 4599,
+      "sha256": "87e0d8dab4a3a4642bb8d08f1249d4b2611e79ce6b6753a2427f898964198ade",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!source/timer/NavalGpuTimer.cpp"
+    },
+    {
+      "target": "work-hot-empty-skip/source/timer/README.md",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "source/timer/README.md",
+      "size": 1584,
+      "sha256": "b6879496712169745bfbf84c199309e71a03fc0b752f9a402c6f9222e8836163",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!source/timer/README.md"
+    },
+    {
+      "target": "work-hot-empty-skip/source/timer/build.cmd",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "source/timer/build.cmd",
+      "size": 388,
+      "sha256": "06e428c5d0fb38bf1992ba4a32cd08f89ca99c6f57a6b083b2c26b2b4d8178b2",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!source/timer/build.cmd"
+    },
+    {
+      "target": "work-hot-empty-skip/source/timer/build_mem.cmd",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "source/timer/build_mem.cmd",
+      "size": 288,
+      "sha256": "d31f02223014062de0e7e67683b77531b6b937c634c3856d1d28fa2e41071752",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!source/timer/build_mem.cmd"
+    },
+    {
+      "target": "work-hot-empty-skip/tools/add_counters.py",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "tools/add_counters.py",
+      "size": 2469,
+      "sha256": "194e1c858b59f70d222116ab383b8b4762ded089c5eb9934dd8a6b31b8fb6660",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!tools/add_counters.py"
+    },
+    {
+      "target": "work-hot-empty-skip/tools/add_variants.py",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "tools/add_variants.py",
+      "size": 2715,
+      "sha256": "cce1ea0c975160f369d018253cdbc0121fb3a7d8da114520d563ae19cd059aa7",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!tools/add_variants.py"
+    },
+    {
+      "target": "work-hot-empty-skip/tools/analytic_variant.py",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "tools/analytic_variant.py",
+      "size": 2327,
+      "sha256": "3298794c39149b0013850c025445f90bdf90d0af448bcc4be47020cd6a11e8e6",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!tools/analytic_variant.py"
+    },
+    {
+      "target": "work-hot-empty-skip/tools/build_hot.py",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "tools/build_hot.py",
+      "size": 8103,
+      "sha256": "9d72cbd893b46f9a778f9f821faf33ac054771da12b50effd00056cc0774e143",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!tools/build_hot.py"
+    },
+    {
+      "target": "work-hot-empty-skip/tools/build_hulls.py",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "tools/build_hulls.py",
+      "size": 2175,
+      "sha256": "2edce3f7a76ec4232c4cd252f024c242315d104d90ab886facae623ff9a4d008",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!tools/build_hulls.py"
+    },
+    {
+      "target": "work-hot-empty-skip/tools/cells.py",
+      "path": "art/atelier/inputs/work-hot-empty-skip/tools/cells.py",
+      "size": 1717,
+      "sha256": "eaf667bdcdc1d1c846f496a22bcf4a1613918505bf83b1c7d0c26552ecc84ee4",
+      "origin": "blast/cache/cache4_3a/tools/cells.py"
+    },
+    {
+      "target": "work-hot-empty-skip/tools/control_check.py",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "tools/control_check.py",
+      "size": 1662,
+      "sha256": "a311f0d350244ac230195b6abfb386b24ae8ee160a14d1b3c3bae12b3981d9a6",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!tools/control_check.py"
+    },
+    {
+      "target": "work-hot-empty-skip/tools/control_delta.py",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "tools/control_delta.py",
+      "size": 3227,
+      "sha256": "76298513ec9682e3101b0cf839c2a8f055f2ee64113d689ed19a1ad84e317ec6",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!tools/control_delta.py"
+    },
+    {
+      "target": "work-hot-empty-skip/tools/finish_report.py",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "tools/finish_report.py",
+      "size": 10431,
+      "sha256": "4cf595ecce7c759c9bbebd819263e6cbd3a3bd9b83b4d7df505a6472bb8c044b",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!tools/finish_report.py"
+    },
+    {
+      "target": "work-hot-empty-skip/tools/frame_review.py",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "tools/frame_review.py",
+      "size": 6817,
+      "sha256": "7ac88058ced95aa080118e21f2503f9966540c14b8c00ba96c37f263ce2e1810",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!tools/frame_review.py"
+    },
+    {
+      "target": "work-hot-empty-skip/tools/freeze_selection.py",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "tools/freeze_selection.py",
+      "size": 1298,
+      "sha256": "ecd7f17fac1c7816434d9849ec3f806c9c6d01c626375fe87ec3737aef5bdde1",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!tools/freeze_selection.py"
+    },
+    {
+      "target": "work-hot-empty-skip/tools/generate_shaders.py",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "tools/generate_shaders.py",
+      "size": 6642,
+      "sha256": "a32e778b2f9c060269ada12622f4a1b83a46cc97b4949a56f708725639e0a248",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!tools/generate_shaders.py"
+    },
+    {
+      "target": "work-hot-empty-skip/tools/inspect_sets.py",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "tools/inspect_sets.py",
+      "size": 1186,
+      "sha256": "187117ab3777973b8e350b1dbb3c74b5dc91048c23395267effa8e3b64f95542",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!tools/inspect_sets.py"
+    },
+    {
+      "target": "work-hot-empty-skip/tools/instrument_optics.py",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "tools/instrument_optics.py",
+      "size": 1843,
+      "sha256": "6a50303e4b752199be8a492c13ba2be30ed0f420276753ce88d8945e6dd6dd92",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!tools/instrument_optics.py"
+    },
+    {
+      "target": "work-hot-empty-skip/tools/noise.py",
+      "path": "art/atelier/inputs/work-hot-empty-skip/tools/noise.py",
+      "size": 730,
+      "sha256": "229f64f52feb5f0ccd93dd59f7fca80cb8108c73357b0d7d8e2580de8b37da12",
+      "origin": "blast/cache/cache4_3a/tools/noise.py"
+    },
+    {
+      "target": "work-hot-empty-skip/tools/package_source.py",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "tools/package_source.py",
+      "size": 1536,
+      "sha256": "a1c5a3189512871f0afe68a58f6e7d8c3959b50c606ca30e8f472199d8c0a652",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!tools/package_source.py"
+    },
+    {
+      "target": "work-hot-empty-skip/tools/seal_delivery.py",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "tools/seal_delivery.py",
+      "size": 2601,
+      "sha256": "2c12fc264023b2f7c4283a983d745416c0d65252336b162b01f453f218a09ffd",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!tools/seal_delivery.py"
+    },
+    {
+      "target": "work-hot-empty-skip/tools/slab_variant.py",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "tools/slab_variant.py",
+      "size": 1907,
+      "sha256": "8019f8f5a55f004da6cd80ec1e37f0f2cc9d2fdd7ffb3b796d67c370c9e9d31a",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!tools/slab_variant.py"
+    },
+    {
+      "target": "work-hot-empty-skip/tools/summarize_hot.py",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "tools/summarize_hot.py",
+      "size": 3760,
+      "sha256": "e8e6151f56789c49f730b515b6e77a2bc6ebd812924919a8f138fd483e655e90",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!tools/summarize_hot.py"
+    },
+    {
+      "target": "work-hot-empty-skip/tools/verify_rebuild.py",
+      "path": "art/atelier/archives/HotEmptySkipLab-source.zip",
+      "zip_member": "tools/verify_rebuild.py",
+      "size": 1699,
+      "sha256": "92ff69c53a92b541d22ea5479cb7ad4fda040fb23c407a38544e8f0d95f76643",
+      "origin": "sandbox_dot_dragon/work-hot-empty-skip/delivery/HotEmptySkipLab-source.zip!tools/verify_rebuild.py"
+    },
+    {
+      "target": "work-prebaked-layered-fx/CLEANUP.md",
+      "path": "art/atelier/inputs/work-prebaked-layered-fx/CLEANUP.md",
+      "size": 3261,
+      "sha256": "a0c8f6b4392eebf92c9a4bfa5e894cf377f9c5f0a061d7a07ce9bb87cd5be91b",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/CLEANUP.md"
+    },
+    {
+      "target": "work-prebaked-layered-fx/NEXT.md",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "NEXT.md",
+      "size": 2099,
+      "sha256": "469f5dbbe9d1e62c417b51f2b332364cbbab0ea28b761e47224daab421a9dac6",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!NEXT.md"
+    },
+    {
+      "target": "work-prebaked-layered-fx/README.md",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "README.md",
+      "size": 6563,
+      "sha256": "a20b9223d9f86edced4102ab14d435208d21dbb219f16936b057c34492ee5e22",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!README.md"
+    },
+    {
+      "target": "work-prebaked-layered-fx/RESULTS.md",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "RESULTS.md",
+      "size": 7014,
+      "sha256": "4919565f9e048ce80b7b2a140cfe65b285a536eb9f6e12aad5a9050d39860d77",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!RESULTS.md"
+    },
+    {
+      "target": "work-prebaked-layered-fx/Run-Recommended.ps1",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "Run-Recommended.ps1",
+      "size": 492,
+      "sha256": "04dcf35f2d8279e74393f4c1a44dd663956637902a2030c54a8be54aabdaa160",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!Run-Recommended.ps1"
+    },
+    {
+      "target": "work-prebaked-layered-fx/Run.ps1",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "Run.ps1",
+      "size": 1402,
+      "sha256": "4439f8fab02ac7e99e9edfc50b67dd2d8be69c6d7d21df4cc3e2c45ed78c8aaa",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!Run.ps1"
+    },
+    {
+      "target": "work-prebaked-layered-fx/SHA256SUMS-retained.txt",
+      "path": "art/atelier/inputs/work-prebaked-layered-fx/SHA256SUMS-retained.txt",
+      "size": 91098,
+      "sha256": "4a4507a9fe2d4192290bd27efe912fb0a5e5d5b7a98226631987073be4970df3",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/SHA256SUMS-retained.txt"
+    },
+    {
+      "target": "work-prebaked-layered-fx/SHA256SUMS.txt",
+      "path": "art/atelier/inputs/work-prebaked-layered-fx/SHA256SUMS.txt",
+      "size": 31707,
+      "sha256": "b8dfc40bcaa504021de5108239ce5acb23c986e9e8f51391d29f21bddff44a92",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/SHA256SUMS.txt"
+    },
+    {
+      "target": "work-prebaked-layered-fx/Unity/Assets/C2Plume.cs",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "Unity/Assets/C2Plume.cs",
+      "size": 7463,
+      "sha256": "2c9ba1fd772b700be61019f9fce456035ca121ed4f2e1f5a51c881493e94b9a9",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!Unity/Assets/C2Plume.cs"
+    },
+    {
+      "target": "work-prebaked-layered-fx/Unity/Assets/C2Plume.cs.meta",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "Unity/Assets/C2Plume.cs.meta",
+      "size": 263,
+      "sha256": "78bfed5ad814c96935a564a862a057947b04ee289698d72dfcd1a8c10d4a7868",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!Unity/Assets/C2Plume.cs.meta"
+    },
+    {
+      "target": "work-prebaked-layered-fx/Unity/Assets/Compatibility.cs",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "Unity/Assets/Compatibility.cs",
+      "size": 153,
+      "sha256": "0d5346250183864626b0f25769de457be6ed38c05479a67991c6f3de4ca8d689",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!Unity/Assets/Compatibility.cs"
+    },
+    {
+      "target": "work-prebaked-layered-fx/Unity/Assets/Compatibility.cs.meta",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "Unity/Assets/Compatibility.cs.meta",
+      "size": 263,
+      "sha256": "73092c2b87d6284a598446b4f0df48b5b57ebab86004d4646b53cb6dbabf1314",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!Unity/Assets/Compatibility.cs.meta"
+    },
+    {
+      "target": "work-prebaked-layered-fx/Unity/Assets/CoverageBank.cs",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "Unity/Assets/CoverageBank.cs",
+      "size": 1933,
+      "sha256": "c354f366f27841ec45770a5d5337661b8a61d61b77ba91cd2b984fbf6dbba855",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!Unity/Assets/CoverageBank.cs"
+    },
+    {
+      "target": "work-prebaked-layered-fx/Unity/Assets/CoverageBank.cs.meta",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "Unity/Assets/CoverageBank.cs.meta",
+      "size": 263,
+      "sha256": "1f1b224bee713edfbab7700c979de6b97316ca29823d4a30fa2025404f4235d8",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!Unity/Assets/CoverageBank.cs.meta"
+    },
+    {
+      "target": "work-prebaked-layered-fx/Unity/Assets/CoverageOnly.shader",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "Unity/Assets/CoverageOnly.shader",
+      "size": 15296,
+      "sha256": "d0b3362a4632777cd2c197d09276d6328431a96e9dcecc7436634c4803bf4a16",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!Unity/Assets/CoverageOnly.shader"
+    },
+    {
+      "target": "work-prebaked-layered-fx/Unity/Assets/CoverageOnly.shader.meta",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "Unity/Assets/CoverageOnly.shader.meta",
+      "size": 196,
+      "sha256": "4137dc898154a830c8209ee22d15fe578c350950d43669b406af020b2c56cad4",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!Unity/Assets/CoverageOnly.shader.meta"
+    },
+    {
+      "target": "work-prebaked-layered-fx/Unity/Assets/Editor.meta",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "Unity/Assets/Editor.meta",
+      "size": 192,
+      "sha256": "5dfdceeb6641f6cffa2d897b5231196072c88a98b67518b7c783a1247765822d",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!Unity/Assets/Editor.meta"
+    },
+    {
+      "target": "work-prebaked-layered-fx/Unity/Assets/Editor/LayerQA.cs",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "Unity/Assets/Editor/LayerQA.cs",
+      "size": 20364,
+      "sha256": "6a24d33236af2158b201c34ac196cc5bcaa51174676a813fb2dca46009c83fae",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!Unity/Assets/Editor/LayerQA.cs"
+    },
+    {
+      "target": "work-prebaked-layered-fx/Unity/Assets/Editor/LayerQA.cs.meta",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "Unity/Assets/Editor/LayerQA.cs.meta",
+      "size": 263,
+      "sha256": "822fad37b3bcdff512758db9e5d02f982491540f844be7c7d34b6186bbf9af99",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!Unity/Assets/Editor/LayerQA.cs.meta"
+    },
+    {
+      "target": "work-prebaked-layered-fx/Unity/Assets/Editor/MemoryEvidence.cs",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "Unity/Assets/Editor/MemoryEvidence.cs",
+      "size": 1187,
+      "sha256": "bce5c03e3afc0a3b25e84e45642e9b6aab31a97c640935c493cc85d8eac975cf",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!Unity/Assets/Editor/MemoryEvidence.cs"
+    },
+    {
+      "target": "work-prebaked-layered-fx/Unity/Assets/Editor/MemoryEvidence.cs.meta",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "Unity/Assets/Editor/MemoryEvidence.cs.meta",
+      "size": 263,
+      "sha256": "bed5a9e57bc37a5343d771ec3a207a8aa5666b8472cb3a9059be6b45f0ae2881",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!Unity/Assets/Editor/MemoryEvidence.cs.meta"
+    },
+    {
+      "target": "work-prebaked-layered-fx/Unity/Assets/Editor/NavalGpuTimer.cs",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "Unity/Assets/Editor/NavalGpuTimer.cs",
+      "size": 2044,
+      "sha256": "ff530dc93e8199c4e9c244bbdd59e2a6569b67cb2addc66e61747bc4a301bcd3",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!Unity/Assets/Editor/NavalGpuTimer.cs"
+    },
+    {
+      "target": "work-prebaked-layered-fx/Unity/Assets/Editor/NavalGpuTimer.cs.meta",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "Unity/Assets/Editor/NavalGpuTimer.cs.meta",
+      "size": 263,
+      "sha256": "3ed3a03e651bac13d4dfc65381df554d47e65ca6a9533bf2b7ef0f0cb10521a6",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!Unity/Assets/Editor/NavalGpuTimer.cs.meta"
+    },
+    {
+      "target": "work-prebaked-layered-fx/Unity/Assets/Editor/StreamProof.cs",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "Unity/Assets/Editor/StreamProof.cs",
+      "size": 4005,
+      "sha256": "011ef5ae16fe76c514a16fba6a6f6e3690a91c1f631def63193eb6d36d986967",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!Unity/Assets/Editor/StreamProof.cs"
+    },
+    {
+      "target": "work-prebaked-layered-fx/Unity/Assets/Editor/StreamProof.cs.meta",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "Unity/Assets/Editor/StreamProof.cs.meta",
+      "size": 263,
+      "sha256": "0582a7c76f3d7ddb611f915cd544e4bc25ad9a95d623ed68f1c972ab0a1eed9a",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!Unity/Assets/Editor/StreamProof.cs.meta"
+    },
+    {
+      "target": "work-prebaked-layered-fx/Unity/Assets/Layered.shader",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "Unity/Assets/Layered.shader",
+      "size": 16979,
+      "sha256": "1cc3d05b110eec09f70a8fc4a3bf66b0b2cc30c3696ee793dcb4ed3acbffb041",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!Unity/Assets/Layered.shader"
+    },
+    {
+      "target": "work-prebaked-layered-fx/Unity/Assets/Layered.shader.meta",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "Unity/Assets/Layered.shader.meta",
+      "size": 196,
+      "sha256": "20f68aebcd537fa9cb45dd910580d86aa21b0b0b1c0639848560cd814cf77651",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!Unity/Assets/Layered.shader.meta"
+    },
+    {
+      "target": "work-prebaked-layered-fx/Unity/Assets/OfflineLayer.cs",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "Unity/Assets/OfflineLayer.cs",
+      "size": 7169,
+      "sha256": "02b49a6a33fbe5f6b6f2b450bcb4431575f72abfe3d04cc9b32685b1385ede63",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!Unity/Assets/OfflineLayer.cs"
+    },
+    {
+      "target": "work-prebaked-layered-fx/Unity/Assets/OfflineLayer.cs.meta",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "Unity/Assets/OfflineLayer.cs.meta",
+      "size": 263,
+      "sha256": "2a4f7a3eff00b79585410515534c1f6bf74a03c4979efb83db5ec9e9bce30a21",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!Unity/Assets/OfflineLayer.cs.meta"
+    },
+    {
+      "target": "work-prebaked-layered-fx/Unity/Assets/Original.shader",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "Unity/Assets/Original.shader",
+      "size": 13955,
+      "sha256": "0a2e1cb72ae0edeb4b97977f2e07de2c5cdc8cfdd0381ba6e6d98085b4144fc8",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!Unity/Assets/Original.shader"
+    },
+    {
+      "target": "work-prebaked-layered-fx/Unity/Assets/Original.shader.meta",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "Unity/Assets/Original.shader.meta",
+      "size": 196,
+      "sha256": "82b7fea88664e7e7e4a0b0e01fcc168a68df4a3d8cbd3e90fd5c7d4ec14a459b",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!Unity/Assets/Original.shader.meta"
+    },
+    {
+      "target": "work-prebaked-layered-fx/Unity/Assets/Plugins.meta",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "Unity/Assets/Plugins.meta",
+      "size": 192,
+      "sha256": "b9389b2e6fd790f326d77a7304af7bb71d5b2869dde0c55933e181534f432ea4",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!Unity/Assets/Plugins.meta"
+    },
+    {
+      "target": "work-prebaked-layered-fx/Unity/Assets/Plugins/x86_64.meta",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "Unity/Assets/Plugins/x86_64.meta",
+      "size": 192,
+      "sha256": "d518aba78cfcf18b46b145194534ea4a04617d6f2fbe85de9c469ab6851e72e4",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!Unity/Assets/Plugins/x86_64.meta"
+    },
+    {
+      "target": "work-prebaked-layered-fx/Unity/Assets/Plugins/x86_64/LayerMemory.dll",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "Unity/Assets/Plugins/x86_64/LayerMemory.dll",
+      "size": 103936,
+      "sha256": "43b6d12685f79384ff064e1d7a5952228a8f6e87390b35a054e82c84625c9a60",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!Unity/Assets/Plugins/x86_64/LayerMemory.dll"
+    },
+    {
+      "target": "work-prebaked-layered-fx/Unity/Assets/Plugins/x86_64/LayerMemory.dll.meta",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "Unity/Assets/Plugins/x86_64/LayerMemory.dll.meta",
+      "size": 1764,
+      "sha256": "5ab99701b26909b696ee351480948a94445acc1d9abd972b8708f96d219e5f6d",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!Unity/Assets/Plugins/x86_64/LayerMemory.dll.meta"
+    },
+    {
+      "target": "work-prebaked-layered-fx/Unity/Assets/Plugins/x86_64/NavalGpuTimer.dll",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "Unity/Assets/Plugins/x86_64/NavalGpuTimer.dll",
+      "size": 117760,
+      "sha256": "f753583794f0a4d987144de0bcb5b8000dcabb5ffee53879234dc27ecc724910",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!Unity/Assets/Plugins/x86_64/NavalGpuTimer.dll"
+    },
+    {
+      "target": "work-prebaked-layered-fx/Unity/Assets/Plugins/x86_64/NavalGpuTimer.dll.meta",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "Unity/Assets/Plugins/x86_64/NavalGpuTimer.dll.meta",
+      "size": 1764,
+      "sha256": "eb7ba4c3590da4f3f78b1b5bd53472941186c9c601b418ec74612b4a116d81a8",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!Unity/Assets/Plugins/x86_64/NavalGpuTimer.dll.meta"
+    },
+    {
+      "target": "work-prebaked-layered-fx/Unity/Assets/PresentationSea.shader",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "Unity/Assets/PresentationSea.shader",
+      "size": 959,
+      "sha256": "abd78c34f3edadb28f515755f52d0612915f5fa0b3d6defa1a8affcf2d1a7c7c",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!Unity/Assets/PresentationSea.shader"
+    },
+    {
+      "target": "work-prebaked-layered-fx/Unity/Assets/PresentationSea.shader.meta",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "Unity/Assets/PresentationSea.shader.meta",
+      "size": 196,
+      "sha256": "85561f7a14cd931449aef43d2ba7f15320bc8649b8eb6597710ee0ba1e5b301d",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!Unity/Assets/PresentationSea.shader.meta"
+    },
+    {
+      "target": "work-prebaked-layered-fx/Unity/Assets/ShadowLayer.compute",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "Unity/Assets/ShadowLayer.compute",
+      "size": 6994,
+      "sha256": "545abd01b541ccf1d508b1d5ef7932f515b3d28b3e76758741ea0655f8360cd5",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!Unity/Assets/ShadowLayer.compute"
+    },
+    {
+      "target": "work-prebaked-layered-fx/Unity/Assets/ShadowLayer.compute.meta",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "Unity/Assets/ShadowLayer.compute.meta",
+      "size": 201,
+      "sha256": "5a48209a9df4ee1352398d4caa0a1303898123e76fae04957755f3af7050748d",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!Unity/Assets/ShadowLayer.compute.meta"
+    },
+    {
+      "target": "work-prebaked-layered-fx/Unity/Assets/ShadowLayer.cs",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "Unity/Assets/ShadowLayer.cs",
+      "size": 2118,
+      "sha256": "192e6efc2e0e1cf7d462e1473a0fd3ffe961f8bc19e5c8e261561a7d8448d61d",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!Unity/Assets/ShadowLayer.cs"
+    },
+    {
+      "target": "work-prebaked-layered-fx/Unity/Assets/ShadowLayer.cs.meta",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "Unity/Assets/ShadowLayer.cs.meta",
+      "size": 263,
+      "sha256": "1cce2373f5ff1744f899135a24bdd73624e6650b8859a1d95c7882eb65348ea4",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!Unity/Assets/ShadowLayer.cs.meta"
+    },
+    {
+      "target": "work-prebaked-layered-fx/Unity/ProjectSettings/AudioManager.asset",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "Unity/ProjectSettings/AudioManager.asset",
+      "size": 4140,
+      "sha256": "761dcf4e5ee9abe4710cb27b75c50bac11f7c2c6946adbc86d5c36fb2e1e4b3b",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!Unity/ProjectSettings/AudioManager.asset"
+    },
+    {
+      "target": "work-prebaked-layered-fx/Unity/ProjectSettings/ClusterInputManager.asset",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "Unity/ProjectSettings/ClusterInputManager.asset",
+      "size": 4104,
+      "sha256": "acfa663cb840c8c3e44d0cb33c8cf9e5051c670ac55f091072df7d22c7d4c1d7",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!Unity/ProjectSettings/ClusterInputManager.asset"
+    },
+    {
+      "target": "work-prebaked-layered-fx/Unity/ProjectSettings/DynamicsManager.asset",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "Unity/ProjectSettings/DynamicsManager.asset",
+      "size": 4280,
+      "sha256": "74f04cc50fc188223a528dee549cb3a067b9a4ac693b0d695df69ca4f7e168d0",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!Unity/ProjectSettings/DynamicsManager.asset"
+    },
+    {
+      "target": "work-prebaked-layered-fx/Unity/ProjectSettings/EditorBuildSettings.asset",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "Unity/ProjectSettings/EditorBuildSettings.asset",
+      "size": 4104,
+      "sha256": "1cd19117f189aa93b8484f08ef42d13917a9bfb8060c4514e9ba4b613e71a1d9",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!Unity/ProjectSettings/EditorBuildSettings.asset"
+    },
+    {
+      "target": "work-prebaked-layered-fx/Unity/ProjectSettings/EditorSettings.asset",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "Unity/ProjectSettings/EditorSettings.asset",
+      "size": 4168,
+      "sha256": "3fb5bc0a18a5cce2dfa193f5f6131d3bfdf1fffdca38df87d6bb5242b7cb3794",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!Unity/ProjectSettings/EditorSettings.asset"
+    },
+    {
+      "target": "work-prebaked-layered-fx/Unity/ProjectSettings/GraphicsSettings.asset",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "Unity/ProjectSettings/GraphicsSettings.asset",
+      "size": 4390,
+      "sha256": "bddefbee388ff7a909bab255ff3b81ea6a67a50cd84e31e0f3a84c15099b0230",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!Unity/ProjectSettings/GraphicsSettings.asset"
+    },
+    {
+      "target": "work-prebaked-layered-fx/Unity/ProjectSettings/InputManager.asset",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "Unity/ProjectSettings/InputManager.asset",
+      "size": 5520,
+      "sha256": "79a4d9fcc5488e4461c5fd9f3dd99f535d4600cff9c5e595e4d4b0f81d31d0bf",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!Unity/ProjectSettings/InputManager.asset"
+    },
+    {
+      "target": "work-prebaked-layered-fx/Unity/ProjectSettings/NavMeshAreas.asset",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "Unity/ProjectSettings/NavMeshAreas.asset",
+      "size": 4460,
+      "sha256": "f5506688c53e01664a49739cb1e4dffbf84951b94828f6fe7f24e8a9eaabd496",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!Unity/ProjectSettings/NavMeshAreas.asset"
+    },
+    {
+      "target": "work-prebaked-layered-fx/Unity/ProjectSettings/NetworkManager.asset",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "Unity/ProjectSettings/NetworkManager.asset",
+      "size": 4112,
+      "sha256": "bea351f91989ce78bc7845b7b1acbbe80fd5795ac65de2d80c8053231faba084",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!Unity/ProjectSettings/NetworkManager.asset"
+    },
+    {
+      "target": "work-prebaked-layered-fx/Unity/ProjectSettings/Physics2DSettings.asset",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "Unity/ProjectSettings/Physics2DSettings.asset",
+      "size": 4380,
+      "sha256": "502d021c39f1498ae7c4297447a4074fa7a20e56c3089f5439879516aa9a3327",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!Unity/ProjectSettings/Physics2DSettings.asset"
+    },
+    {
+      "target": "work-prebaked-layered-fx/Unity/ProjectSettings/ProjectSettings.asset",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "Unity/ProjectSettings/ProjectSettings.asset",
+      "size": 54014,
+      "sha256": "51f23b66d560e7d90084557bce2023ec715299d5204f5baf89a9db81b315a1ed",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!Unity/ProjectSettings/ProjectSettings.asset"
+    },
+    {
+      "target": "work-prebaked-layered-fx/Unity/ProjectSettings/ProjectVersion.txt",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "Unity/ProjectSettings/ProjectVersion.txt",
+      "size": 25,
+      "sha256": "da076243ccfb019860d2cb9e118c9debd7865992f2770fae13390804f0a7a965",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!Unity/ProjectSettings/ProjectVersion.txt"
+    },
+    {
+      "target": "work-prebaked-layered-fx/Unity/ProjectSettings/QualitySettings.asset",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "Unity/ProjectSettings/QualitySettings.asset",
+      "size": 5000,
+      "sha256": "f9c425d068075884e472a0c1e049b3a2c09858f66a710cb012971fdb4ad10f9d",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!Unity/ProjectSettings/QualitySettings.asset"
+    },
+    {
+      "target": "work-prebaked-layered-fx/Unity/ProjectSettings/TagManager.asset",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "Unity/ProjectSettings/TagManager.asset",
+      "size": 4308,
+      "sha256": "b74ef95bdc81548c0e9b9f5566b369b0f309a1cb68ec05842b07002e6d78e18b",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!Unity/ProjectSettings/TagManager.asset"
+    },
+    {
+      "target": "work-prebaked-layered-fx/Unity/ProjectSettings/TimeManager.asset",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "Unity/ProjectSettings/TimeManager.asset",
+      "size": 4116,
+      "sha256": "fa6dc75d1cfa0bdc4992ee3f779dfd316ba674d51641e840744c6a990c210107",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!Unity/ProjectSettings/TimeManager.asset"
+    },
+    {
+      "target": "work-prebaked-layered-fx/Unity/ProjectSettings/UnityConnectSettings.asset",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "Unity/ProjectSettings/UnityConnectSettings.asset",
+      "size": 4216,
+      "sha256": "7d069e6826f8e97fda52d87e722024c9d0e414edb5e1a28fe5b5b86edebf1beb",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!Unity/ProjectSettings/UnityConnectSettings.asset"
+    },
+    {
+      "target": "work-prebaked-layered-fx/VISUAL-REVIEW.md",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "VISUAL-REVIEW.md",
+      "size": 2578,
+      "sha256": "520a9b79a209de7eee3e8b0c7bf649187ffa6dd95ec317985e97d42330f524f4",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!VISUAL-REVIEW.md"
+    },
+    {
+      "target": "work-prebaked-layered-fx/assets/navalfx_cache4_3c.bundle",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "assets/navalfx_cache4_3c.bundle",
+      "size": 19047,
+      "sha256": "4cc1e4c426fd773946dc4734d545c4327965a066c4a6d4e77368fa53a04e0d2e",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!assets/navalfx_cache4_3c.bundle"
+    },
+    {
+      "target": "work-prebaked-layered-fx/assets/roll128.rgba",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "assets/roll128.rgba",
+      "size": 8388608,
+      "sha256": "499641327c0f3b85010aff33566ef0901e2ea6543b92bc0b4280e12bdbcec28a",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!assets/roll128.rgba"
+    },
+    {
+      "target": "work-prebaked-layered-fx/assets/roll80.rgba",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "assets/roll80.rgba",
+      "size": 2048000,
+      "sha256": "3214f8a7f1de7b4ad1872f2fadf38168f1bbad2cacb59961c29cb712cea9e7da",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!assets/roll80.rgba"
+    },
+    {
+      "target": "work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip",
+      "path": "art/atelier/inputs/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip",
+      "size": 9918582,
+      "sha256": "370ea4358e41c987cc118badf9d2d8dc53eeb01516fbcb9a136da0ab4b883b94",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip"
+    },
+    {
+      "target": "work-prebaked-layered-fx/evidence/earlier-independent-hull-control.json",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "evidence/earlier-independent-hull-control.json",
+      "size": 1123,
+      "sha256": "97d16b1cc6afc60f9e617ca8b8347932fc82728b4dea12846b9c8f085670d731",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!evidence/earlier-independent-hull-control.json"
+    },
+    {
+      "target": "work-prebaked-layered-fx/evidence/gpu.json",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "evidence/gpu.json",
+      "size": 82696,
+      "sha256": "fb6478e564dcdcbf3dd7dd619855434e9ecfe34e67ee058b337a39e8adf830e1",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!evidence/gpu.json"
+    },
+    {
+      "target": "work-prebaked-layered-fx/evidence/optical.json",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "evidence/optical.json",
+      "size": 11582,
+      "sha256": "2f190bff4b01a0f639759fc777648512d2b54efc2390c00e0054011232a3779d",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!evidence/optical.json"
+    },
+    {
+      "target": "work-prebaked-layered-fx/evidence/reproduction.json",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "evidence/reproduction.json",
+      "size": 13658,
+      "sha256": "a855ce1869efff8706ee21b79b10b00fea22169caf991132d290c5f981a7c421",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!evidence/reproduction.json"
+    },
+    {
+      "target": "work-prebaked-layered-fx/evidence/selected-memory.json",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "evidence/selected-memory.json",
+      "size": 899,
+      "sha256": "a47719bb937bceaac764aaa89429ee6f5f0b59bf0edb96d40d534fcf0706ac45",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!evidence/selected-memory.json"
+    },
+    {
+      "target": "work-prebaked-layered-fx/evidence/shader-regeneration.json",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "evidence/shader-regeneration.json",
+      "size": 280,
+      "sha256": "9f8383f069f3d5d228c5fd32f60b3a73b1216c52a5c6663c64eb9e7cb287ea8d",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!evidence/shader-regeneration.json"
+    },
+    {
+      "target": "work-prebaked-layered-fx/evidence/source-identity.json",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "evidence/source-identity.json",
+      "size": 1550,
+      "sha256": "4e4e2334eb1fa659d88a3782dac1c1088e6a3f168a891380bfc65a02fc3c45d5",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!evidence/source-identity.json"
+    },
+    {
+      "target": "work-prebaked-layered-fx/licenses/ASSET-LICENSE.md",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "licenses/ASSET-LICENSE.md",
+      "size": 480,
+      "sha256": "787d0496d6eef0ec6f44cceb97aedfb0f13472b8e71aa252f20c675975c9a39c",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!licenses/ASSET-LICENSE.md"
+    },
+    {
+      "target": "work-prebaked-layered-fx/licenses/CETO-MIT-NOTICE.txt",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "licenses/CETO-MIT-NOTICE.txt",
+      "size": 1866,
+      "sha256": "3d351385e5d5da0244d933069519d32bb70335bfc4ca33c59a5087aa15cca89c",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!licenses/CETO-MIT-NOTICE.txt"
+    },
+    {
+      "target": "work-prebaked-layered-fx/licenses/LICENSE",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "licenses/LICENSE",
+      "size": 35149,
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!licenses/LICENSE"
+    },
+    {
+      "target": "work-prebaked-layered-fx/licenses/LICENSE-EXCEPTION.md",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "licenses/LICENSE-EXCEPTION.md",
+      "size": 3536,
+      "sha256": "bc90bf60354583eef7e97820a9ec6626c99ded53288b485c71103f0f27ca91fc",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!licenses/LICENSE-EXCEPTION.md"
+    },
+    {
+      "target": "work-prebaked-layered-fx/licenses/THIRD-PARTY-NOTICES.md",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "licenses/THIRD-PARTY-NOTICES.md",
+      "size": 2380,
+      "sha256": "b58b769cc8b0da95a4911a80396ece1126783a87334edb9b795fa0544cfbd33c",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!licenses/THIRD-PARTY-NOTICES.md"
+    },
+    {
+      "target": "work-prebaked-layered-fx/source/UPSTREAM-README.md",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "source/UPSTREAM-README.md",
+      "size": 2409,
+      "sha256": "81a9d2b8f879280e7c2c066076055b86de18466a3463295af1ac3b7cb1c361b9",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!source/UPSTREAM-README.md"
+    },
+    {
+      "target": "work-prebaked-layered-fx/source/coverage_hlsl.inc",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "source/coverage_hlsl.inc",
+      "size": 985,
+      "sha256": "99e9e731537c72aaa8eb28365b032a6d9931915803f1b37e68c19dd5f0d22bd7",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!source/coverage_hlsl.inc"
+    },
+    {
+      "target": "work-prebaked-layered-fx/source/timer/LayerMemory.cpp",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "source/timer/LayerMemory.cpp",
+      "size": 1095,
+      "sha256": "f9e7149d05fbd59aaa9bc771ce0fcdf90b7210819b178eb97e2998c989be6aeb",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!source/timer/LayerMemory.cpp"
+    },
+    {
+      "target": "work-prebaked-layered-fx/source/timer/NavalGpuTimer.cpp",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "source/timer/NavalGpuTimer.cpp",
+      "size": 4599,
+      "sha256": "87e0d8dab4a3a4642bb8d08f1249d4b2611e79ce6b6753a2427f898964198ade",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!source/timer/NavalGpuTimer.cpp"
+    },
+    {
+      "target": "work-prebaked-layered-fx/source/timer/README.md",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "source/timer/README.md",
+      "size": 1584,
+      "sha256": "b6879496712169745bfbf84c199309e71a03fc0b752f9a402c6f9222e8836163",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!source/timer/README.md"
+    },
+    {
+      "target": "work-prebaked-layered-fx/source/timer/build.cmd",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "source/timer/build.cmd",
+      "size": 388,
+      "sha256": "06e428c5d0fb38bf1992ba4a32cd08f89ca99c6f57a6b083b2c26b2b4d8178b2",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!source/timer/build.cmd"
+    },
+    {
+      "target": "work-prebaked-layered-fx/source/timer/build_mem.cmd",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "source/timer/build_mem.cmd",
+      "size": 288,
+      "sha256": "d31f02223014062de0e7e67683b77531b6b937c634c3856d1d28fa2e41071752",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!source/timer/build_mem.cmd"
+    },
+    {
+      "target": "work-prebaked-layered-fx/tools/build_hulls.py",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "tools/build_hulls.py",
+      "size": 2175,
+      "sha256": "2edce3f7a76ec4232c4cd252f024c242315d104d90ab886facae623ff9a4d008",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!tools/build_hulls.py"
+    },
+    {
+      "target": "work-prebaked-layered-fx/tools/cells.py",
+      "path": "art/atelier/inputs/work-prebaked-layered-fx/tools/cells.py",
+      "size": 1717,
+      "sha256": "eaf667bdcdc1d1c846f496a22bcf4a1613918505bf83b1c7d0c26552ecc84ee4",
+      "origin": "blast/cache/cache4_3a/tools/cells.py"
+    },
+    {
+      "target": "work-prebaked-layered-fx/tools/final_evidence.py",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "tools/final_evidence.py",
+      "size": 5668,
+      "sha256": "bc993f3d779af6335a9fed5c4b55db954beb69515888c6c18aa13d91c4526b50",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!tools/final_evidence.py"
+    },
+    {
+      "target": "work-prebaked-layered-fx/tools/generate_shaders.py",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "tools/generate_shaders.py",
+      "size": 6642,
+      "sha256": "a32e778b2f9c060269ada12622f4a1b83a46cc97b4949a56f708725639e0a248",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!tools/generate_shaders.py"
+    },
+    {
+      "target": "work-prebaked-layered-fx/tools/gpu_report.py",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "tools/gpu_report.py",
+      "size": 4574,
+      "sha256": "ab74bddc2807fae07c66631d1607ee989850f471ec5fad2b038a088daf408555",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!tools/gpu_report.py"
+    },
+    {
+      "target": "work-prebaked-layered-fx/tools/make_preview_gallery.py",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "tools/make_preview_gallery.py",
+      "size": 1577,
+      "sha256": "42d1add9a28ec06d025a3ca6c22ee3d36938f592656d9a046bc4f06346e20378",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!tools/make_preview_gallery.py"
+    },
+    {
+      "target": "work-prebaked-layered-fx/tools/media_audit.py",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "tools/media_audit.py",
+      "size": 8614,
+      "sha256": "3242f5f8d3093b62e5bb5df61c5304cf3f6091ffd458cd75ee1110592a2f21db",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!tools/media_audit.py"
+    },
+    {
+      "target": "work-prebaked-layered-fx/tools/noise.py",
+      "path": "art/atelier/inputs/work-prebaked-layered-fx/tools/noise.py",
+      "size": 730,
+      "sha256": "229f64f52feb5f0ccd93dd59f7fca80cb8108c73357b0d7d8e2580de8b37da12",
+      "origin": "blast/cache/cache4_3a/tools/noise.py"
+    },
+    {
+      "target": "work-prebaked-layered-fx/tools/release_lab.py",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "tools/release_lab.py",
+      "size": 11891,
+      "sha256": "ba01a5806a27b99470689c9a95a7e91050795ffe4e97e59a4aa507bef7f8c294",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!tools/release_lab.py"
+    },
+    {
+      "target": "work-prebaked-layered-fx/tools/review_panels.py",
+      "path": "art/atelier/archives/LayeredFxLab-source.zip",
+      "zip_member": "tools/review_panels.py",
+      "size": 2412,
+      "sha256": "fa00fe63bcc133659f99bba217c90132751994e2154272d73250c7ce15729577",
+      "origin": "sandbox_dot_dragon/work-prebaked-layered-fx/delivery/LayeredFxLab-source.zip!tools/review_panels.py"
+    }
+  ]
+}

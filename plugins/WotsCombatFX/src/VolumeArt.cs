@@ -12,7 +12,8 @@ internal sealed class VolumeArt {
         internal float Time;
         internal Vector3 Lo, Size, InvSize;
         internal int Offset, Length;
-        internal bool HasSignal; // Non-zero density or emission in a verified muzzle key.
+        internal bool HasSignal;
+        internal Vector3 SignalLo,SignalHi; // Filter-padded coordinates in authored metres.
     }
     internal int Dim, Count, Loaded;
     internal bool Water {get{return Art.IsWater(id);}}
@@ -23,7 +24,7 @@ internal sealed class VolumeArt {
     internal Mesh Drops;
     internal bool Ready, Failed;
 
-    readonly string filePath, name;
+    readonly string filePath, name,approved;
     readonly int tile, id;
     readonly Action<string> say;
     byte[] payload;
@@ -40,6 +41,7 @@ internal sealed class VolumeArt {
         internal Color32[] Pixels;
         internal SprayTracks Spray;
         internal bool HasSignal;
+        internal Vector3 SignalLo,SignalHi;
         internal string Error;
         internal volatile bool Done;
     }
@@ -54,6 +56,7 @@ internal sealed class VolumeArt {
         say = log;
     }
 
+    internal VolumeArt(string path,int t,Action<string> log,int group,string expected):this("",t,log,group){filePath=path;approved=expected;}
     internal void Want() { if (!retired && !Failed && !Ready) wanted = true; }
 
     internal void Close() {
@@ -83,6 +86,7 @@ internal sealed class VolumeArt {
                     }
                 } else {
                     Frames[j.Index].HasSignal=j.HasSignal;
+                    Frames[j.Index].SignalLo=j.SignalLo;Frames[j.Index].SignalHi=j.SignalHi;
                     var t = new Texture3D(Dim, Dim, Dim, TextureFormat.RGBA32, false);
                     Tex[j.Index] = t; // close can reclaim partially uploaded textures too
                     t.name = "NavalFX/" + name + "/" + j.Index;
@@ -130,7 +134,7 @@ internal sealed class VolumeArt {
         try {
             if (retired) return;
             if (j.Index < 0) {
-                string expected = AssetIdentity.GetVolume(tile,id);
+                string expected = approved??AssetIdentity.GetVolume(tile,id);
                 if (string.IsNullOrEmpty(expected)) throw new IOException("unsupported volume tier " + tile);
                 var info = new FileInfo(filePath);
                 if (!info.Exists || info.Length < 64 || info.Length > 32 * 1024 * 1024) throw new IOException("missing or invalid volume.nfxv");
@@ -170,9 +174,11 @@ internal sealed class VolumeArt {
                 int total = j.Dim * j.Dim * j.Dim;
                 Array.Clear(dst, 0, total);
                 int pos = f.Offset, end = f.Offset + f.Length, vi = 0;
-                // Non-muzzle families retain their existing route. For C5 mark exact empty
-                // density/emission keys in this existing worker pass, never scan on camera callbacks.
-                bool signal=!Art.IsMuzzle(id);
+                // First field lookup precedes distortion in both blast shaders. A
+                // texel with zero R and G cannot reach the lighting path. Do not
+                // use this bound for spray (the water shader moves its first UV).
+                bool water=Water;int dim=j.Dim;
+                int left=dim,bottom=dim,front=dim,right=-1,top=-1,back=-1;
                 while (pos < end) {
                     byte tag = pay[pos++];
                     int cnt = (tag & 0x7F) + 1;
@@ -182,14 +188,24 @@ internal sealed class VolumeArt {
                     } else {
                         if (pos + cnt * 4 > end) throw new EndOfStreamException("volume RLE truncated");
                         for (int k = 0; k < cnt; k++) {
-                            if(!signal&&(pay[pos]!=0||pay[pos+1]!=0))signal=true;
+                            if(!water&&(pay[pos]!=0||pay[pos+1]!=0)){
+                                int row=vi/dim,x=vi-row*dim,z=row/dim,y=row-z*dim;
+                                if(x<left)left=x;if(x>right)right=x;
+                                if(y<bottom)bottom=y;if(y>top)top=y;
+                                if(z<front)front=z;if(z>back)back=z;
+                            }
                             dst[vi++] = new Color32(pay[pos], pay[pos + 1], pay[pos + 2], pay[pos + 3]);
                             pos += 4;
                         }
                     }
                 }
                 if (vi != total) throw new IOException("volume RLE short decode");
-                j.HasSignal=signal;
+                j.HasSignal=water||right>=0;
+                if(!water&&j.HasSignal){
+                    Vector3 cell=f.Size/dim;
+                    j.SignalLo=f.Lo+Vector3.Scale(cell,new Vector3(left-1,bottom-1,front-1));
+                    j.SignalHi=f.Lo+Vector3.Scale(cell,new Vector3(right+2,top+2,back+2));
+                }
             }
         } catch (Exception ex) { j.Error = ex.Message; }
         finally { j.Done = true; }

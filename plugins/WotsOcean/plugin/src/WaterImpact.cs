@@ -8,8 +8,8 @@ namespace WotsOcean
 {
     internal static class WaterImpact
     {
-        internal const int MaxImpacts = 32;
-        const int MaxTrackedEmitters = 96;
+        internal const int ImpactReserve = ResiduePaint.ImpactReserve;
+        const int EmitterReserve = 96;
 
         internal struct Profile
         {
@@ -45,10 +45,7 @@ namespace WotsOcean
             public float ExpireTime;
         }
 
-        static readonly Slot[] Slots = new Slot[MaxImpacts];
-        static readonly Vector4[] GPos = new Vector4[MaxImpacts];
-        static readonly Vector4[] GData = new Vector4[MaxImpacts];
-        static readonly Vector4[] GDir = new Vector4[MaxImpacts];
+        static Slot[] Slots = new Slot[ImpactReserve];
         static readonly List<TrackedEmitter> TrackedEmitters = new List<TrackedEmitter>(32);
 
         static bool installed;
@@ -170,8 +167,9 @@ namespace WotsOcean
             }
             if (dmg >= 290f) sTier = Mathf.Clamp(1.0f + (dmg - 290f) / 600f, 1.0f, 1.18f);
 
-            p.BaseRadiusScene = Mathf.Clamp(0.24f + 1.52f * Mathf.Pow(Mathf.Max(0.04f, sTier), 0.86f), 0.25f, 1.98f);
-            p.Strength = Mathf.Clamp(0.26f + 0.96f * Mathf.Pow(Mathf.Max(0.04f, sTier), 0.72f), 0.26f, 1.28f);
+            Vector2 paint = ResiduePaint.Shell(sTier);
+            p.BaseRadiusScene = paint.x;
+            p.Strength = paint.y;
             p.LifeSeconds = Mathf.Clamp(3.0f + 20.5f * Mathf.Pow(Mathf.Max(0.04f, sTier), 0.92f), 2.8f, 25.5f);
             p.PriorityBias = Mathf.Lerp(0.16f, 1.40f, Mathf.Clamp01(sTier));
             // Brief surface detonation reflection ONLY for medium/heavy HE shells; AP plunges cleanly without fake fire.
@@ -227,19 +225,13 @@ namespace WotsOcean
             waterHitAmmo = null;
             captureSplashEmitters = false;
             lastOceanTime = float.NaN;
-            for (int i = 0; i < MaxImpacts; i++) Slots[i] = default(Slot);
+            for (int i = 0; i < Slots.Length; i++) Slots[i] = default(Slot);
             TrackedEmitters.Clear();
-            PushZeroGlobals();
         }
 
         internal static void Release()
         {
-            Clear();
-        }
-
-        static void PushZeroGlobals()
-        {
-            try { Shader.SetGlobalFloat("Wots_ImpactCount", 0f); } catch { }
+            Clear();ResiduePaint.Impacts.Release();ResiduePaint.Ships.Release();
         }
 
         static void BeforeCheckWaterHit(Ammunition __instance)
@@ -271,8 +263,8 @@ namespace WotsOcean
             if (!activeGate || !__instance || waterHitDepth <= 0 || !ReferenceEquals(__instance, waterHitAmmo)) return;
             if (__2 || __3 != null) return; // direct hit on unit/terrain, never water splash
             if (__instance.ammoType == AmmoType.Torpedo || __instance.ammoType == AmmoType.Aerial_Torpedo) return;
-            captureSplashEmitters = true;
-            try { RecordLiveImpact(__instance, __0 ? __0.name : null, 0f, false); } catch { }
+            captureSplashEmitters = false;
+            try { captureSplashEmitters=RecordLiveImpact(__instance, __0 ? __0.name : null, 0f, false); } catch { }
         }
 
         static Exception AfterExplodeAmmunition(Exception __exception)
@@ -293,9 +285,9 @@ namespace WotsOcean
             if (!ammo || ammo.ammoType == AmmoType.Torpedo || ammo.ammoType == AmmoType.Aerial_Torpedo) return;
             var ocean = Ocean.Instance;
             float depthM = ocean && Finite(ocean.level) ? Mathf.Max(0f, (ocean.level - pos.y) * 10f) : 25f;
-            captureSplashEmitters = true;
+            captureSplashEmitters = false;
             __state = true;
-            try { RecordLiveImpact(ammo, "depthChargeSurface", depthM, true); } catch { }
+            try { captureSplashEmitters=RecordLiveImpact(ammo, "depthChargeSurface", depthM, true); } catch { }
         }
 
         static Exception AfterSinkFixedUpdate(Exception __exception, bool __state)
@@ -304,8 +296,9 @@ namespace WotsOcean
             return __exception;
         }
 
-        static void AfterCreatePooled(GameObject __result)
+        static void AfterCreatePooled(GameObject __0, GameObject __result)
         {
+            SurfaceEvents.Checkout(__0,__result);
             if (!captureSplashEmitters || !__result) return;
             try
             {
@@ -340,7 +333,6 @@ namespace WotsOcean
                 }
                 if (!exists)
                 {
-                    if (TrackedEmitters.Count >= MaxTrackedEmitters) TrackedEmitters.RemoveAt(0);
                     TrackedEmitters.Add(new TrackedEmitter { Emitter = em, ExpireTime = now + 30f });
                 }
             }
@@ -365,18 +357,18 @@ namespace WotsOcean
             }
         }
 
-        static void RecordLiveImpact(Ammunition ammo, string fxName, float depthBelowSurfaceM, bool depthChargeDetonation)
+        static bool RecordLiveImpact(Ammunition ammo, string fxName, float depthBelowSurfaceM, bool depthChargeDetonation)
         {
-            if (!activeGate || !ammo) return;
+            if (!activeGate || !ammo) return false;
             var ocean = Ocean.Instance;
-            if (!ocean || ocean.OceanTime == null) return;
+            if (!ocean || ocean.OceanTime == null) return false;
             var tr = ammo.transform;
-            if (!tr) return;
+            if (!tr) return false;
 
             Vector3 pos = tr.position;
             Vector3 posOff = ocean.PositionOffset;
             float now = ocean.OceanTime.Now;
-            if (!Finite(now) || !Finite(pos.x + pos.z + posOff.x + posOff.z)) return;
+            if (!Finite(now) || !Finite(pos.x + pos.z + posOff.x + posOff.z)) return false;
 
             // Compute incoming horizontal shell direction & obliqueness from lastPos -> pos.
             Vector3 delta = pos - ammo.lastPos;
@@ -400,16 +392,16 @@ namespace WotsOcean
                 ? new Vector2(rig.thisCamera.transform.position.x + posOff.x, rig.thisCamera.transform.position.z + posOff.z)
                 : new Vector2(pos.x + posOff.x, pos.z + posOff.z);
 
-            RecordImpactInternal(
+            return RecordImpactInternal(
                 now,
                 pos.x + posOff.x, pos.z + posOff.z,
                 inDir.x, inDir.y, oblique,
                 ammo.ammoType, ammo.shellType, ammo.damageAmount, ammo.maxRadius,
                 fxName, depthBelowSurfaceM, depthChargeDetonation,
-                camSea);
+                camSea)>=0;
         }
 
-        // Core deterministic impact registration & priority eviction (exercised directly by unit tests).
+        // Core deterministic visual-event registration. Expired slots are recycled; active events are never evicted.
         internal static int RecordImpactInternal(
             float now,
             float seaX, float seaZ,
@@ -421,28 +413,9 @@ namespace WotsOcean
             Profile prof = ComputeProfile(ammoType, shellType, damageAmount, maxRadius, fxName, depthBelowSurfaceM, depthChargeDetonation);
             if (!prof.Valid) return -1;
 
-            int target = -1;
-            float worstScore = float.PositiveInfinity;
-            for (int i = 0; i < MaxImpacts; i++)
-            {
-                if (!Slots[i].Active || now - Slots[i].HitTime >= Slots[i].LifeSeconds)
-                {
-                    target = i;
-                    break;
-                }
-                float age = Mathf.Max(0f, now - Slots[i].HitTime);
-                float rem = Mathf.Clamp01(1f - age / Mathf.Max(0.5f, Slots[i].LifeSeconds));
-                float dx = Slots[i].SeaX - camSea.x, dz = Slots[i].SeaZ - camSea.y;
-                float dist = Mathf.Sqrt(dx * dx + dz * dz);
-                float score = Slots[i].PriorityBias * (0.35f + Slots[i].Strength) * (0.25f + 0.75f * rem) / (1f + dist * 0.04f);
-                if (score < worstScore) { worstScore = score; target = i; }
-            }
-
-            if (target < 0) return -1;
-            float nDx = seaX - camSea.x, nDz = seaZ - camSea.y;
-            float newScore = prof.PriorityBias * (0.35f + prof.Strength) / (1f + Mathf.Sqrt(nDx * nDx + nDz * nDz) * 0.04f);
-            if (Slots[target].Active && now - Slots[target].HitTime < Slots[target].LifeSeconds && newScore < worstScore)
-                return -1;
+            int target=0;
+            while(target<Slots.Length && Slots[target].Active && now-Slots[target].HitTime<Slots[target].LifeSeconds)target++;
+            Expand.Ensure(ref Slots,checked(target+1));
 
             float dLen = Mathf.Sqrt(inDirX * inDirX + inDirZ * inDirZ);
             float dxN = dLen > 1e-4f ? inDirX / dLen : 1f;
@@ -469,8 +442,9 @@ namespace WotsOcean
             return target;
         }
 
-        internal static void Tick(Ocean ocean, bool impactEnabled)
+        internal static void Tick(Ocean ocean, Material top, bool impactEnabled)
         {
+            top.SetFloat(ResiduePaint.Impacts.Count, 0);
             if (!impactEnabled || !ocean || ocean.OceanTime == null)
             {
                 if (activeCount > 0 || activeGate || TrackedEmitters.Count > 0) Clear();
@@ -494,22 +468,14 @@ namespace WotsOcean
                     TrackedEmitters.RemoveAt(i);
             }
 
-            int count = PackGpuArrays(now);
-            activeCount = count;
-
-            Shader.SetGlobalFloat("Wots_ImpactCount", count);
-            if (count > 0)
-            {
-                Shader.SetGlobalVectorArray("Wots_ImpactPos", GPos);
-                Shader.SetGlobalVectorArray("Wots_ImpactData", GData);
-                Shader.SetGlobalVectorArray("Wots_ImpactDir", GDir);
-            }
+            activeCount = PackGpuArrays(now);
+            if (activeCount > 0) ResiduePaint.Impacts.Publish(top, activeCount);
         }
 
         internal static int PackGpuArrays(float now)
         {
             int count = 0;
-            for (int i = 0; i < MaxImpacts; i++)
+            for (int i = 0; i < Slots.Length; i++)
             {
                 if (!Slots[i].Active) continue;
                 float age = now - Slots[i].HitTime;
@@ -526,9 +492,10 @@ namespace WotsOcean
                     flashInt = Slots[i].FlashStrength * Smoothstep(0f, 0.12f, u) * Mathf.Pow(1f - u, 2.0f);
                 }
 
-                GPos[count] = new Vector4(Slots[i].SeaX, Slots[i].SeaZ, Slots[i].BaseRadiusScene, age);
-                GData[count] = new Vector4(Slots[i].Strength, Slots[i].LifeSeconds, flashInt, Slots[i].Seed);
-                GDir[count] = new Vector4(Slots[i].InDirX, Slots[i].InDirZ, Slots[i].Obliqueness, Slots[i].TypeKind);
+                ResiduePaint.Impacts.Ensure(checked(count+1));
+                ResiduePaint.Impacts.Pos[count] = new Vector4(Slots[i].SeaX, Slots[i].SeaZ, Slots[i].BaseRadiusScene, age);
+                ResiduePaint.Impacts.Data[count] = new Vector4(Slots[i].Strength, Slots[i].LifeSeconds, flashInt, Slots[i].Seed);
+                ResiduePaint.Impacts.Dir[count] = new Vector4(Slots[i].InDirX, Slots[i].InDirZ, Slots[i].Obliqueness, Slots[i].TypeKind);
                 count++;
             }
             return count;

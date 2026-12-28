@@ -1,0 +1,13 @@
+plugins/WotsOcean/INSTALL.md
+plugins/WotsOcean/README.md
+plugins/WotsOcean/VERSION
+plugins/WotsOcean/plugin/src/Plugin.cs
+plugins/WotsOcean/plugin/src/WakeTracks.cs
+plugins/WotsOcean/proof/EventProof.cs
+plugins/WotsOcean/proof/README.md
+plugins/WotsOcean/proof/payload.py
+plugins/WotsOcean/shader/Assets/WotsOceanV2/Shaders/WakeField.shader
+plugins/WotsOcean/tests/WakeTracksHarness.cs
+plugins/WotsOcean/tools/package.py
+plugins/WotsOcean/tools/payload-lock.json
+plugins/WotsOcean/vendor/wots_ocean_wake.bundle

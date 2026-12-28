@@ -33,18 +33,19 @@ namespace UnityEngine
     public class Texture2D : Texture
     {
         RenderTexture read;
+        public static int Reads;
         public int width=1024,height=1024,mipmapCount=11;
         public TextureFormat format=TextureFormat.RGBA32;
         public Texture2D(){}
         public Texture2D(int w,int h,TextureFormat format,bool mips,bool linear){width=w;height=h;this.format=format;}
         public void ReadPixels(Rect src,int x,int y,bool mips)
         {
-            read=RenderTexture.active;
+            ++Reads;read=RenderTexture.active;
             if(read==null || src.x<0 || src.y<0 || src.x+src.width>read.width || src.y+src.height>read.height)
                 throw new InvalidOperationException("outside raster target");
         }
-        public static readonly Texture2D blackTexture=new Texture2D();
-        public Color[] GetPixels(){return new[]{new Color{r=read.Signal?.28f:0f,a=read.BadAlpha?float.NaN:read.Signal?.19f:0}};}
+        public static readonly Texture2D blackTexture=new Texture2D(),whiteTexture=new Texture2D();
+        public Color[] GetPixels(){return new[]{new Color{r=read.Signal?.28f:0f,g=read.Signal?.22f:0f,a=read.BadAlpha?float.NaN:read.Signal?.19f:0}};}
         public Color32[] GetPixels32(){return new[]{new Color32(read.Signal?(byte)32:(byte)0,read.BadAlpha?(byte)1:(byte)0)};}
     }
     public class RenderTexture : Texture
@@ -67,7 +68,14 @@ namespace UnityEngine
         public static readonly Dictionary<string,Vector4[]> GlobalArrays=new Dictionary<string,Vector4[]>();
         public static void SetGlobalFloat(string n,float v){GlobalFloats[n]=v;}
         public static void SetGlobalVector(string n,Vector4 v){GlobalVectors[n]=v;}
+        public static void SetGlobalBuffer(string n,ComputeBuffer v){GlobalArrays[n]=(Vector4[])v.Data.Clone();}
         public static void SetGlobalVectorArray(string n,Vector4[] v){GlobalArrays[n]=(Vector4[])v.Clone();}
+    }
+    public class ComputeBuffer
+    {
+        public Vector4[] Data;public ComputeBuffer(int count,int stride){Data=new Vector4[count];}
+        public void SetData(System.Array values){Data=(Vector4[])values.Clone();}
+        public void Release(){}
     }
     public class Material : Object
     {
@@ -80,6 +88,10 @@ namespace UnityEngine
         public bool HasProperty(string n){return true;}
         public void SetTexture(string n,Texture texture){if(ThrowNextWrite){ThrowNextWrite=false;throw new InvalidOperationException("injected material cleanup");}values[n]=texture;}
         public void SetVector(string n,Vector4 v){values[n]=v;}
+        public bool RejectArrays;
+        public void SetBuffer(string n,ComputeBuffer b){if(RejectArrays)throw new InvalidOperationException();values[n]=b.Data.Clone();}
+        public void SetVectorArray(string n,Vector4[] data){if(RejectArrays)throw new InvalidOperationException();values[n]=data.Clone();}
+        public Vector4[] GetVectorArray(string n){return (Vector4[])values[n];}
         public void SetFloat(string n,float f){values[n]=f;}
         public float GetFloat(string n){object v;return values.TryGetValue(n,out v)?(float)v:0f;}
         public void SetColor(string n,Color c){values[n]=c;}
@@ -173,7 +185,7 @@ namespace UnityEngine
     public static class Time
     {
         public static int frameCount;
-        public static float timeScale=1f,fixedDeltaTime=1f,fixedTime,realtimeSinceStartup;
+        public static float timeScale=1f,fixedDeltaTime=1f,fixedTime,realtimeSinceStartup,unscaledDeltaTime=.016f;
     }
     public static class Input { public static bool GetKey(KeyCode key){return false;} public static bool GetKeyDown(KeyCode key){return false;} }
     public class ExitGUIException : Exception { }
@@ -200,15 +212,24 @@ namespace UnityEngine.Rendering
         public string name;
         public RenderTexture Target;
         public bool Cleared;
-        public int Meshes;
+        public int Meshes;public bool Known;
         public float Width,Height;
-        public void Clear(){Target=null;Cleared=false;Meshes=0;Width=Height=0;}
+        public void Clear(){Target=null;Cleared=false;Meshes=0;Known=false;Width=Height=0;}
         public void Release(){Clear();}
         public void SetRenderTarget(RenderTexture rt){Target=rt;}
         public void SetViewport(Rect r){Width=r.width;Height=r.height;}
         public void ClearRenderTarget(bool depth,bool color,Color value){Cleared=!depth && color;}
         public void DrawMesh(Mesh mesh,Matrix4x4 m,Material material,int sub,int pass,MaterialPropertyBlock props)
-        { if(mesh.vertexCount==0 || mesh.vertexCount>=65535)throw new InvalidOperationException("invalid mesh draw");++Meshes; }
+        { if(mesh.vertexCount==0 || mesh.vertexCount>=65535)throw new InvalidOperationException("invalid mesh draw");++Meshes;Known=mesh.name=="WOTS wake target proof"; }
+    }
+}
+namespace UnityEngine.SceneManagement
+{
+    public struct Scene {}
+    public static class SceneManager
+    {
+        public static Action<Scene,Scene> activeSceneChanged;
+        public static void Switch(){activeSceneChanged(new Scene(),new Scene());}
     }
 }
 namespace UnityEngine.EventSystems
@@ -221,12 +242,24 @@ namespace UnityEngine.UI
 }
 namespace HarmonyLib
 {
-    public class HarmonyMethod : Attribute { public HarmonyMethod(Type t,string name){if(t.GetMethod(name,BindingFlags.Static|BindingFlags.NonPublic|BindingFlags.Public)==null)throw new MissingMethodException(name);} }
+    public class HarmonyMethod : Attribute {
+        public readonly MethodInfo Target;
+        public HarmonyMethod(Type t,string name){
+            Target=t.GetMethod(name,BindingFlags.Static|BindingFlags.NonPublic|BindingFlags.Public);
+            if(Target==null)throw new MissingMethodException(name);
+        }
+    }
     public class Harmony
     {
         public static int Patches,Unpatches;
         public Harmony(string id){}
-        public void Patch(MethodInfo m,HarmonyMethod prefix=null,HarmonyMethod postfix=null,HarmonyMethod finalizer=null){++Patches;}
+        public static MethodInfo WaterPrefix,WaterFinalizer;
+        public void Patch(MethodInfo m,HarmonyMethod prefix=null,HarmonyMethod postfix=null,HarmonyMethod finalizer=null){
+            ++Patches;
+            if(m.DeclaringType==typeof(EnvironmentSwitch) && m.Name=="SwitchToUnderwater"){
+                WaterPrefix=prefix.Target;WaterFinalizer=finalizer.Target;
+            }
+        }
         public void UnpatchSelf(){++Unpatches;}
     }
     public static class AccessTools
@@ -308,18 +341,24 @@ namespace Ceto
         public void RenderWaveOverlays(Camera cam,WaveOverlayData overlay){}
     }
     public class WaveOverlayData { public RenderTexture foam=new RenderTexture(16,16,0,RenderTextureFormat.ARGB32,RenderTextureReadWrite.Linear); }
+    public class FoamFadeOverlay : AddWaveOverlayBase {
+        public Texture foamTexture; public float size=15,alpha=.8f; public bool textureFoam=true,isActiveAndEnabled=true;
+        public Transform transform=new Transform();
+    }
+    public class FoamOverlay : WaveOverlay {}
     public class WaveOverlay
     {
         public bool Hide,Kill;
         OverlayFoamTexture foam=new OverlayFoamTexture(); public bool ForbidRead;
         public OverlayFoamTexture FoamTex {get{if(ForbidRead)throw new Exception("foreign node payload was read");return foam;}set{foam=value;}}
         public Vector4[] Corners={new Vector4(-1,0,0,1),new Vector4(1,0,0,1),new Vector4(1,0,2,1),new Vector4(-1,0,2,1)};
-        public float NormalizedAge=.18f;
+        public float NormalizedAge=.18f,Age=1f,Duration=12f; public Vector3 Position;
         public Bounds BoundingBox;
     }
     public class OverlayFoamTexture
     {
         public enum Mode{Waves,Overlay,Both,Blend}
+        public bool textureFoam=true;
         public Mode maskMode;public Texture tex=new Texture2D(),mask;
         public Vector2 scaleUV=new Vector2(1,1),offsetUV;
         public float alpha=.73f,maskAlpha=.21f;
@@ -363,6 +402,11 @@ public class AmmunitionMoveSink : MonoBehaviour
     public Ammunition parentAmmunition;
     public float explodeDepth=-2.5f;
     public void FixedUpdate(){}
+}
+public class Library : UnityEngine.Object {
+    public static Library instance;
+    public GameObject sinkingFoamObject;
+    public Dictionary<string,GameObject> particleEffectsDictionary=new Dictionary<string,GameObject>();
 }
 public static class ObjectPoolManager
 {

@@ -8,6 +8,7 @@ using Ceto;
 using HarmonyLib;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 [assembly: AssemblyCopyright("Copyright (C) 2026 TsukimiYM")]
@@ -28,6 +29,9 @@ namespace WotsOcean
         const string Native = "Ceto/OceanTopSide_Opaque";
         string AssetsPath, Status = "Starting", bundleProblem;
         AssetBundle bundle;
+        EngagementManager bundleManager;
+        EngagementData bundleBattle;
+        ProjectedGrid bundleGrid;
         Texture2D waveField;
         Shader custom; Material nativeMat;
         Material top;
@@ -68,36 +72,38 @@ namespace WotsOcean
         {
             return tex && tex.width==1024 && tex.height==1024 && tex.mipmapCount==11 && tex.format==TextureFormat.RGBA32;
         }
-        bool AcquireBundle(Camera camera)
+        bool BundleAssetsValid()
         {
-            if(bundle) return true;
+            return custom && custom.isSupported && custom.name=="WOTS/OceanTopSide_TFA" &&
+                wakeShader && wakeShader.isSupported && wakeShader.name=="WOTS/WakeField" &&
+                mistShader && mistShader.isSupported && mistShader.name=="WOTS/BlastMist" &&
+                WakeTextureOK(waveField) && WakeTextureOK(wakeCurl);
+        }
+        bool SameBundleOwner(EngagementManager manager,ProjectedGrid currentGrid)
+        {
+            return bundle && manager && manager==bundleManager && manager.gameObject.activeInHierarchy &&
+                bundleBattle!=null && manager.engagementData==bundleBattle &&
+                currentGrid && currentGrid==bundleGrid && currentGrid.isActiveAndEnabled;
+        }
+        bool AcquireBundle(Camera camera,EngagementManager manager,ProjectedGrid currentGrid)
+        {
             if (bundleProblem!=null) return false;
             try
             {
                 if(!SupportedDevice()) throw new InvalidOperationException();
-                var path=Path.Combine(Path.GetDirectoryName(Info.Location),"wots_ocean_wake.bundle");
-                using(var stream=File.OpenRead(path))
-                using(var sha=SHA256.Create())
+                if(!SameBundleOwner(manager,currentGrid) || !BundleAssetsValid())
                 {
-                    if(stream.Length!=16690343L || BitConverter.ToString(sha.ComputeHash(stream)).Replace("-","")!=
-                        "07801AC1B22A0A95CA40931F8D1DBA7D774772F2AC9CA75C9853057B476ABCD0") throw new IOException();
-                    bundle=AssetBundle.LoadFromFile(path,892147018u);
+                    DropBundle(false);
+                    LoadBundle();
+                    if(!BundleAssetsValid()) throw new IOException();
+                    bundleManager=manager; bundleBattle=manager.engagementData; bundleGrid=currentGrid;
                 }
-                if(!bundle) throw new IOException();
-                const string root="Assets/WotsOceanV2/";
-                custom=bundle.LoadAsset<Shader>(root+"Shaders/OceanTop.shader");
-                wakeShader=bundle.LoadAsset<Shader>(root+"Shaders/WakeField.shader");
-                mistShader=bundle.LoadAsset<Shader>(root+"Shaders/BlastMist.shader");
-                waveField=bundle.LoadAsset<Texture2D>(root+"Textures/Wots_WaveField.png");
-                wakeCurl=bundle.LoadAsset<Texture2D>(root+"Textures/Wots_WakeCurl.png");
-                if(!custom || !custom.isSupported || custom.name!="WOTS/OceanTopSide_TFA" ||
-                   !wakeShader || !wakeShader.isSupported || wakeShader.name!="WOTS/WakeField" ||
-                   !mistShader || !mistShader.isSupported || mistShader.name!="WOTS/BlastMist" ||
-                   !WakeTextureOK(waveField) || !WakeTextureOK(wakeCurl)) throw new IOException();
+                // Probe again on every bind. Neither the private render targets nor the
+                // native material and camera state survive an underwater transition.
                 var probe=new Material(custom);
                 try
                 {
-                    foreach(string name in new[]{"Wots_WakeMap","Wots_WakeControl","Wots_WakeTint","Wots_AerialCaps","Wots_Conditions","Wots_WaveField","Wots_SurfaceTune","Wots_BlastParams"})
+                    foreach(string name in new[]{"Wots_WakeMap","Wots_WakeControl","Wots_WakeTint","Wots_AerialCaps","Wots_Conditions","Wots_WaveField","Wots_SurfaceTune","Wots_BlastParams",ResiduePaint.Ships.Count,ResiduePaint.Impacts.Count})
                         if(!probe.HasProperty(name)) throw new IOException();
                 }
                 finally { Destroy(probe); }
@@ -109,11 +115,30 @@ namespace WotsOcean
             }
             catch { QuietFallback(bundleProblem??"Graphics or assets unavailable"); return false; }
         }
+        void LoadBundle()
+        {
+            var path=Path.Combine(Path.GetDirectoryName(Info.Location),"wots_ocean_wake.bundle");
+            using(var stream=File.OpenRead(path))
+            using(var sha=SHA256.Create())
+            {
+                if(stream.Length!=17080569L || BitConverter.ToString(sha.ComputeHash(stream)).Replace("-","")!=
+                    "5A066ADDA101F124B94D6AC5EE5F76950955A0E40DBEAC3701528409D2A87075") throw new IOException();
+                bundle=AssetBundle.LoadFromFile(path,3953676129u);
+            }
+            if(!bundle) throw new IOException();
+            const string root="Assets/WotsOceanV2/";
+            custom=bundle.LoadAsset<Shader>(root+"Shaders/OceanTop.shader");
+            wakeShader=bundle.LoadAsset<Shader>(root+"Shaders/WakeField.shader");
+            mistShader=bundle.LoadAsset<Shader>(root+"Shaders/BlastMist.shader");
+            waveField=bundle.LoadAsset<Texture2D>(root+"Textures/Wots_WaveField.png");
+            wakeCurl=bundle.LoadAsset<Texture2D>(root+"Textures/Wots_WakeCurl.png");
+        }
         bool externalReady;
         float lastStep=float.NaN;
         void DropBundle(bool transferred)
         {
             var old=bundle; bundle=null;
+            bundleManager=null; bundleBattle=null; bundleGrid=null;
             waveField=null; wakeCurl=null; wakeShader=null; mistShader=null; custom=null;
             // When another writer deliberately adopted our clone, leave the
             // assets it may still reference alive instead of breaking that material.
@@ -146,7 +171,7 @@ namespace WotsOcean
         }
         string WakeGate
         {
-            get { return bundleProblem ?? (broken?"faulted":Mode==0?"off":ownsTop?"ready":"waiting"); }
+            get { return bundleProblem ?? (broken?"faulted":Mode==0?"off":frameGuard.Native?"fps native":ownsTop?"ready":"waiting"); }
         }
         void FixedUpdate()
         {
@@ -168,17 +193,18 @@ namespace WotsOcean
             {
                 active=this;
                 harmony=new Harmony(PluginId);
-                Hook(typeof(EnvironmentManager), "SetupEnvironment", new[] { typeof(string),typeof(string) },false);
-                Hook(typeof(EnvironmentManager), "SetupFog", Type.EmptyTypes,false);
-                Hook(typeof(EnvironmentSwitch), "SwitchToUnderwater", new[] { typeof(bool) },true);
-                Hook(typeof(ThirdPersonCamera), "ApplyPostProcessingLut", new[] { typeof(bool) },false);
-                Hook(typeof(ThirdPersonCamera), "PostProcessing", new[] { typeof(bool),typeof(bool) },false);
-                Hook(typeof(EngagementManager), "InitialiseEngagement", new[] { typeof(string),typeof(bool),typeof(bool) },true);
-                Hook(typeof(EngagementManager), "ClearEngagementScene", Type.EmptyTypes,true);
+                Hook(typeof(EnvironmentManager), "SetupEnvironment", new[] { typeof(string),typeof(string) },nameof(BeforeNative));
+                Hook(typeof(EnvironmentManager), "SetupFog", Type.EmptyTypes,nameof(BeforeNative));
+                Hook(typeof(EnvironmentSwitch), "SwitchToUnderwater", new[] { typeof(bool) },nameof(BeforeWaterSwitch));
+                Hook(typeof(ThirdPersonCamera), "ApplyPostProcessingLut", new[] { typeof(bool) },nameof(BeforeNative));
+                Hook(typeof(ThirdPersonCamera), "PostProcessing", new[] { typeof(bool),typeof(bool) },nameof(BeforeNative));
+                Hook(typeof(EngagementManager), "InitialiseEngagement", new[] { typeof(string),typeof(bool),typeof(bool) },nameof(BeforeBindingTeardown));
+                Hook(typeof(EngagementManager), "ClearEngagementScene", Type.EmptyTypes,nameof(BeforeBindingTeardown));
                 HookLutTransition("BlendTo", new[] { typeof(Texture),typeof(float),typeof(Action) });
                 HookLutTransition("VolumesBlendTo", new[] { typeof(Texture),typeof(float) });
                 Camera.onPreCull+=BeginVisualFog;
                 Camera.onPostRender+=EndVisualFog;
+                SceneManager.activeSceneChanged+=SceneChanged;
                 // This only modifies the return value for a single depth draw.
                 // Never change a serialized mask or the main camera's visibility.
                 var depthMask=AccessTools.Method(typeof(UnderWater),"GetOceanDepthsLayermask",new[]{typeof(OceanCameraSettings)});
@@ -220,6 +246,7 @@ namespace WotsOcean
 
             try { Camera.onPreCull-=BeginVisualFog; } catch { }
             try { Camera.onPostRender-=EndVisualFog; } catch { }
+            try { SceneManager.activeSceneChanged-=SceneChanged; } catch { }
             try { WakeRenderer.Uninstall(); } catch { }
             try { GunBlast.Uninstall(); } catch { }
             try { WaterImpact.Uninstall(); } catch { }
@@ -227,11 +254,15 @@ namespace WotsOcean
             var h=harmony; harmony=null;
             try { if(h!=null) h.UnpatchSelf(); } catch { }
         }
-        void Hook(Type type,string name,Type[] signature,bool battle)
+        void SceneChanged(Scene previous,Scene current)
+        {
+            try { frameGuard.Reset();frameBattle=null;ReleaseBinding(); next=0; } catch(Exception e){ Trip(e); }
+        }
+        void Hook(Type type,string name,Type[] signature,string prefix)
         {
             var method=AccessTools.Method(type,name,signature);
             if(method==null) throw new MissingMethodException(type.Name+"."+name);
-            harmony.Patch(method,prefix:new HarmonyMethod(typeof(OceanPlugin),battle?"BeforeBindingTeardown":"BeforeNative"),
+            harmony.Patch(method,prefix:new HarmonyMethod(typeof(OceanPlugin),prefix),
                 finalizer:new HarmonyMethod(typeof(OceanPlugin),nameof(AfterNative)));
         }
         void HookLutTransition(string name,Type[] signature)
@@ -248,8 +279,9 @@ namespace WotsOcean
             try { p.RestoreLut(); } catch(Exception e){p.Trip(e);}
         }
         static void BeforeNative() { BeginNative(false); }
+        static void BeforeWaterSwitch() { BeginNative(true,true); }
         static void BeforeBindingTeardown() { BeginNative(true); }
-        static void BeginNative(bool battle)
+        static void BeginNative(bool teardown,bool waterSwitch=false)
         {
             var p=active;
             if (p==null) return;
@@ -257,7 +289,7 @@ namespace WotsOcean
             if (!p.started || p.broken) return;
             try
             {
-                if(battle) p.ReleaseBinding();
+                if(teardown) p.ReleaseBinding(waterSwitch);
                 else p.ReleaseSurface();
             }
             catch(Exception e){p.Trip(e);}
@@ -273,6 +305,10 @@ namespace WotsOcean
             return __exception; // preserve the game's original exception semantics
         }
 
+        // Real time, not combat time or Time.timeScale. A continuous run of
+        // slow or fast rendered frames is required; neutral frames break it.
+        readonly OceanFrameGuard frameGuard=new OceanFrameGuard();
+        EngagementData frameBattle;
         void Update()
         {
             ServiceWakeFault();
@@ -311,10 +347,16 @@ namespace WotsOcean
             var sea=Ocean.Instance;
             if (!manager || !manager.gameObject.activeInHierarchy || manager.engagementData==null || !sea || !sea.Grid || !sea.Grid.isActiveAndEnabled || !sea.Grid.oceanTopSideMat)
             {
+                frameGuard.Reset();frameBattle=null;
                 ReleaseBinding();
                 Status=bundleProblem==null ? "Waiting for battle ocean" : "Native fallback: "+bundleProblem;
                 return;
             }
+            if(!ReferenceEquals(frameBattle,manager.engagementData)){
+                frameGuard.Reset();frameBattle=manager.engagementData;
+            }
+            if(Mode==0||bundleProblem!=null){frameGuard.Reset();}
+            else frameGuard.Sample(Time.realtimeSinceStartup,Time.frameCount,Time.unscaledDeltaTime);
             var nextTop=sea.Grid.oceanTopSideMat;
             if (Mode==0 || bundleProblem!=null)
             {
@@ -328,9 +370,16 @@ namespace WotsOcean
                 cam.thisCamera.isActiveAndEnabled && cam.thisCamera.transform.position.y>=sea.level;
             if(!surface || !sea.Spectrum || sea.OceanTime==null)
             {
-                ReleaseBinding();
+                bool underwater=view && cam && cam.thisCamera && cam.thisCamera.isActiveAndEnabled &&
+                    (view.isUnderwater || cam.thisCamera.transform.position.y<sea.level);
+                ReleaseBinding(underwater && sea.Spectrum && sea.OceanTime!=null);
                 if(sample) SeaEnvironment.Read(sea,out _,out liveCloud,out liveFoam,out lastDiagnostic);
                 Status="Original / waiting for above-water view"+"\n"+lastDiagnostic;
+                return;
+            }
+            if(frameGuard.Native){
+                if(ownsTop)ReleaseBinding(keepBundle:true);
+                Status="Original / FPS protection (<5 FPS >5s; restore >=30 FPS >5s)";
                 return;
             }
             if(ownsTop && grid==sea.Grid && boundBattle==manager.engagementData &&
@@ -350,10 +399,10 @@ namespace WotsOcean
             if(sample && !SupportedDevice()) { QuietFallback("Native graphics path"); return; }
             if (!top || top!=nextTop || grid!=sea.Grid || top.shader!=custom || boundBattle!=manager.engagementData)
             {
-                ReleaseBinding(); sample=true;
+                ReleaseBinding(keepBundle: !ownsTop); sample=true;
                 nextTop=sea.Grid.oceanTopSideMat;
-                if (!nextTop || !nextTop.shader || nextTop.shader.name!=Native) { Status="Not taking over unknown shader"; return; }
-                if(!AcquireBundle(cam.thisCamera)) { Status="Native / "+bundleProblem; return; }
+                if (!nextTop || !nextTop.shader || nextTop.shader.name!=Native) { DropBundle(false); Status="Not taking over unknown shader"; return; }
+                if(!AcquireBundle(cam.thisCamera,manager,sea.Grid)) { Status="Native / "+bundleProblem; return; }
                 nativeMat=nextTop; grid=sea.Grid; boundBattle=manager.engagementData;
                 top=new Material(nativeMat); ownsTop=true; top.shader=custom;
                 top.SetFloat("_CullFace",2f); top.renderQueue=nativeMat.renderQueue;
@@ -373,8 +422,10 @@ namespace WotsOcean
             WakeRenderer.Bind(boundBattle,top,wakeShader,wakeCurl,effectiveCold?1f:0f,wakeCore,wakeBubbles);
             if(ServiceWakeFault())return;
             bool isNight=string.Equals(boundBattle.environmentTime,"Night",StringComparison.OrdinalIgnoreCase);
-            GunBlast.Tick(sea,top,mistShader,wakeCurl,cam.thisCamera,gunBlastEnabled,blastMistEnabled,waterImpactEnabled,effectiveCold,isNight,skyW,liveSunDir,liveHorizon);
-            WaterImpact.Tick(sea,waterImpactEnabled);
+            SurfaceEvents.Tick(sea);
+            GunBlast.Tick(sea,top,mistShader,wakeCurl,cam.thisCamera,gunBlastEnabled,blastMistEnabled,
+                waterImpactEnabled||SurfaceEvents.Tracked>0,effectiveCold,isNight,skyW,liveSunDir,liveHorizon);
+            WaterImpact.Tick(sea,top,waterImpactEnabled);
             grid.oceanTopSideMat=top; exposedTop=true; SyncGrid();
             if(sample) ApplySpray(manager,isNight);
             ApplyLut(effectiveCold);
@@ -419,14 +470,20 @@ namespace WotsOcean
         {
             return exposedTop && top && custom && top.shader!=custom;
         }
-        void ReleaseBinding()
+        void ReleaseBinding(bool keepBundle=false)
         {
             bool transferred=false;
             try { transferred=TransferredTop(); } catch { }
             try { RestoreVisualFog(); } catch { }
             try { RestoreLut(); } catch { }
             try { ReleaseOcean(transferred); }
-            finally { DropBundle(transferred); }
+            finally
+            {
+                // A writer adopting our clone must retain its assets even after battle exit.
+                if(!keepBundle || transferred || !bundle || !Ocean.Instance ||
+                   !SameBundleOwner(EngagementManager.instance,Ocean.Instance.Grid))
+                    DropBundle(transferred);
+            }
         }
         void ReleaseOcean(bool transferred)
         {
@@ -479,7 +536,7 @@ namespace WotsOcean
         void OnEnable(){ if(started && !broken) { bundleProblem=Grids!=null && SupportedDevice()?null:"Native graphics path"; next=0; } }
         void OnDisable()
         {
-            try { ReleaseBinding(); }
+            try { frameGuard.Reset();frameBattle=null;ReleaseBinding(); }
             finally
             {
                 DetachHooks(); nativeDepth=0; yieldedGrid=null; yieldedBattle=null;

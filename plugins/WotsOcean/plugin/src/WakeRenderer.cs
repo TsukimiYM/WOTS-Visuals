@@ -28,6 +28,7 @@ namespace WotsOcean
         static NativeWakeNodes nodes;
         static CommandBuffer raster;
         static Texture2D proofPixels;
+        static Mesh proofQuad;static MaterialPropertyBlock proofProps;
         static float cold,core,bubbles;
         static bool installed;
         static int renderFrame=-1,viewSerial,epoch;
@@ -39,9 +40,8 @@ namespace WotsOcean
             public RenderTexture Texture;
             public Camera Camera;
             public bool Leased,Proven;
-            public int NextProbe,ProofUntil,ProbeIndex;
-            public Vector3 ProvedEye,ProvedForward;
-            public float ProvedFov;
+            public int NextProbe,ProbeIndex;
+            public bool Missed;
         }
         sealed class ProjectionField
         {
@@ -59,6 +59,7 @@ namespace WotsOcean
             public Material Material;
             public Texture PreviousMap;
             public Vector4 PreviousControl;
+            public Vector2 PreviousEvents;
             public int Serial,Used;
             public readonly ProjectionField[] Fields={new ProjectionField()};
             public void Clear()
@@ -79,6 +80,7 @@ namespace WotsOcean
             internal Material Material;
             internal Texture PreviousMap;
             internal Vector4 PreviousControl;
+            internal Vector2 PreviousEvents;
             internal int Epoch,ViewSerial,Generation;
             internal bool Applied,RestoreMap,IsMain,Recheck;
         }
@@ -118,10 +120,20 @@ namespace WotsOcean
         {
             return top && surfaceShader && top.shader==surfaceShader;
         }
+        static Vector2 Counts()
+        {
+            return new Vector2(top.GetFloat(ResiduePaint.Ships.Count),top.GetFloat(ResiduePaint.Impacts.Count));
+        }
+        static void SetCounts(Vector2 v)
+        {
+            top.SetFloat(ResiduePaint.Ships.Count,v.x);
+            top.SetFloat(ResiduePaint.Impacts.Count,v.y);
+        }
         static void ResetMap()
         {
             if(!SurfaceIntact())return;
             top.SetVector(Control,new Vector4(0f,cold,core,bubbles));
+            SetCounts(new Vector2(0,WaterImpact.ActiveCount));
             top.SetTexture(Map,null);
         }
         static void SafeResetMap() { try { ResetMap(); } catch { MarkFault("material reset"); } }
@@ -137,6 +149,7 @@ namespace WotsOcean
             var result=fault; fault=null;
             return result;
         }
+        internal static void ReportBufferFailure(){Fail("surface event buffer upload failed");}
         static void Fail(string reason)
         {
             MarkFault(reason);
@@ -254,6 +267,7 @@ namespace WotsOcean
                 field=new Material(shader) { hideFlags=HideFlags.HideAndDontSave };
                 field.SetTexture("Wots_WakeCurl",curl);
                 nodes=new NativeWakeNodes();
+                SurfaceEvents.Bind();
                 raster=new CommandBuffer { name="WOTS private wake field" };
                 ResetMap();
             }
@@ -276,6 +290,7 @@ namespace WotsOcean
             v.Camera=camera; v.Material=top; v.Serial=++viewSerial;
             v.PreviousMap=top.GetTexture(Map);
             v.PreviousControl=top.GetVector(Control);
+            v.PreviousEvents=Counts();
             Views.Add(v); ResetMap();
             return v;
         }
@@ -294,6 +309,7 @@ namespace WotsOcean
                 else if(SurfaceIntact() && ReferenceEquals(v.Material,top))
                 {
                     top.SetTexture(Map,v.PreviousMap); top.SetVector(Control,v.PreviousControl);
+                    SetCounts(v.PreviousEvents);
                 }
             }
             finally { v.Clear(); FreeViews.Push(v); }
@@ -355,6 +371,7 @@ namespace WotsOcean
         internal static void Release()
         {
             ++epoch;
+            SurfaceEvents.Release();
             for(var scope=currentCall;scope!=null;scope=scope.Parent) Restore(scope,true);
             SafeResetMap();
             // A third-party shader can still expose the old property names.
@@ -366,16 +383,18 @@ namespace WotsOcean
             var commands=raster; raster=null;
             var material=field; field=null;
             var sample=proofPixels; proofPixels=null;
+            var quad=proofQuad;proofQuad=null;proofProps=null;
             battle=null; top=null; surfaceShader=null;
             try { if(buffer!=null) buffer.Dispose(); } catch { }
             try { if(commands!=null) commands.Release(); } catch { }
             try { if(material) UnityEngine.Object.Destroy(material); } catch { }
             try { if(sample) UnityEngine.Object.Destroy(sample); } catch { }
+            try { if(quad) UnityEngine.Object.Destroy(quad); } catch { }
             foreach(var target in Targets)
             {
                 Drop(ref target.Texture);
                 target.Camera=null; target.Leased=target.Proven=false;
-                target.NextProbe=target.ProofUntil=target.ProbeIndex=0;
+                target.NextProbe=target.ProbeIndex=0;
             }
             renderFrame=-1; metrics=new Metrics();
         }
@@ -440,6 +459,7 @@ namespace WotsOcean
                 var sea=(unit as UnitSea) ?? unit.unitSea;
                 if(!sea)continue;
                 // Only discover emitters through confirmed ship-owned references.
+                SurfaceEvents.Recover(sea);
                 RememberSource(sea.overlay,sea,FoamPart.Hull);
                 var trails=sea.foamTrails;
                 if(trails==null)continue;
@@ -450,9 +470,11 @@ namespace WotsOcean
             // foreign entry. Sharing a texture with a foreign emitter is safe:
             // the Blit gate below keys on exact, privately-allocated corner arrays,
             // never on textures, and never mutates a node or shared material.
+            SurfaceEvents.BeginCollect();
             foreach(var entry in native){
-                ShipNode src;
-                if(entry!=null && Ships.TryGetValue(entry,out src) && !Registered.Add(entry))Excluded.Add(src.Ship);
+                bool wake=entry!=null && Ships.ContainsKey(entry);
+                SurfaceEvents.Register(entry,wake);
+                if(wake && !Registered.Add(entry))Excluded.Add(Ships[entry].Ship);
             }
             return true;
         }
@@ -471,11 +493,11 @@ namespace WotsOcean
                 if(t.Leased)continue;
                 if(t.Camera!=camera)
                 {
-                    t.Camera=camera; t.Proven=false; t.NextProbe=t.ProofUntil=t.ProbeIndex=0;
+                    t.Camera=camera; t.Proven=t.Missed=false; t.NextProbe=t.ProbeIndex=0;
                 }
                 if(!t.Texture || !t.Texture.IsCreated() || t.Texture.width!=w || t.Texture.height!=h)
                 {
-                    Drop(ref t.Texture); t.Proven=false; t.NextProbe=0;
+                    Drop(ref t.Texture); t.Proven=t.Missed=false; t.NextProbe=0;
                     t.Texture=Allocate(w,h);
                     if(!t.Texture){ Fail("RT creation failed"); return null; }
                 }
@@ -514,21 +536,53 @@ namespace WotsOcean
                 try { GL.sRGBWrite=srgb; } catch { MarkFault("sRGB restore"); }
             }
         }
+        // Content probes may miss low-alpha or spatially sparse foam. Validate
+        // the same target, same WakeField pass with known coverage, then restore
+        // the actual full draw before exposing the map. Never leave the test quad visible.
+        static bool ProbeKnown(Target target,Matrix4x4 vp)
+        {
+            if(!proofQuad){
+                proofQuad=new Mesh{name="WOTS wake target proof",hideFlags=HideFlags.HideAndDontSave};
+                proofQuad.SetVertices(new List<Vector3>{new Vector3(0,0,0),new Vector3(1,0,0),new Vector3(1,1,0),new Vector3(0,1,0)});
+                var uv=new List<Vector2>{new Vector2(0,0),new Vector2(1,0),new Vector2(1,1),new Vector2(0,1)};
+                proofQuad.SetUVs(0,uv);proofQuad.SetUVs(1,uv);
+                var data=new List<Vector4>{new Vector4(0,2,1,0),new Vector4(0,2,1,0),new Vector4(0,2,1,0),new Vector4(0,2,1,0)};
+                proofQuad.SetUVs(2,data);proofQuad.SetUVs(3,new List<Vector4>{Vector4.zero,Vector4.zero,Vector4.zero,Vector4.zero});
+                proofQuad.SetTriangles(new List<int>{0,1,2,0,2,3},0);
+                proofProps=new MaterialPropertyBlock();proofProps.SetTexture("Wots_NodeTex",Texture2D.whiteTexture);
+                proofProps.SetTexture("Wots_NodeMask",Texture2D.whiteTexture);
+            }
+            var rt=target.Texture;
+            field.SetMatrix(Projector,Matrix4x4.identity);
+            if(!field.SetPass(0)){Fail("wake target proof pass failed");return false;}
+            GL.sRGBWrite=false;
+            raster.Clear();raster.SetRenderTarget(rt);raster.SetViewport(new Rect(0,0,rt.width,rt.height));
+            raster.ClearRenderTarget(false,true,Color.clear);
+            raster.DrawMesh(proofQuad,Matrix4x4.identity,field,0,0,proofProps);
+            Graphics.ExecuteCommandBuffer(raster);
+            if(!proofPixels)proofPixels=new Texture2D(16,16,TextureFormat.RGBAHalf,false,true){hideFlags=HideFlags.HideAndDontSave};
+            Graphics.SetRenderTarget(rt);
+            proofPixels.ReadPixels(new Rect(rt.width/2-8,rt.height/2-8,16,16),0,0,false);
+            bool valid=false;
+            foreach(var c in proofPixels.GetPixels()){
+                if(!Finite(c.r)||!Finite(c.g)||!Finite(c.b)||!Finite(c.a)||c.r<0||c.g<0||c.b<0||c.a<0){Fail("invalid known-target depth");return false;}
+                if(c.r>.08f&&c.g>.08f)valid=true;
+            }
+            // Always re-render the actual geometry, even if validation failed.
+            return Rasterize(target,vp)&&valid;
+        }
         static bool ProveSignal(Target target,Matrix4x4 vp,Camera camera)
         {
             int now=Time.frameCount;
-            Vector3 eye=camera.transform.position,forward=camera.transform.forward;
-            Vector3 was=target.ProvedEye,axis=target.ProvedForward;
-            float dx=eye.x-was.x,dy=eye.y-was.y,dz=eye.z-was.z;
-            float dot=axis.x*forward.x+axis.y*forward.y+axis.z*forward.z;
-            bool stable=dx*dx+dy*dy+dz*dz<22500f && dot>.75f && Mathf.Abs(target.ProvedFov-camera.fieldOfView)<15f;
-            if(target.Proven && now<target.ProofUntil && stable)return true;
-            target.Proven=false;
-            if(now<target.NextProbe || fault!=null)return false;
+            // The current VP and quads are rasterized every draw. Cache only
+            // the health of this camera/RT, independently of camera movement.
+            if(fault!=null)return false;
+            if(now<target.NextProbe)return target.Proven;
             var candidates=nodes.Probes;
             var rt=target.Texture;
             if(rt.width<16 || rt.height<16)return false;
             var before=RenderTexture.active;
+            bool srgb=GL.sRGBWrite;
             int samples=0;
             try
             {
@@ -560,20 +614,25 @@ namespace WotsOcean
                     }
                     if(signal)
                     {
-                        target.Proven=true; target.ProofUntil=now+120;
-                        target.ProvedEye=eye; target.ProvedForward=forward; target.ProvedFov=camera.fieldOfView;
+                        target.Proven=true; target.Missed=false; target.NextProbe=now+120;
                         return true;
                     }
                 }
-                return false;
+                // Off-screen probes give no evidence. A hollow bow texture
+                // can miss all three taps once. Rotate taps before revoking.
+                if(!target.Proven||target.Missed){
+                    target.Proven=ProbeKnown(target,vp);
+                    target.Missed=!target.Proven;
+                    target.NextProbe=now+(target.Proven?120:30);
+                    return target.Proven;
+                }
+                if(samples>0)target.Missed=true;
+                target.NextProbe=now+8;
+                return true;
             }
             catch { Fail("private field readback failed"); return false; }
             finally
             {
-                // Unity 5.6 cannot use asynchronous readback here. Read at most
-                // three tiny rectangles per retry, not an entire RT. No signal
-                // keeps the original foam; rotate candidates on the next test.
-                target.NextProbe=target.Proven?now:now+(samples>0?30:8);
                 try
                 {
                     if(RenderTexture.active!=before)
@@ -585,6 +644,7 @@ namespace WotsOcean
                     }
                 }
                 catch { MarkFault("proof RT restore"); }
+                try { GL.sRGBWrite=srgb; } catch { MarkFault("proof sRGB restore"); }
             }
         }
 
@@ -619,6 +679,7 @@ namespace WotsOcean
                     {
                         call.Material=top; call.ViewSerial=CurrentViewSerial; call.RestoreMap=true;
                         call.PreviousMap=top.GetTexture(Map); call.PreviousControl=top.GetVector(Control);
+                        call.PreviousEvents=Counts();
                         ResetMap();
                     }
                     return;
@@ -729,6 +790,9 @@ namespace WotsOcean
                 c.Epoch!=epoch||c.Generation!=rosterGeneration||c.ViewSerial!=CurrentViewSerial||
                 (Camera.current&&Camera.current!=c.Camera)||!SurfaceIntact())return true;
             try{
+                if(SurfaceEvents.Replace(top,__0,__1,__2)){
+                    MutedThisFrame.Add(__0);metrics.Suppressed=MutedThisFrame.Count;return false;
+                }
                 if(c.ImpactSilent.Contains(__0)){
                     var ocean0=Ocean.Instance;
                     if(!ocean0||!ocean0.Grid||ocean0.Grid.oceanTopSideMat!=top)return true;
@@ -764,6 +828,7 @@ namespace WotsOcean
             finally
             {
                 var parent=call.Parent;
+                if(parent==null)SurfaceEvents.EndCollect();
                 currentCall=parent;
                 try
                 {
@@ -772,6 +837,7 @@ namespace WotsOcean
                         SurfaceIntact() && ReferenceEquals(call.Material,top))
                     {
                         top.SetTexture(Map,call.PreviousMap); top.SetVector(Control,call.PreviousControl);
+                        SetCounts(call.PreviousEvents);
                     }
                     // On exception the inner draw already saw the true native
                     // values. Never re-mute them as the exception unwinds.

@@ -1,0 +1,11 @@
+{
+  "before": {
+    "roll128.rgba": "499641327c0f3b85010aff33566ef0901e2ea6543b92bc0b4280e12bdbcec28a",
+    "roll80.rgba": "3214f8a7f1de7b4ad1872f2fadf38168f1bbad2cacb59961c29cb712cea9e7da"
+  },
+  "after": {
+    "roll128.rgba": "499641327c0f3b85010aff33566ef0901e2ea6543b92bc0b4280e12bdbcec28a",
+    "roll80.rgba": "3214f8a7f1de7b4ad1872f2fadf38168f1bbad2cacb59961c29cb712cea9e7da"
+  },
+  "identical": true
+}

@@ -1,0 +1,1 @@
+namespace NavalFX.Cache4_3c { internal sealed class InvalidDataException:System.IO.IOException {internal InvalidDataException(string msg):base(msg){} } }

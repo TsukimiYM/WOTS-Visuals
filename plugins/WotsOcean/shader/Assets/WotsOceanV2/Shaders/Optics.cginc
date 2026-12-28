@@ -84,7 +84,7 @@ void EvaluateBlastFlashLight(float3 worldPos, float3 V, float3 N, float3 B,
     foamFlash = waterFlash;
     return;
     #else
-    int count = min(WOTS_MAX_BLASTS, (int)(Wots_BlastCount + 0.5));
+    int count = (int)(Wots_BlastCount + 0.5);
     if (count <= 0) return;
 
     float2 seaPos = worldPos.xz + Ceto_PosOffset.xz;
@@ -136,7 +136,7 @@ void EvaluateImpactFlashLight(float3 worldPos, float3 V, float3 N, float3 B,
     foamFlash = waterFlash;
     return;
     #else
-    int count = min(WOTS_MAX_IMPACTS, (int)(Wots_ImpactCount + 0.5));
+    int count = (int)(Wots_ImpactCount + 0.5);
     if (count <= 0) return;
 
     float2 seaPos = worldPos.xz + Ceto_PosOffset.xz;

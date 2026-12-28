@@ -1,0 +1,12 @@
+{
+  "removed_directory": ".four-stage",
+  "removed_files": 6285,
+  "removed_directories": 1494,
+  "removed_logical_bytes": 7437410406,
+  "GiB": 6.927,
+  "actual_allocated_space_not_measured": true,
+  "new_delivery_retained": true,
+  "previous_complete_release_retained": true,
+  "ocean_unchanged": true,
+  "time": "2026-12-27T06:03:52.5149529-07:00"
+}

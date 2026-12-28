@@ -3,6 +3,7 @@ using System.Reflection;
 using Ceto;
 using HarmonyLib;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using WotsOcean;
 
 static class WakeRendererHarness
@@ -116,8 +117,22 @@ static class WakeRendererHarness
             "successful command submission with zero signal leaves both visible trails native");Close(f,call);
         Graphics.Blank=false;Time.frameCount+=31;f.Camera.Begin();call=Enter(f,f.Camera);
         Check(top.GetTexture(Map)!=null&&!Native(f,f.Tail),"valid retry after blank field");Close(f,call);
-        Graphics.Blank=true;Time.frameCount+=121;f.Camera.Begin();call=Enter(f,f.Camera);
-        Check(top.GetTexture(Map)==null&&Native(f,f.Tail),"periodic proof revokes trust in an empty target");Close(f,call);WakeRenderer.Uninstall();
+        int reads=Texture2D.Reads;
+        Graphics.Blank=true;
+        foreach(float angle in new[]{41.3f,41.4f,41.41f,41.5f,90f,175f,90f,41.42f,41f,0f}){
+            float a=angle*Mathf.Deg2Rad;
+            f.Camera.transform.forward=new Vector3(Mathf.Sin(a),0,Mathf.Cos(a));
+            ++Time.frameCount;f.Camera.Begin();call=Enter(f,f.Camera);
+            Check(top.GetTexture(Map)!=null&&!Native(f,f.Bow)&&Texture2D.Reads==reads,"orbit keeps current bow field without extra probes at "+angle);
+            Close(f,call);
+        }
+        Time.frameCount+=121;f.Camera.Begin();call=Enter(f,f.Camera);
+        Check(top.GetTexture(Map)!=null&&!Native(f,f.Bow)&&Texture2D.Reads>reads,"single empty resample does not flip the bow");Close(f,call);
+        Graphics.Blank=false;Time.frameCount+=8;f.Camera.Begin();call=Enter(f,f.Camera);
+        Check(top.GetTexture(Map)!=null&&!Native(f,f.Bow),"second probe recovers without a native frame");Close(f,call);
+        Graphics.Blank=true;Time.frameCount+=121;f.Camera.Begin();call=Enter(f,f.Camera);Close(f,call);
+        Time.frameCount+=8;f.Camera.Begin();call=Enter(f,f.Camera);
+        Check(top.GetTexture(Map)==null&&Native(f,f.Tail),"two sampled misses revoke trust in an empty target");Close(f,call);WakeRenderer.Uninstall();
 
         f=new Fixture();top=f.Attach();f.Camera.Begin();call=Enter(f,f.Camera);
         Born.Invoke(null,new object[]{f.Ship});
@@ -271,8 +286,98 @@ namespace WotsOcean
             p.ReleaseSpray();
         }
 
+        void WaterSwitch(bool underwater)
+        {
+            Harmony.WaterPrefix.Invoke(null,null);
+            EnvironmentSwitch.instance.SwitchToUnderwater(underwater);
+            BeforeNative(); AfterNative(null); // nested ApplyPostProcessingLut
+            LateUpdate();
+            if(ownsTop || nativeDepth!=1)throw new Exception("premature ocean rebind in nested native call");
+            Harmony.WaterFinalizer.Invoke(null,new object[]{null});
+            ++Time.frameCount; LateUpdate();
+        }
+        static void BundleHarness()
+        {
+            var f=new WakeRendererHarness.Fixture();
+            var p=Ready(f);
+            var cached=p.bundle; var field=p.waveField; var curl=p.wakeCurl;
+            int loads=AssetBundle.Loads, unloads=AssetBundle.Unloads;
+            var file=System.IO.Path.Combine(System.IO.Path.GetDirectoryName(p.Info.Location),"wots_ocean_wake.bundle");
+            // A second File.OpenRead (including SHA validation) would fail under this lock.
+            using(System.IO.File.Open(file,System.IO.FileMode.Open,System.IO.FileAccess.Read,System.IO.FileShare.None))
+            {
+                for(int i=0;i<12;i++)
+                {
+                    var clone=p.top;
+                    p.WaterSwitch(true); p.LateUpdate();
+                    if(!clone.destroyed || p.ownsTop || p.grid || p.top || p.boundBattle!=null ||
+                       f.GridRenderer.sharedMaterial!=f.Native || f.Ocean.Grid.oceanTopSideMat!=f.Native ||
+                       RenderTexture.Live!=0 || p.bundle!=cached)throw new Exception("dive ownership");
+                    p.WaterSwitch(false);
+                    if(!p.ownsTop || p.top==clone || p.top.GetTexture("Wots_WaveField")!=field ||
+                       p.wakeCurl!=curl || p.bundle!=cached)throw new Exception("resurface binding");
+                }
+                f.Camera.transform.position.y=-1; p.LateUpdate();
+                WakeTracksHarness.Check(!p.ownsTop && p.bundle==cached,"height-only submersion restores native and keeps bundle");
+                f.Camera.transform.position.y=90; p.LateUpdate();
+            }
+            WakeTracksHarness.Check(p.ownsTop && AssetBundle.Loads==loads && AssetBundle.Unloads==unloads,
+                "12 nested dive/resurface cycles plus height crossing with locked file, zero additional loads and unloads");
+            p.WaterSwitch(true); SceneManager.Switch();
+            WakeTracksHarness.Check(!p.bundle && !p.bundleGrid && !p.bundleManager && p.bundleBattle==null &&
+                AssetBundle.Unloads==unloads+1 && AssetBundle.DestroyAll,"scene change drops suspended bundle and owner");
+            p.WaterSwitch(false); p.WaterSwitch(true); BeforeBindingTeardown(); AfterNative(null);
+            WakeTracksHarness.Check(!p.bundle && AssetBundle.Loads==loads+1 && AssetBundle.Unloads==unloads+2,
+                "battle teardown drops suspended bundle even when the manager persists");
+            p.WaterSwitch(false); p.WaterSwitch(true); f.Engagement.engagementData=new EngagementData(); p.LateUpdate();
+            WakeTracksHarness.Check(!p.bundle,"new battle identity invalidates suspended bundle");
+            p.WaterSwitch(false); p.WaterSwitch(true); f.Engagement.gameObject.activeInHierarchy=false; p.LateUpdate();
+            WakeTracksHarness.Check(!p.bundle,"inactive battle manager invalidates suspended bundle");
+            f.Engagement.gameObject.activeInHierarchy=true; p.WaterSwitch(false); p.WaterSwitch(true);
+            var grid=f.Ocean.Grid;
+            f.Ocean.Grid=new ProjectedGrid{oceanTopSideMat=f.Native}; p.LateUpdate();
+            WakeTracksHarness.Check(!p.bundle,"replacement grid invalidates suspended bundle");
+            f.Ocean.Grid=grid; p.WaterSwitch(false); p.WaterSwitch(true);
+            UnityEngine.Object.Destroy(p.wakeCurl); loads=AssetBundle.Loads; p.WaterSwitch(false);
+            WakeTracksHarness.Check(p.ownsTop && p.wakeCurl && AssetBundle.Loads==loads+1,"lost bundle asset takes validated cold path");
+            p.WaterSwitch(true); Material.Pass=false; loads=AssetBundle.Loads; p.WaterSwitch(false); Material.Pass=true;
+            WakeTracksHarness.Check(!p.bundle && !p.ownsTop && !p.surfaceHooksReady && SceneManager.activeSceneChanged==null &&
+                RenderTexture.Live==0 && f.GridRenderer.sharedMaterial==f.Native && AssetBundle.Loads==loads,
+                "warm SetPass probe failure drops bundle and hooks, keeps native renderer");
+            p.OnDisable();
+            f=new WakeRendererHarness.Fixture(); p=Ready(f);
+            var adopted=p.top; adopted.shader=new Shader{name="another writer"}; p.WaterSwitch(true);
+            WakeTracksHarness.Check(!p.bundle && !AssetBundle.DestroyAll && !adopted.destroyed && f.GridRenderer.sharedMaterial==adopted,
+                "adoption during dive unloads container only and preserves material and texture references");
+            p.WaterSwitch(false); p.OnDisable();
+            f=new WakeRendererHarness.Fixture(); p=Ready(f); p.WaterSwitch(true); p.Mode=0; p.LateUpdate();
+            WakeTracksHarness.Check(!p.bundle && AssetBundle.DestroyAll,"off mode releases suspended bundle");
+            p.Mode=1; p.WaterSwitch(false); p.WaterSwitch(true); p.OnDisable(); p.OnDestroy();
+            WakeTracksHarness.Check(!p.bundle && SceneManager.activeSceneChanged==null && RenderTexture.Live==0,
+                "disable and destroy while submerged leave no scene handler or private target");
+        }
+        static void TestFrameProtection(){
+            var f=new WakeRendererHarness.Fixture();var p=Ready(f);
+            int initialLoads=AssetBundle.Loads;int mode=p.Mode;
+            Time.timeScale=0f;
+            Action<float,int> run=(dt,n)=>{
+                for(int j=0;j<n;j++){Time.unscaledDeltaTime=dt;Time.realtimeSinceStartup+=dt;Time.frameCount++;p.LateUpdate();}
+            };
+            run(.25f,22);
+            WakeTracksHarness.Check(p.frameGuard.Native&&!p.ownsTop&&p.Mode==mode&&p.bundle&&f.Ocean.Grid.oceanTopSideMat==f.Native,"paused battle FPS guard releases ownership but not mode or bundle");
+            run(1f/30f,151);
+            WakeTracksHarness.Check(!p.frameGuard.Native&&p.ownsTop&&AssetBundle.Loads==initialLoads,"restoration reuses validated bundle at 30 FPS in paused battle");
+            Time.timeScale=5f;
+            run(.25f,22);
+            p.Mode=0;p.TickNow();run(1f/30f,180);
+            WakeTracksHarness.Check(!p.ownsTop&&!p.frameGuard.Native&&p.Mode==0,"manual native selection prevails over automatic recovery");
+            p.Mode=1;p.TickNow();run(1f/60f,3);
+            WakeTracksHarness.Check(p.ownsTop,"manual mode rebind clears stale FPS state");
+            p.OnDisable();p.OnDestroy();Time.timeScale=1f;Time.unscaledDeltaTime=.016f;
+        }
         internal static void Harness()
         {
+            TestSurfaceEvents();TestFrameProtection();
             SprayHarness();
             GunBlastHarness.Run();
             var seaFixture=new WakeRendererHarness.Fixture();var diving=Ready(seaFixture);
@@ -292,17 +397,18 @@ namespace WotsOcean
             WakeTracksHarness.Check(!WakeRendererHarness.Native(seaFixture,seaFixture.Tail),"actual plugin replaces an already-live tail");
             WakeRendererHarness.Leave(scope);seaFixture.Camera.End();
             var oldCorners=seaFixture.Tail.Corners;var depth=seaFixture.Tail.NormalizedAge;
-            OceanPlugin.BeforeBindingTeardown();EnvironmentSwitch.instance.SwitchToUnderwater(true);OceanPlugin.AfterNative(null);
+            diving.WaterSwitch(true);
             mask=1<<28;seaFixture.Camera.Begin();IncludeSurfaceModels(seaFixture.Ocean.UnderWater,ref mask);
             WakeTracksHarness.Check(mask.value==1<<28,"dive skips depth hook");seaFixture.Camera.End();
             diving.LateUpdate();WakeTracksHarness.Check(!diving.ownsTop&&seaFixture.Ocean.Grid.oceanTopSideMat==seaFixture.Native,
-                "switch underwater releases material and all private caches");
-            EnvironmentSwitch.instance.SwitchToUnderwater(false);++Time.frameCount;diving.LateUpdate();
+                "switch underwater releases material and private render state");
+            diving.WaterSwitch(false);
             seaFixture.Camera.Begin();scope=WakeRendererHarness.Enter(seaFixture,seaFixture.Camera);
             WakeTracksHarness.Check(diving.ownsTop&&!WakeRendererHarness.Native(seaFixture,seaFixture.Bow)&&!WakeRendererHarness.Native(seaFixture,seaFixture.Tail)
                 && ReferenceEquals(seaFixture.Tail.Corners,oldCorners)&&seaFixture.Tail.NormalizedAge==depth,
                 "first resurfaced render reuses BOTH pre-dive nodes without movement or additional physics ticks");
             WakeRendererHarness.Leave(scope);seaFixture.Camera.End();diving.OnDisable();
+            BundleHarness();
             Failure(true); Failure(false);
             var f=new WakeRendererHarness.Fixture();
             OpticsValid=false;

@@ -1,0 +1,13 @@
+{
+  "old_movie_sha256": "b72e3b6e9985262d17e5b9659d1fdb63584102fdbf1ce501272228cb6151323f",
+  "rebuilt_movie_sha256": "b72e3b6e9985262d17e5b9659d1fdb63584102fdbf1ce501272228cb6151323f",
+  "byte_identical": true,
+  "decoded_equal_frames": 181,
+  "decoded_frames": 181,
+  "rendered_frame_counts": {
+    "ship3c0": 241,
+    "ship3cc0": 241,
+    "ship3ccc0": 241,
+    "shipccc0": 241
+  }
+}

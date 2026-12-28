@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.1 (local release; not published)
+
+- CombatFX: four Cache1 art sets (1-2ccc, 1-3c, 1-3cc, 1-3ccc), independent per visual instance. Optional hot-empty-skip is loaded on demand and retired after existing smoke clears. HQ and Low are separate install packages.
+- Ocean: merged the 0.4.4 experimental line (sustained frame-rate gate, sinking residue, event handling) and subsequent V-wing continuity candidate; 0.4.1 is the formal shared release number, not a feature downgrade.
+- Checkout-relative source and asset restoration, separate verification of production packs and editable art. No game installation or remote release is performed by the build.
+
 ## 0.4.0
 
 Initial public release of *WOTS-Visuals*, containing two standalone visual plugins (**WotsOcean** and **WotsCombatFX**) that can be updated independently going forward.

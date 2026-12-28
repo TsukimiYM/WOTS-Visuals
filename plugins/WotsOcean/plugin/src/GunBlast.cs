@@ -9,7 +9,7 @@ namespace WotsOcean
 {
     internal static class GunBlast
     {
-        internal const int MaxBlasts = 16;
+        internal const int BlastReserve = 16;
         const float MinCalibreMm = 95f;
         const float MergeWindowSec = 0.45f;
 
@@ -45,13 +45,14 @@ namespace WotsOcean
             public float HullX, HullZ, HullFwdX, HullFwdZ, HullHalfW, HullHalfL;
         }
 
-        static readonly Slot[] Slots = new Slot[MaxBlasts];
-        static readonly Vector4[] GPos = new Vector4[MaxBlasts];
-        static readonly Vector4[] GDir = new Vector4[MaxBlasts];
-        static readonly Vector4[] GFlash = new Vector4[MaxBlasts];
-        static readonly Vector4[] GHullPos = new Vector4[MaxBlasts];
-        static readonly Vector4[] GHullDim = new Vector4[MaxBlasts];
+        static Slot[] Slots = new Slot[BlastReserve];
+        static Vector4[] GPos = new Vector4[BlastReserve];
+        static Vector4[] GDir = new Vector4[BlastReserve];
+        static Vector4[] GFlash = new Vector4[BlastReserve];
+        static Vector4[] GHullPos = new Vector4[BlastReserve];
+        static Vector4[] GHullDim = new Vector4[BlastReserve];
 
+        static readonly EventGpu posGpu=new EventGpu(),dirGpu=new EventGpu(),flashGpu=new EventGpu(),hposGpu=new EventGpu(),hdimGpu=new EventGpu();
         static bool installed;
         static bool activeGate;
         static float lastOceanTime = float.NaN;
@@ -139,7 +140,7 @@ namespace WotsOcean
             activeGate = false;
             activeCount = 0;
             lastOceanTime = float.NaN;
-            for (int i = 0; i < MaxBlasts; i++) Slots[i] = default(Slot);
+            for (int i = 0; i < Slots.Length; i++) Slots[i] = default(Slot);
             BlastMist.Clear();
             PushZeroGlobals();
         }
@@ -148,6 +149,7 @@ namespace WotsOcean
         {
             Clear();
             BlastMist.Release();
+            posGpu.Dispose();dirGpu.Dispose();flashGpu.Dispose();hposGpu.Dispose();hdimGpu.Dispose();
         }
 
         static void PushZeroGlobals()
@@ -304,7 +306,7 @@ namespace WotsOcean
             // 1. Check for same-turret merge (multi-barrel twin/triple/quad volley).
             if (mount != null)
             {
-                for (int i = 0; i < MaxBlasts; i++)
+                for (int i = 0; i < Slots.Length; i++)
                 {
                     if (!Slots[i].Active) continue;
                     if (ReferenceEquals(Slots[i].Mount, mount) && Slots[i].TurretIndex == turretIndex &&
@@ -338,29 +340,9 @@ namespace WotsOcean
             Profile prof = ComputeProfile(calibreMm, 1, muzzleHeightScene * 10f, elevDeg);
             if (!prof.Valid) return -1;
 
-            // 2. Find a free slot or evict the lowest-priority slot (farthest/weakest/oldest).
-            int target = -1;
-            float worstScore = float.PositiveInfinity;
-            for (int i = 0; i < MaxBlasts; i++)
-            {
-                if (!Slots[i].Active || now - Slots[i].FireTime >= Slots[i].LifeSeconds)
-                {
-                    target = i;
-                    break;
-                }
-                float age = Mathf.Max(0f, now - Slots[i].FireTime);
-                float rem = Mathf.Clamp01(1f - age / Mathf.Max(0.5f, Slots[i].LifeSeconds));
-                float dx = Slots[i].SeaX - camSea.x, dz = Slots[i].SeaZ - camSea.y;
-                float dist = Mathf.Sqrt(dx * dx + dz * dz);
-                float score = (Slots[i].SeaStrength + 0.65f * Slots[i].FlashStrength) * rem / (1f + dist * 0.08f);
-                if (score < worstScore) { worstScore = score; target = i; }
-            }
-
-            if (target < 0) return -1;
-            float newDx = seaX - camSea.x, newDz = seaZ - camSea.y;
-            float newScore = (prof.SeaStrength + 0.65f * prof.FlashStrength) / (1f + Mathf.Sqrt(newDx * newDx + newDz * newDz) * 0.08f);
-            if (Slots[target].Active && now - Slots[target].FireTime < Slots[target].LifeSeconds && newScore < worstScore)
-                return -1;
+            int target=0;
+            while(target<Slots.Length && Slots[target].Active && now-Slots[target].FireTime<Slots[target].LifeSeconds)target++;
+            Expand.Ensure(ref Slots,checked(target+1));
 
             Slots[target] = new Slot
             {
@@ -432,15 +414,16 @@ namespace WotsOcean
             int count = PackGpuArrays(now, posOff);
             activeCount = count;
 
-            Shader.SetGlobalFloat("Wots_BlastCount", count);
+            Shader.SetGlobalFloat("Wots_BlastCount", 0);
             if (count > 0)
             {
-                Shader.SetGlobalVectorArray("Wots_BlastPos", GPos);
-                Shader.SetGlobalVectorArray("Wots_BlastDir", GDir);
-                Shader.SetGlobalVectorArray("Wots_BlastFlash", GFlash);
-                Shader.SetGlobalVectorArray("Wots_BlastHullPos", GHullPos);
-                Shader.SetGlobalVectorArray("Wots_BlastHullDim", GHullDim);
+                posGpu.Upload(null,"Wots_BlastPos",GPos);
+                dirGpu.Upload(null,"Wots_BlastDir",GDir);
+                flashGpu.Upload(null,"Wots_BlastFlash",GFlash);
+                hposGpu.Upload(null,"Wots_BlastHullPos",GHullPos);
+                hdimGpu.Upload(null,"Wots_BlastHullDim",GHullDim);
             }
+            Shader.SetGlobalFloat("Wots_BlastCount", count);
 
             if (mistEnabled && mistShader && curlTex && cam)
             {
@@ -455,7 +438,8 @@ namespace WotsOcean
         internal static int PackGpuArrays(float now, Vector3 posOff)
         {
             int count = 0;
-            for (int i = 0; i < MaxBlasts; i++)
+            Expand.Ensure(ref GPos,Slots.Length);Expand.Ensure(ref GDir,Slots.Length);Expand.Ensure(ref GFlash,Slots.Length);Expand.Ensure(ref GHullPos,Slots.Length);Expand.Ensure(ref GHullDim,Slots.Length);
+            for (int i = 0; i < Slots.Length; i++)
             {
                 if (!Slots[i].Active) continue;
                 float age = now - Slots[i].FireTime;

@@ -1,0 +1,11 @@
+{
+  "base": "cache4_3b-identity.json",
+  "script_sha256": "2c9ba1fd772b700be61019f9fce456035ca121ed4f2e1f5a51c881493e94b9a9",
+  "payload_sha256": {
+    "C2Plume.shader": "0a2e1cb72ae0edeb4b97977f2e07de2c5cdc8cfdd0381ba6e6d98085b4144fc8",
+    "navalfx_cache4_3c.bundle": "4cc1e4c426fd773946dc4734d545c4327965a066c4a6d4e77368fa53a04e0d2e",
+    "navalfx_cache4_3c.bundle.manifest": "adcbc253b9314563ea44832a9237565d71103af1c751b8311511b68a205f36d9",
+    "roll128.rgba": "499641327c0f3b85010aff33566ef0901e2ea6543b92bc0b4280e12bdbcec28a",
+    "roll80.rgba": "3214f8a7f1de7b4ad1872f2fadf38168f1bbad2cacb59961c29cb712cea9e7da"
+  }
+}

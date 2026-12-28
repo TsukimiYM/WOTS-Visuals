@@ -1,0 +1,26 @@
+{
+  "applied_files": 80,
+  "date": "2026-12-27T06:03:21.5813673-07:00",
+  "ocean_before": {
+    "files": 156,
+    "bytes": 137609449,
+    "sha256": "D30AC7F0BAA5381193090D68F0546528CDFDA9978919D3E62A8020689B56B11C"
+  },
+  "ocean_after": {
+    "files": 156,
+    "bytes": 137609449,
+    "sha256": "D30AC7F0BAA5381193090D68F0546528CDFDA9978919D3E62A8020689B56B11C"
+  },
+  "older_rollback_before": {
+    "files": 227,
+    "bytes": 526383263,
+    "sha256": "84AD17E458A1C62334FC0B80FC96511F1EA5273658381FC1D2382270880FB5CC"
+  },
+  "older_rollback_after": {
+    "files": 227,
+    "bytes": 526383263,
+    "sha256": "84AD17E458A1C62334FC0B80FC96511F1EA5273658381FC1D2382270880FB5CC"
+  },
+  "previous_delivery": "rollback-prev-default2ccc/delivery",
+  "live_game_installed": false
+}

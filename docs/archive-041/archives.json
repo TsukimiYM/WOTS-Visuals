@@ -1,0 +1,34 @@
+{
+  "status": "VERIFIED",
+  "generated_utc": "2026-12-28T00:08:31.511215+00:00",
+  "policy": "local-only historical archive, no external dependency claimed",
+  "source_files": 1570,
+  "total_source_bytes": 4706319065,
+  "archive_bytes": 4706710905,
+  "archives": [
+    {
+      "source": "work-combatfx-cache4_4",
+      "archive": "work-combatfx-cache4_4.zip",
+      "archive_relative_path": ".local/visuals-041-consolidation/work-combatfx-cache4_4.zip",
+      "archive_bytes": 3701853768,
+      "archive_sha256": "3bda71b64468330c40869a819f4bc5f181493e82f3bc45c83e09062d14fb3f01",
+      "source_files": 901,
+      "source_dirs": 154,
+      "source_bytes": 3701608628,
+      "verified_members": 901,
+      "skipped": 0
+    },
+    {
+      "source": "work-ocean-surface-events",
+      "archive": "work-ocean-surface-events.zip",
+      "archive_relative_path": ".local/visuals-041-consolidation/work-ocean-surface-events.zip",
+      "archive_bytes": 1004857137,
+      "archive_sha256": "b643f44a691b7b7ec80b1051cb74a51d61956e018103eefd1ff6145e3f30981e",
+      "source_files": 669,
+      "source_dirs": 51,
+      "source_bytes": 1004710437,
+      "verified_members": 669,
+      "skipped": 0
+    }
+  ]
+}

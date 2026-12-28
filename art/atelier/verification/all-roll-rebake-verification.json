@@ -1,0 +1,25 @@
+{
+  "elapsed_seconds": 100.52439212799072,
+  "files": {
+    "cache1_2ccc\\art\\roll.rgba": {
+      "before": "2da833ede74c25867c2256ce2eb6f922b724db5c1e2c8a36a07f90e20b354f4a",
+      "after": "2da833ede74c25867c2256ce2eb6f922b724db5c1e2c8a36a07f90e20b354f4a",
+      "identical": true
+    },
+    "cache1_3c\\art\\roll.rgba": {
+      "before": "1d6882a9c443a007bcfe3fbebb2067ab29f7ffdf038a1c02c312b5fede914829",
+      "after": "1d6882a9c443a007bcfe3fbebb2067ab29f7ffdf038a1c02c312b5fede914829",
+      "identical": true
+    },
+    "cache1_3cc\\art\\roll.rgba": {
+      "before": "ffc6dfec1efacc8acb4cb415c5590fa5d5d45210216f52f832b0a4e74d253572",
+      "after": "ffc6dfec1efacc8acb4cb415c5590fa5d5d45210216f52f832b0a4e74d253572",
+      "identical": true
+    },
+    "cache1_3ccc\\art\\roll.rgba": {
+      "before": "28629c656a6893dfb2f22b85332288426aae3ffc5881613111cf1685dc5472f3",
+      "after": "28629c656a6893dfb2f22b85332288426aae3ffc5881613111cf1685dc5472f3",
+      "identical": true
+    }
+  }
+}

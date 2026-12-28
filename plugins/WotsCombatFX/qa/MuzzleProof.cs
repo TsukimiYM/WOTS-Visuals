@@ -33,115 +33,64 @@ public static partial class V11Proof {
   foreach(var c in p.GetPixels32())if(c.r>=145&&c.r>c.b+50)n++;
   return n;
  }
- static void MuzzlePressure(){
-  view=NewView(8,0,true);var objs=new System.Collections.Generic.List<GameObject>();
-  try{
-   Aim(new Vector3(0,4,-18));
-   for(int i=0;i<40;i++){
-    var g=Src(0,new Vector3((i%5-2)*.6f,0,(i/5%3)*.2f));g.name="muzzleFlashLarge";objs.Add(g);Call(view,"Fire",g,g,0f);
-   }
-   Ok(N(view,"Live")==24&&N(view,"BudgetFallback")==16&&N(view,"TailReclaims")==0,"40 starts: native fallback preserves sixteen, no fresh flash discarded");
-   for(int i=0;i<40;i++)Call(view,"NativeReturn",objs[i],objs[i]);
-   var recent=Src(0,Vector3.zero);recent.name="muzzleFlashSmall";objs.Add(recent);Call(view,"Fire",recent,recent,.5f);
-   Ok(N(view,"Live")==24&&Slot(recent)==null&&recent.GetComponent<Renderer>().enabled,"young detached starts cannot be stolen");
-   Call(view,"Fire",recent,recent,2f);
-   Ok(N(view,"Live")==24&&N(view,"TailReclaims")==1&&Slot(recent)!=null,"new start reuses only a mature detached tail");
-   var h=Src(7,new Vector3(-1,0,.3f));var w=Src(3,new Vector3(1,0,.1f));objs.Add(h);objs.Add(w);Spawn(h,1.3f);Spawn(w,1.3f);
-   age=2.08f;eye.Render();
-   Ok(Slot(h)!=null&&Slot(w)!=null&&(bool)F(Slot(h),"ShownOnce")&&(bool)F(Slot(w),"ShownOnce")&&(bool)F(Slot(recent),"ShownOnce"),"dense long tails do not starve explosion, water or fresh flash");
-   Ok(N(view,"PeakDrawn")<=8&&N(view,"PeakTracked")<=48&&N(view,"SuppressedNow")==0,"hard bounds and camera renderer restoration under long-tail pressure");
-   foreach(var g in objs)Call(view,"NativeReturn",g,g);Call(view,"Tick",36f);
-   Ok(N(view,"Live")==0&&N(view,"SuppressedNow")==0,"all detached long-tail seats released after expiry");
-  }finally{Call(view,"Close");view=null;foreach(var g in objs)UO.DestroyImmediate(g);}
+ static void FrameBoundaries(){
+  var guard=Make(vt.Assembly.GetType("Tsukimi.NavalFX.FrameGuard"),30000L);
+  long t=0;Func<long,bool> step=delegate(long dt){t+=dt;return (bool)Call(guard,"Step",t);};
+  Func<bool> native=delegate{return (bool)guard.GetType().GetProperty("Native",B).GetValue(guard,null);};
+  step(0);for(int i=0;i<90;i++)step(6000);Ok(!native(),"exactly 5 FPS for 18 s never enters fallback");
+  for(int i=0;i<19;i++)step(7500);step(6000);for(int i=0;i<20;i++)step(7500);
+  Ok(!native(),"low streak interruption resets; exactly 5s at 4 FPS not enough");Ok(step(7500)&&native(),"continuous low >5s enters fallback");
+  for(int i=0;i<149;i++)step(1000);step(1001);for(int i=0;i<149;i++)step(1000);Ok(native(),"slightly below 30 resets recovery; 149/30 seconds insufficient");
+  Ok(step(1000)&&!native(),"exactly 30 FPS sustained exactly 5s recovers");
+  for(int i=0;i<19;i++)step(7500);Call(guard,"Break");step(300000);for(int i=0;i<20;i++)step(7500);Ok(!native(),"paused/scene gaps never count as low frames");step(7500);
+  Call(guard,"Break");step(900000);for(int i=0;i<149;i++)step(1000);Ok(native()&&step(1000)&&!native(),"native state preserved through scene change; new uninterrupted 5s recovers");
  }
  static void Muzzles(){
-  var proof=new Texture2D(rt.width*3,rt.height*6,TextureFormat.RGB24,false);
-  var g=Src(0,Vector3.zero);var pr=g.GetComponent<ParticleSystemRenderer>();
-  var ship=new GameObject("moving mount");var child=Src(1,Vector3.zero);child.transform.SetParent(g.transform);
-  var extra=child.GetComponent<ParticleSystemRenderer>();var sound=g.AddComponent<AudioSource>();sound.mute=true;
-  view=NewView(48,0,true);g.name="muzzleFlashSmall";Spawn(g,0);
-  Ok(N(view,"Live")==0&&pr.enabled&&extra.enabled,"unmarked shared Small remains entirely native");
-  Call(view,"Close");view=NewView(48,0,true);
-  int tested=0;
-  var muzzle=new Vector3(.28f,.18f,0);
-  var rot=Quaternion.Euler(-11f,82f,7f);
-  var zoom=new GameObject("second gun camera").AddComponent<Camera>();zoom.CopyFrom(eye);zoom.enabled=false;
-  for(int i=0;i<3;i++){
-   g.name=i==0?"muzzleFlashLarge":i==1?"muzzleFlashMedium":"muzzleFlashSmall";
-   g.transform.SetParent(null);g.transform.position=muzzle;g.transform.rotation=rot;
-   Call(view,"Fire",g,g,0f);g.transform.SetParent(ship.transform);
-   var s=Slot(g);if(s==null)throw new Exception("gun not accepted");
-   int id=N(s,"Family");if(id!=10+i)throw new Exception("incorrect gun family "+id);
-   {
-    tested++;
-    Ok(F(s,"Volume")==vols.GetValue(id)&&!(bool)F(s,"Water")&&F(vols.GetValue(id),"Drops")==null,"NFV1-only gun family "+id);
-    float scale=id==12?.45f:id==11?.7f:1f;
-    var target=muzzle+rot*Vector3.forward*(.95f*scale);
-    eye.transform.position=target+new Vector3(0,.32f,-3.25f)*scale;eye.transform.LookAt(target);
-    zoom.transform.position=target+new Vector3(0,.28f,-1.32f)*scale;zoom.transform.LookAt(target);
-    float stop=new float[]{12f,7.2f,5.15f}[i];
-    Ok(Mathf.Abs(Convert.ToSingle(F(vols.GetValue(id),"StopSec"))-stop)<.001f,"C5 duration "+i+" = "+stop);
-    long peakLight=0;int firstSmoke=0;
-    for(int j=0;j<6;j++){
-     age=j==0?0:j==1?.083333f:j==2?(id==12?.85f:1.35f):j==3?stop*.45f:j==4?stop*.72f:stop*.94f;
-     if(j==1){
-      ship.transform.position+=new Vector3(2,1,0);ship.transform.Rotate(0,35,0);
-      Call(view,"Pre",zoom,true,false,age);
-      Ok(!pr.enabled&&!extra.enabled&&sound.mute&&N(s,"Family")==id,"near switched camera suppresses only gun renderers "+id);
-      Call(view,"Post",zoom);
-      Ok(pr.enabled&&extra.enabled&&N(view,"SuppressedNow")==0,"restored native children "+id);
-     }
-     if(j==2){
-      Call(view,"NativeReturn",g,g);g.transform.position=Vector3.one*88;
-      var delta=new Vector3(2,0,-1);Call(view,"ShiftOrigin",delta);eye.transform.position-=delta;
-     }
-     if(j>=2){
-      // Fixed wide framing for all middle/late samples, including post-recycle/shift.
-      var fixedTarget=muzzle-new Vector3(2,0,-1)+rot*new Vector3(0f,1.0f,2.5f)*scale;
-      eye.transform.position=fixedTarget+new Vector3(0,2f,-12.5f)*scale;eye.transform.LookAt(fixedTarget);
-     }
-     int before=N(view,"Shown");eye.Render();var p=Read();
-     int fire=Hot(p),ink=Ink(p);
-     Ok(N(view,"Shown")==before+(j==5?0:1)&&(j!=5||F(s,"LastReason").ToString()=="Blank")&&N(s,"Family")==id&&pr.enabled&&extra.enabled&&
-       Quaternion.Angle((Quaternion)F(s,"Rotation"),rot)<.1f&&
-       Vector3.Distance((Vector3)F(s,"Pos"),j>=2?muzzle-new Vector3(2,0,-1):muzzle)<.0001f,
-       "C5 family/origin locked "+id+" t="+age);
-     // The existing middle and 72%-time visibility floors remain; the additional
-     // 94%-time fade sample may legitimately already be below the visibility threshold.
-     Ok(j<2?fire>12:(j==5||ink>20)&&fire==0,"gun "+id+" t="+age+" hot="+fire+" visible="+ink);
-     if(j>=2){
-      long light=0;foreach(var px in p.GetPixels32())light+=px.r+px.g+px.b;
-      if(j==2)firstSmoke=ink;
-      if(j==3)Ok(ink>firstSmoke*1.1f,"same wide view: late smoke spreads from "+firstSmoke+" to "+ink+" pixels; family "+id);
-      if(j==5)Ok(light<peakLight*.65,"same wide view: late smoke faded; RGB sum "+light+" versus peak "+peakLight+" family "+id);
-      else peakLight=Math.Max(peakLight,light);
-     }
-     proof.SetPixels((id-10)*rt.width,(5-j)*rt.height,p.width,p.height,p.GetPixels());
-     UO.DestroyImmediate(p);
-    }
-    age=stop+.02f;Call(view,"Tick",age);eye.Render();var blank=Read();
-    Ok(Ink(blank)==0&&N(view,"Live")==0&&N(view,"SuppressedNow")==0,"after C5 StopSec no pixels, slots or suppression remain "+id);UO.DestroyImmediate(blank);
-   }
-
-   if(N(view,"Live")!=0)throw new Exception("leaked gun slot");
+  var api=vt.Assembly.GetType("Tsukimi.NavalFX.MuzzleStyleApi",true);
+  var pfield=api.GetField("policy",System.Reflection.BindingFlags.Static|System.Reflection.BindingFlags.NonPublic);pfield.SetValue(null,policy);
+  Func<string> current=()=> (string)api.GetMethod("GetMode").Invoke(null,null);
+  Func<string,bool> set=x=>(bool)api.GetMethod("TrySetMode").Invoke(null,new object[]{x});
+  Func<bool> allowed=()=> (bool)api.GetProperty("CanSwitch").GetValue(null,null);
+  Ok((int)api.GetProperty("ApiVersion").GetValue(null,null)==2,"battle-only muzzle API v2");
+  battle=new object();ocean=false;
+  Ok(!allowed()&&current()=="1"&&!set("random")&&(bool)Call(policy,"ChooseOne"),"standalone CombatFX is fixed to accepted 2ccc");
+  ocean=true;
+  Ok(allowed()&&current()=="1"&&set("4-3a")&&!set("bad")&&current()=="4-3a","optional selection survives invalid input");
+  battle=new object();
+  Ok(current()=="1"&&set("random"),"new engagement resets to 2ccc without opening panel");
+  Call(policy,"Reset");Ok(current()=="1"&&set("4-3a"),"active scene change resets selection");
+  battle=null;Ok(!allowed()&&!set("1")&&current()=="1","outside battle the selector is unavailable");
+  battle=new object();Ok(allowed()&&current()=="1","fresh battle starts with 2ccc");
+  Ok(set("1")&&set("4-3b")&&current()=="4-3a"&&set("4-3a")&&current()=="4-3a","4-3b alias and existing panel wire key select the same primary artwork");
+  var g=Src(0,new Vector3(0,1.2f,0));var extra=Src(1,Vector3.zero);extra.transform.SetParent(g.transform);g.name="muzzleFlashLarge";
+  var rend=g.GetComponent<ParticleSystemRenderer>();var sound=g.AddComponent<AudioSource>();sound.mute=true;
+  Aim(new Vector3(1,3,-9));g.transform.rotation=Quaternion.Euler(-2,72,3);
+  var target=new Vector3(1.15f,1.15f,0);eye.transform.LookAt(target);
+  view=NewView(1,1,true);Spawn(g,0);Ok(N(view,"Live")==0&&rend.enabled,"shared pool checkout alone never claims an unproven muzzle");Call(view,"Close");view=null;
+  for(int variant=0;variant<2;variant++)for(int family=0;family<3;family++){
+   view=NewView(1,1,true);g.name=new[]{"muzzleFlashLarge","muzzleFlashMedium","muzzleFlashSmall"}[family];set(variant==0?"4-3a":"1");
+   g.transform.position=new Vector3(0,1.2f,0);Call(view,"Fire",g,g,0f);var slot=Slot(g);
+   var asset=variant==0?F(slot,"Plume"):F(slot,"Volume");var lifetime=variant==0?(float)F(asset,"Lifetime"):(float)F(asset,"StopSec");
+   Ok(slot!=null&&N(slot,"Family")==10+family&&(bool)F(slot,"CacheOne")==(variant==1)&&Mathf.Abs(lifetime-(variant==0?new[]{18f,11f,7f}:new[]{12f,7.2f,5.15f})[family])<.001f,"selected art family "+variant+"/"+family+" correct lifetime "+lifetime);
+   set(variant==0?"1":"4-3a");age=.14f;eye.Render();var img=Read();int lit=Ink(img);File.WriteAllBytes(Path.Combine(qa,"muzzle-"+tile+"-"+variant+"-"+family+".png"),img.EncodeToPNG());if(variant==0){
+    var a=img.GetPixels32();var oldView=view;view=null;
+    var original=new NavalFX.Cache4_3b.C2Plume(sourceShader,(Texture3D)F(plumeLib,"Field"),family==0?NavalFX.Cache4_3b.C2Plume.Size.Large:family==1?NavalFX.Cache4_3b.C2Plume.Size.Medium:NavalFX.Cache4_3b.C2Plume.Size.Small,g.transform.position,g.transform.rotation,.1f,family==0?.92f:family==1?0:.39f,.151f,g.layer,true);
+    var d=eye.depthTextureMode;eye.depthTextureMode|=DepthTextureMode.Depth;original.SetSun((Vector3)F(Call(oldView,"ReadLighting"),"SunDir"));original.Sample(age,new Vector3(1.36f,0,-3.26f),0);eye.Render();var refImg=Read();var b=refImg.GetPixels32();long sum=0;int max=0;for(int px=0;px<a.Length;px++){int dr=Math.Abs(a[px].r-b[px].r),dg=Math.Abs(a[px].g-b[px].g),db=Math.Abs(a[px].b-b[px].b);sum+=dr+dg+db;max=Math.Max(max,Math.Max(dr,Math.Max(dg,db)));}double mae=sum/(3.0*a.Length);
+    original.Dispose();UO.DestroyImmediate(refImg);eye.depthTextureMode=d;view=oldView;Ok(mae<1&&lit>5,"4-3c packaged command-buffer vs unmodified source MeshRenderer, family="+family+" mean abs /255="+mae.ToString("F4")+", max="+max);
+   }UO.DestroyImmediate(img);
+   Ok(lit>5&&N(view,"Shown")==1&&(bool)F(slot,"CacheOne")==(variant==1)&&rend.enabled&&sound.mute,"new setting does not flip active plume; actual flame pixels="+lit);
+   var orig=(Vector3)F(slot,"Raw");g.transform.position+=5*Vector3.right;Call(view,"Pre",eye,true,false,age);Ok(!rend.enabled&&!extra.GetComponent<Renderer>().enabled&&(Vector3)F(slot,"Raw")==orig,"muzzle frozen in world; both native layers hidden only on submitted player pass");
+   Call(view,"Post",eye);Call(view,"NativeReturn",g,g);Ok(rend.enabled&&extra.GetComponent<Renderer>().enabled&&N(view,"Live")==1,"pool return detaches existing world-space plume");
+   age=lifetime*.38f;eye.Render();img=Read();var smoke=Ink(img);UO.DestroyImmediate(img);Ok(smoke>1,"detached smoke visible at "+age+"s pixels="+smoke);
+   Call(view,"ShiftOrigin",new Vector3(.25f,0,0));Ok((Vector3)F(slot,"Raw")==orig-new Vector3(.25f,0,0),"floating origin keeps smoke anchored");
+   age=lifetime+.01f;Call(view,"Tick",age);eye.Render();img=Read();int end=Ink(img);UO.DestroyImmediate(img);Ok(end==0&&N(view,"Live")==0&&rend.enabled,"tail ends, cache slot and original render state released");
+   Call(view,"Close");view=null;
   }
-  Ok(tested==3,"one and only one verified C5 variant for each visual tier");
-  proof.Apply();File.WriteAllBytes(Path.Combine(qa,"muzzle-"+tile+".png"),proof.EncodeToPNG());UO.DestroyImmediate(proof);
-  Call(view,"Close");view=NewView(48,0,true);g.transform.SetParent(null);g.transform.position=muzzle;g.name="muzzleFlashLarge";
-  eye.transform.position=muzzle+new Vector3(0,2,-12);eye.transform.LookAt(muzzle);
-  Call(view,"Fire",g,g,0f);age=.083333f;eye.Render();
-  Ok(N(view,"Shown")==1,"attached positive control: actual C5 visual submitted before fade");
-  Call(view,"Pre",eye,true,false,11.4f);
-  Ok(pr.enabled&&extra.enabled&&N(view,"SuppressedNow")==0&&N(view,"Shown")==1&&F(Slot(g),"LastReason").ToString()=="Blank","attached C5 all-empty tail never masks native or consumes a draw");
-  Call(view,"Post",eye);Call(view,"Tick",12.01f);
-  Ok(N(view,"Live")==0&&pr.enabled&&extra.enabled,"at StopSec do not re-suppress a completed C5 tail");
-  Call(view,"Close");view=NewView(48,1,true);g.name="muzzleFlashSmall";g.transform.SetParent(null);g.transform.position=muzzle;
-  eye.transform.position=muzzle+new Vector3(0,.5f,-3);eye.transform.LookAt(muzzle);
-  Call(view,"Fire",g,g,0f);age=.08f;eye.Render();
-  Ok(N(view,"Shown")==0&&pr.enabled&&extra.enabled&&sound.mute,"gun pixel budget fallback and audio state");
-  Call(view,"Close");view=NewView(48,0,true);
-  var temp=vols.GetValue(12);vols.SetValue(null,12);Call(view,"Fire",g,g,0f);vols.SetValue(temp,12);eye.Render();
-  Ok(N(view,"Live")==0&&pr.enabled&&extra.enabled,"missing Small stays native even after late load");
-  Call(view,"Close");view=null;MuzzlePressure();UO.DestroyImmediate(zoom.gameObject);UO.DestroyImmediate(g);UO.DestroyImmediate(ship);
+  PrimarySequence(set);view=NewView(1,1,true);set("random");int first=0,second=0;
+  for(int i=0;i<28;i++){var h=Src(0,Vector3.zero);h.name="muzzleFlashSmall";Call(view,"Fire",h,h,0f);var slot=Slot(h);bool a=(bool)F(slot,"CacheOne");if(a)second++;else first++;Call(view,"NativeReturn",h,h);UO.DestroyImmediate(h);}
+  Ok(N(view,"Live")==28&&first>0&&second>0,"each event samples random exactly once: 4-3c="+first+" Cache1="+second);Call(view,"SetNativeOnly",true);
+  Ok(N(view,"Live")==0&&GameObject.Find("Cache4_3c Small")==null,"fallback releases both kinds of detached tails");
+  Call(view,"Close");view=null;set("4-3a");ocean=false;battle=null;pfield.SetValue(null,null);
+  UO.DestroyImmediate(extra);UO.DestroyImmediate(g);
  }
 }

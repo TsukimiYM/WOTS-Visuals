@@ -85,18 +85,51 @@ Shader "WOTS/WakeField"
                 }
                 // The private map sums optical depth. A permanent white floor
                 // on every expanding node turns the far wake into a grey sheet.
-                // Use Ceto's existing alpha, age, footprint and UV exclusively.
+                // Only adjacent unmasked Bow samples can share coverage.
                 float prop=step(.5,part);
-                float hot=1-smoothstep(.008,lerp(.135,.175,prop),age);
-                float spray=1-smoothstep(.018,lerp(.185,.235,prop),age);
-                float surface=opacity*soft*(lerp(.82,3.55,prop)*hot*hot+
+                float colourAge=age, whiteGain=1;
+                // Stretch the whole colour progression only on the V lobes.
+                // Ceto ages these stamps as t/(D-t). Evaluating that at t/scale
+                // keeps the white crest, transition and cyan plume in proportion.
+                if (i.params.w<0 && part<.5) {
+                    float outer=smoothstep(.22,.55,abs(2*local.x-1))
+                              *smoothstep(.39,.71,abs(i.hull.x));
+                    float stretch=-i.params.w;
+                    colourAge=age/(1+outer*stretch*(1+age));
+                    whiteGain+=.80*outer*smoothstep(1.41,2.05,stretch);
+                }
+                float hot=1-smoothstep(.008,lerp(.135,.175,prop),colourAge);
+                float spray=1-smoothstep(.018,lerp(.185,.235,prop),colourAge);
+                float surface=opacity*soft*whiteGain*(lerp(.82,3.55,prop)*hot*hot+
                                lerp(.09,.17,prop)*spray*smoothstep(.38,.93,coverage));
-                float dying=(1-smoothstep(.10,lerp(.46,.98,prop),age))*(1-.42*age);
+                float dying=(1-smoothstep(.10,lerp(.46,.98,prop),colourAge))*(1-.42*colourAge);
                 float plume=gauze*dying*lerp(.28,2.35,prop);
                 float gap=smoothstep(1.0,1.13,max(abs(i.hull.x),abs(i.hull.y)));
                 float ridge=part<.5?smoothShape*smoothShape*density*soft*gap*i.hull.z
                               *smoothstep(.035,.12,age)*(1-smoothstep(.15,.36,age)):0;
                 float slick=gauze*(part>.5?.93:.26)*(.52+.48*smoothstep(.015,.22,age))*(1-smoothstep(.25,.65,age)*(1-prop));
+                // Negative mask modes are private to unmasked Bow quads.
+                // Keep breaking crests on Ceto's original beat. Redistribute
+                // the submerged bubbles much more than the surface froth.
+                if (part<.5 && maskMode<0) {
+                    // Fixed in the water, including across floating-origin shifts.
+                    float4 curl=tex2D(Wots_WakeCurl,i.sea*float2(.089,.073));
+                    float broken=smoothstep(.32,.69,.64*curl.b+.36*curl.g);
+                    if (maskMode<-.8) {
+                        // Interstitial sample: native lace in patches, no extra
+                        // wave height or slick. Density already includes share.
+                        float flecks=smoothstep(.08,.62,coverage+.28*(coverage-smoothShape));
+                        surface*=lerp(.045,.46,broken)*flecks;
+                        ridge=0;
+                        slick=0;
+                    } else {
+                        // Original sample: keep most of the white and all of
+                        // the ridge. Thin the outer lace unevenly between peaks.
+                        float share=-maskMode;
+                        surface*=1-share*(.20+.48*(1-broken)*(1-saturate(coverage)));
+                        plume*=1-share;
+                    }
+                }
                 return float4(surface,plume,ridge,slick);
             }
             ENDCG

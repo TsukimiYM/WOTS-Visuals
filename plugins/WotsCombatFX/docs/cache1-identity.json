@@ -1,0 +1,23 @@
+{
+  "muzzle_jet_256.bc3": "776f733c7c544891a6aa721f04c2c76fa31340f2d4efed72d79bb77d4a7369e6",
+  "muzzle_jet_512.bc3": "45a7e43a0ffb0d9fd7cb0eab73734efed1fe21095d7ae0c1edcf7fb0d7ba7b9b",
+  "muzzle_large_256.nfxd": "35e8bf804a6d6284a89d0767a793afeadb9865dd9e89d68bd545efdacc505c64",
+  "muzzle_large_256.nfxv": "f06ec903c82df42e6d1ea3d08d5979714316ddc911990c415ac34e70d98ce4e1",
+  "muzzle_large_512.nfxd": "6a09f5bc7a24ab3659575cd3d476e6929a19b6a501fc9ce0f077c88dafdb9731",
+  "muzzle_large_512.nfxv": "0548b75c99808a7c617ef036fb3318884b4e54744dea18e68eb95db6747f0d60",
+  "muzzle_medium_256.nfxd": "659f3449c500bbaab8943e11f8e20c9a2c7bd886a2277d73728f5392616ea6a9",
+  "muzzle_medium_256.nfxv": "e133c79dbe273cd2e2417643352457a5aebff566d6066b19b1e10f4b941155c0",
+  "muzzle_medium_512.nfxd": "758286bd635dd14363d241e2c0e95c8b82d52a9573f54eeaf74e463342f97e8e",
+  "muzzle_medium_512.nfxv": "5ecf5c43c138c985cf70036f7a63e324fce29b6d7ea991c268641613e5a98134",
+  "muzzle_pyro_256.bc3": "f01a7b310e75d55cfb71cae7181f9e1d3a74845d0fc734c9dc2bfade0f86e996",
+  "muzzle_pyro_512.bc3": "123a1fea80c590297ec12189cd433037539df6bab864a6071291680facfb4e05",
+  "muzzle_small_256.nfxd": "bf90ee04103a3c68f5c0342a5e7ce19a0b80dbc3d8c19cf1a4ee51eb2ec60a50",
+  "muzzle_small_256.nfxv": "862c61057c5f8e29c49db47e12bc624d3985ffa515a83d1800cfd3af7ebef98c",
+  "muzzle_small_512.nfxd": "99404e34f7841956fabb27565f5c437e70b7dba8736a258deadbb8704087c367",
+  "muzzle_small_512.nfxv": "248a18d4ecfa2010d07c54dea28210ef71a1fc5edd9f8882df64fb9ce8b58bec",
+  "NavalFXMuzzle.shader": "b8aa75c02d3001424525a02a1fce6692a08330bad1f4cba29100d1dd5c9c8705",
+  "NavalFXSlice.cginc": "b12ce8c467aa851aba05ca45fb8727da79c35c6572c4068f6e84bbdcfdb77285",
+  "NavalFXVolume.shader": "591334c633037402b297fc14e4ae4e4729f79a353572df0c88bd91363ae7bf7e",
+  "MuzzleFlashRig.cs": "c1fe00793ec91c58c77b7b354d5369561f2e5ef9dc273087960a6805b7b96532",
+  "README.md": "860b7860d777f9aafe44157e75c0a922637f8e2b29801a0c01e0540eb9dcaa23"
+}

@@ -249,6 +249,13 @@ SeaSample ReadSea(float2 plane, float3 pos, float4 st, float4 fade, float2 strai
     float yarn = saturate(0.42 + 1.02 * (lace - 0.39) + 0.61 * (froth - 0.31));
     float eddy = saturate(0.5 + 0.10 * folds.b + 0.09 * chop.b + 0.48 * (yarn - 0.42));
 
+    // Feed the existing wake lace, bubbles and regional lighting directly.
+    UNITY_BRANCH if (Wots_EventCount > .5)
+    {
+        float2 residue = ReadSurfaceEvents(fp, footprint, yarn, o.crest, fragment);
+        field.rg = max(field.rg, residue);
+        field.a = max(field.a, .34 * residue.y);
+    }
     float calm = field.a;
     float4 waveNoise = float4(folds.rg, chop.a, swell.a);
     float3 fineNoise = float3(rip.rg, folds.b);

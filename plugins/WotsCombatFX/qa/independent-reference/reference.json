@@ -1,0 +1,21 @@
+{
+  "origin": "exact previous 4-3a candidate, independent path with previous shared solver disabled; existing 768x512 RGB captures, recorded before new render; in 4-3b candidate only unchanged independent scenes and Cache1 are compared to these reference images.",
+  "old_zip_Low": "94244130dbb7e0aac94b3b819068b897f5ff15313bbc72e5746bc3feb6ce1023",
+  "old_zip_HQ": "6407626cdf9907d555115484b03c1ffe144c6c90ed2d02ac30a3065014e2d5fe",
+  "hashes": {
+    "256-separate.png": "f546cdf082172a2402b2aaff33233acfc336885c5b3264395a243524f9a7ecc4",
+    "256-dense.png": "4ec3ca7e8603705f847cb183dea89bc313d1fcb89c6a54e7f1aa1c64474fb912",
+    "256-high.png": "59231981fd447a6166f3c89cd5b250f5e174305b62c0aa118f54c8f836a93796",
+    "256-split.png": "f546cdf082172a2402b2aaff33233acfc336885c5b3264395a243524f9a7ecc4",
+    "256-spray.png": "feb89b31a44b900dc1ac87dccb88f225e24a9068b3b46b5e63bc96151ba8b197",
+    "256-pair-1-060.png": "bf3e5510ebcf6359685355ab8e3ced8d7234d0a6da0ee8056e11c24cf9f45392",
+    "256-pair-1-150.png": "64ae089e64bbef41980da189142f418f3867e189ae9de87b106c788d68d61e71",
+    "512-separate.png": "bdee4700b8a007520add41ff01ba7122a0346bf9cfc332e5b6b3338f1ea07277",
+    "512-dense.png": "4d6d08bef9f885589062fec7df819b334ec31ab649dcf7d292497c5d1d263f5e",
+    "512-high.png": "332a6e4137c8ec9c048059bb4695c33d78a785aa3837aa33827b46211b8c57cb",
+    "512-split.png": "bdee4700b8a007520add41ff01ba7122a0346bf9cfc332e5b6b3338f1ea07277",
+    "512-spray.png": "c17e34f93291c865afa0892e59d1b52077d14e57ff52e7f2af2363f59e0b4e63",
+    "512-pair-1-060.png": "8cfdb94a25f7025b8687682fd9827b9921d6a71a68e2d6b8f5d8ec3e2e4f0397",
+    "512-pair-1-150.png": "e3157e17440f8c33d7df8dcca553026d4b490e193869369ec39d2e5d31d0d730"
+  }
+}

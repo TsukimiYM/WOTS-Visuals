@@ -1,0 +1,13 @@
+{
+  "source_archive_sha256": "526c06a1b696c3b2319b6738ddea0635cf95302ddb9de7e177c68b279ad69635",
+  "payload_sha256": {
+    "C2Plume.shader": "0e1d0748e4d90ab04afff648464f66ca4a8c274a55a94cd16e2598c963ab040e",
+    "navalfx_cache4_3b.bundle": "88398fa249d584ae68fda26008383f2d6b7bff094163b7c07b748ba505b4b5de",
+    "navalfx_cache4_3b.bundle.manifest": "7c0a693c28bad423c335679234bb5530475f60d86afa3d3841d8cae2261f8a7f",
+    "roll128.rgba": "499641327c0f3b85010aff33566ef0901e2ea6543b92bc0b4280e12bdbcec28a",
+    "roll80.rgba": "3214f8a7f1de7b4ad1872f2fadf38168f1bbad2cacb59961c29cb712cea9e7da"
+  },
+  "script_sha256": "3f255b3881ccb17fce5248c92256dc1efd86a7ce46e2cb0d291aa418231ccf73",
+  "source_readme_sha256": "3e57f34408d4b11330f5c3512347d04ecc847f396bf72a9465097df169022761",
+  "source_archive_readme_not_same_as_loose_current": true
+}

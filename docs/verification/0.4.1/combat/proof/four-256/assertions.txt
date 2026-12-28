@@ -1,0 +1,52 @@
+ok Actual D3D11 device
+ok exactly 5 FPS never triggers native
+ok exactly five seconds below five FPS is not enough
+ok sustained below five FPS falls back
+ok exactly 30 FPS held five seconds restores replacements
+ok cold default: hot family never opened
+ok corrupt/missing optional keeps Cache1 effective
+ok selected 1
+ok one fixed pair for same-tick instance 0
+ok one fixed pair for same-tick instance 1
+ok one fixed pair for same-tick instance 2
+ok one fixed pair for same-tick instance 3
+ok four same-tick births made four independent draws, repetition allowed
+ok no reroll on GPU draws / camera passes
+ok unchanged paired smoke 0
+ok unchanged paired smoke 1
+ok unchanged paired smoke 2
+ok unchanged paired smoke 3
+ok seeded four-way sample count 4050
+ok seeded four-way sample count 4127
+ok seeded four-way sample count 4097
+ok seeded four-way sample count 4110
+ok independent repeats 4109
+ok selected 4-3a
+ok a cold hot request never blanks a ready Cache1 birth
+ok selected 1
+ok selected 4-3a
+ok one completed hot load after rapid request/cancel/request
+ok new hot visual acquired
+ok actual optional GPU packed page allocations before retirement: 3932160
+ok selected 1
+ok switch back: new Cache1 while old hot stays bound
+ok large hot smoke still owns resources at 17.8 seconds
+ok last smoke naturally expired
+ok still retained at nested/unretired camera boundary
+ok GPU fence, hot unloading, four still fully ready
+ok retired bank and optional live grids released
+ok selected random
+ok explicit mixed family 2081/4096 hot
+ok selected 1
+ok captured actual package pair 2ccc size 0
+ok captured actual package pair 2ccc size 1
+ok captured actual package pair 2ccc size 2
+ok captured actual package pair 3c size 0
+ok captured actual package pair 3c size 1
+ok captured actual package pair 3c size 2
+ok captured actual package pair 3cc size 0
+ok captured actual package pair 3cc size 1
+ok captured actual package pair 3cc size 2
+ok captured actual package pair 3ccc size 0
+ok captured actual package pair 3ccc size 1
+ok captured actual package pair 3ccc size 2

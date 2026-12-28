@@ -1,0 +1,18 @@
+{
+  "source_lab_zip": "3d6881a3dd08b46f19da8d9dfa38e795b5bb6ac92bd1a38ec54fba8f024635c4",
+  "base_dll": "5537a3f862bb4d8a0a251dac4b39ce76639a12d0a6aa8efabac0d7f3bd3987a6",
+  "base_zip": {
+    "HQ": "2a6c6ef0e1fb4e0bc52db895442edd0f24aa3eea837229b1c1bd2e6e8b76ae75",
+    "Low": "0d43b56b6f9852f8f39bef2acad52be71ecb58b024e9c6a4b9a74fc990460025"
+  },
+  "HQ": {
+    "navalfx_hot44.bundle": "2fd6da37e773d52606de84446861dc3ded1b5e66ca9a34146e1380f11a93d597",
+    "pages.idx": "1ac3374060585552f6bc3c55bcf5d203e9f5a0395d9ccf2f6a99cb4c9ee2249f",
+    "pages.bin": "69683bc1196060e94203c13437fc71ae9b7813c9aeb2b26f83e4b34c8d5cf279"
+  },
+  "Low": {
+    "navalfx_hot44.bundle": "2fd6da37e773d52606de84446861dc3ded1b5e66ca9a34146e1380f11a93d597",
+    "pages.idx": "a48827818a916914d306be2c20ddb509f106b3f6741f08be744af8ac5aae30b7",
+    "pages.bin": "bae838c8097b71b3b35737c549fe05d07ba336214dec044d215a9c1b2a6ce438"
+  }
+}

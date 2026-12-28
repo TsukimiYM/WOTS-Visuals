@@ -1,0 +1,143 @@
+#pragma kernel Bake
+#pragma kernel BakeFile
+Texture3D<float4> _Eddy;
+SamplerState sampler_Eddy;
+RWTexture3D<float> _Out;
+float4 _Shape,_TimeC2,_Drift,_World;
+int _X,_Y,_Z;
+float4 ed(float3 q){return (_Eddy.SampleLevel(sampler_Eddy,q,0)-.5)*float4(5.79,5.79,5.79,6.2);}
+float _Burn;
+float hull(float3 q,float3 c,float3 scale){
+    float3 v=(q-c)*scale;return (1-length(v))/scale.y;
+ }
+ // Common to every sample, including the three shadow probes.
+ struct Field {
+    float3 bend,ofs;
+    float split,dissolve,roll,phase,tail,merge;
+    float3 shape0,shape1,shape2,shape3,shape4;
+ };
+ Field prepareField(float3 ofs,float phase,float tail,float merge){
+    Field s;
+    s.ofs=ofs;s.phase=phase;s.tail=tail;s.merge=merge;
+    float split=smoothstep(.118,.88,tail);
+    s.split=split;s.dissolve=smoothstep(.12,.77,_TimeC2.y);
+    s.bend=float3(.18*sin(32*_Shape.w),.17,.068);
+    s.roll=1-exp(-2.6*tail);
+    s.shape0=float3(1.26+.08*split,1.27+.05*split,3.42+.37*split);
+    s.shape1=float3(1.57+.12*split,1.49+.31*split,4.04+.51*split);
+    s.shape2=float3(2.18+1.16*split,2.22+1.58*split,5.72-.7*split);
+    s.shape3=float3(1.98+.68*split,1.81+.77*split,4.64+1.24*split);
+    s.shape4=float3(2.29+.55*split,2.39+.61*split,5.91+1.1*split);
+    return s;
+ }
+ // Conservative support after the first octave. For the other three
+ // displacements, xyz are in [-2.895,2.895]. Form the component-wise
+ // closest point in their uncertainty box, not an approximate density.
+ bool outside(float3 q,float3 center,float3 e,float3 scale,float pad){
+    float3 v=max(abs(q-center)-e,0)*scale;
+    float limit=1+scale.y*pad;
+    return dot(v,v)>limit*limit;
+ }
+ bool emptyAt(float3 p,float3 trail,float4 a,Field s){
+    // Bound argument roundoff for all 4096 authored seed values. Keep
+    // the complete sampler under extreme external wind or coordinate input.
+    if(any(abs(p)>16))return false;
+    float amount=.66+.34*s.merge+.45*s.tail;
+    float3 q=p+.075*a.xyz*float3(1,1,.31)*amount;
+    q.z-=s.tail*(.068*q.y-.035*q.x);
+    q.x-=.108*sin(_Shape.w*57+q.z*6)*s.merge;
+    // .035*2.895 = .101325, Z also includes shear (<=.103).
+    // The last sinusoid is .648-Lipschitz in Z. Include seed rounding.
+    float3 e=float3(.137,.103,.043)*amount+float3(.004,.001,.001);
+    // For h<=-.34 the folds weight is .16. The three remaining
+    // octaves add <=.133*3.1 and fray <=.0175*2.895. Include max
+    // positive entrainment and the exact dissolution subtraction.
+    float upper=.16*max(0,.148*a.w+.465)+s.tail*(.088*a.z+.163)+.037*s.dissolve;
+    // The hot shell survives outside the density support. Below -.82
+    // its glow is <.000625. The two barrel offsets are bounded by
+    // .019*1.55*2.895 and .024*2.895 even before the other octaves.
+    // Cold body starts no lower than -.207, veil no lower than -.19.
+    float pad=max(.342,(_Burn<1.02?.82:.212)+upper);
+    if(_Burn<.38){
+        float width=.068+.22*saturate(trail.z*1.38);
+        float2 r=max(abs(float2(abs(trail.x)-_Shape.z,trail.y))-float2(.086,.070),0);
+        if(dot(r,r)<12.25*width*width)return false; // jet*30 < .000145 otherwise
+    }
+    float split=s.split;
+    return outside(q,float3(.04,.085,.720+.081*split),e,s.shape0.xyz,pad)
+        && outside(q,float3(-.25,-.079,.455-.116*split),e,s.shape1.xyz,pad)
+        && outside(q,float3(.19,-.055,.253),e,s.shape2.xyz,pad)
+        && outside(q,float3(.49,.19,.574+.105*split),e,s.shape3.xyz,pad)
+        && outside(q,float3(-.29,.43,.594+.074*split),e,s.shape4.xyz,pad);
+ }
+ float3 materialUV(inout float3 p,Field s){
+    // Bend and roll the front in the same material coordinates used by heat and extinction.
+    float split=s.split,dissolve=s.dissolve,tail=s.tail,merge=s.merge,phase=s.phase;
+    float3 trail=p;
+    float head=smoothstep(.34,.78,p.z);
+    float differential=(head-.5)*split;
+    p-=s.bend*differential;
+    p-=_Drift*(trail.y+.55*differential)*float3(1,1,.32);
+    float3 r=float3(p.xy,(p.z-.727)*3.12);
+    float rho=length(r.xy);
+    float spin=s.roll*exp(-3.7*((rho-.55)*(rho-.55)+r.z*r.z));
+    p.xy+=r.xy*spin*r.z*.48;
+    p.z-=.115*spin*(rho-.43);
+    // Keep the fine eddies from stretching across the gap between lobes.
+    float3 u=lerp(p,trail,.68*split)*float3(.24,.24,.77)+s.ofs;
+    u.z+=.024*tail*dot(p.xy,p.xy);
+    u.y+=.017*tail*sin(6.5*trail.z+phase);
+    return u;
+ }
+ float finishSkin(float3 trail,float3 p,Field s,float3 u,float4 a,out float4 heat){
+    float split=s.split,dissolve=s.dissolve,tail=s.tail,merge=s.merge,phase=s.phase;
+    float3 g=u+.011*a.xyz;
+    float4 b=ed(g.yzx*2.37+float3(.024*phase,0,.13));
+    float4 c=ed(g.zxy*5.93+.024*b.yxz);
+    float4 f=ed(g*15.3+.029*c.xyz);
+    float3 q=p+(.075*a.xyz+.023*b.xyz+.009*c.xyz+.003*f.xyz)*float3(1,1,.31)*(.66+.34*merge+.45*tail);
+    q.z-=tail*(.068*q.y-.035*q.x);
+    q.x-=.108*sin(_Shape.w*57+q.z*6)*merge;
+    float h=hull(q,float3(.04,.085,.720+.081*split),s.shape0);
+    h=max(h,hull(q,float3(-.25,-.079,.455-.116*split),s.shape1));
+    h=max(h,hull(q,float3(.19,-.055,.253),s.shape2));
+    h=max(h,hull(q,float3(.49,.19,.574+.105*split),s.shape3));
+    h=max(h,hull(q,float3(-.29,.43,.594+.074*split),s.shape4));
+    float folds=.148*a.w+.078*b.w+.037*c.w+.018*f.w;
+    float fray=.0085*f.z+.009*c.x-.006*abs(f.x);
+    // Limit disconnected islands beyond the large rolling front.
+    folds=(folds+fray)*(1-.84*smoothstep(.117,.34,-h));
+    heat=float4(.258*a.x+.165*b.z+.166*c.y+.118*f.z,
+                a.w*.59+b.w*.78+c.w*.5+f.w*.32,a.y,.52*b.x+.57*c.z+.46*f.y);
+    // The throat is stretched and mixed away sooner than the leading cap.
+    float neck=exp(-49*(trail.z-.499)*(trail.z-.499));
+    float entrain=.088*tail*a.z+.056*tail*b.y+.07*dissolve*c.x;
+    return h+folds*(.55+.45*merge)+entrain-.205*split*neck-.167*dissolve;
+ }
+ float shadowProbe(float3 p,Field s){
+    float3 trail=p;
+    float3 u=materialUV(p,s);
+    float4 unused;
+    return finishSkin(trail,p,s,u,ed(u),unused);
+ }
+
+[numthreads(4,4,4)]
+void Bake(uint3 id:SV_DispatchThreadID){
+ if(id.x>=(uint)_X||id.y>=(uint)_Y||id.z>=(uint)_Z)return;
+ float3 u=(float3(id)+.5)/float3(_X,_Y,_Z);
+ float3 p=u*float3(4.2,4.2,2.55)+float3(-2.1,-2.1,-.68);
+ float t=_TimeC2.x,seed=_Shape.w,phase=log(1+3*t);
+ Field field=prepareField(float3(seed,.47*seed-.040*phase,seed*1.79-.042*phase),phase,_TimeC2.w,smoothstep(0,.13,t));
+ _Out[id]=shadowProbe(p,field);
+}
+
+RWStructuredBuffer<float> _Flat;
+[numthreads(4,4,4)]
+void BakeFile(uint3 id:SV_DispatchThreadID){
+ if(id.x>=(uint)_X||id.y>=(uint)_Y||id.z>=(uint)_Z)return;
+ float3 u=(float3(id)+.5)/float3(_X,_Y,_Z);
+ float3 p=u*float3(4.2,4.2,2.55)+float3(-2.1,-2.1,-.68);
+ float t=_TimeC2.x,seed=_Shape.w,phase=log(1+3*t);
+ Field field=prepareField(float3(seed,.47*seed-.040*phase,seed*1.79-.042*phase),phase,_TimeC2.w,smoothstep(0,.13,t));
+ _Flat[id.x+_X*(id.y+_Y*id.z)]=shadowProbe(p,field);
+}

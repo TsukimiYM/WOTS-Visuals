@@ -9,7 +9,7 @@ namespace WotsOcean
     // Zero per-frame GC allocations, single Graphics.DrawMesh call when active, zero draw calls idle.
     internal static class BlastMist
     {
-        internal const int MaxPuffs = 192;
+        internal const int PuffsPerMesh = 192;
 
         struct Puff
         {
@@ -21,14 +21,14 @@ namespace WotsOcean
             public float PeakAlpha, Seed, Scroll;
         }
 
-        static readonly Puff[] Puffs = new Puff[MaxPuffs];
-        static readonly Vector3[] Verts = new Vector3[MaxPuffs * 4];
-        static readonly List<Vector4> Uvs = new List<Vector4>(MaxPuffs * 4);
-        static readonly Color[] Colors = new Color[MaxPuffs * 4];
-        static readonly int[] Tris = new int[MaxPuffs * 6];
+        static Puff[] Puffs = new Puff[PuffsPerMesh];
+        static readonly Vector3[] Verts = new Vector3[PuffsPerMesh * 4];
+        static readonly List<Vector4> Uvs = new List<Vector4>(PuffsPerMesh * 4);
+        static readonly Color[] Colors = new Color[PuffsPerMesh * 4];
+        static readonly int[] Tris = new int[PuffsPerMesh * 6];
         static bool trisBuilt;
 
-        static Mesh mesh;
+        static readonly List<Mesh> meshes=new List<Mesh>();
         static Material material;
         static Shader cachedShader;
         static Texture2D cachedCurl;
@@ -118,27 +118,22 @@ namespace WotsOcean
 
         static int AllocateSlot()
         {
-            int oldest = -1;
-            float oldestFrac = -1f;
-            for (int i = 0; i < MaxPuffs; i++)
-            {
-                if (!Puffs[i].Active) return i;
-                float f = Puffs[i].Age / Mathf.Max(0.2f, Puffs[i].Life);
-                if (f > oldestFrac) { oldestFrac = f; oldest = i; }
-            }
-            return oldest;
+            int i=0;
+            while(i<Puffs.Length&&Puffs[i].Active)i++;
+            Expand.Ensure(ref Puffs,checked(i+1));
+            return i;
         }
 
         internal static void Clear()
         {
             activePuffs = 0;
-            for (int i = 0; i < MaxPuffs; i++) Puffs[i].Active = false;
+            for (int i = 0; i < Puffs.Length; i++) Puffs[i].Active = false;
         }
 
         internal static void Release()
         {
             Clear();
-            if (mesh) { try { UnityEngine.Object.Destroy(mesh); } catch { } mesh = null; }
+            foreach(var m in meshes)if(m){try{UnityEngine.Object.Destroy(m);}catch{}}meshes.Clear();
             if (material) { try { UnityEngine.Object.Destroy(material); } catch { } material = null; }
             cachedShader = null;
             cachedCurl = null;
@@ -151,7 +146,7 @@ namespace WotsOcean
             float drag = dt > 0f ? Mathf.Exp(-2.35f * dt) : 1f;
             float windMag = windVelScene.magnitude;
 
-            for (int i = 0; i < MaxPuffs; i++)
+            for (int i = 0; i < Puffs.Length; i++)
             {
                 if (!Puffs[i].Active) continue;
                 Puffs[i].Age += dt;
@@ -181,22 +176,14 @@ namespace WotsOcean
             if (!trisBuilt)
             {
                 Uvs.Clear();
-                for (int i = 0; i < MaxPuffs * 4; i++) Uvs.Add(Vector4.zero);
-                for (int i = 0; i < MaxPuffs; i++)
+                for (int i = 0; i < PuffsPerMesh * 4; i++) Uvs.Add(Vector4.zero);
+                for (int i = 0; i < PuffsPerMesh; i++)
                 {
                     int v = i * 4, t = i * 6;
                     Tris[t + 0] = v + 0; Tris[t + 1] = v + 1; Tris[t + 2] = v + 2;
                     Tris[t + 3] = v + 0; Tris[t + 4] = v + 2; Tris[t + 5] = v + 3;
                 }
                 trisBuilt = true;
-            }
-            if (!mesh)
-            {
-                mesh = new Mesh { name = "WotsBlastMist", hideFlags = HideFlags.HideAndDontSave };
-                mesh.MarkDynamic();
-                mesh.vertices = Verts;
-                mesh.triangles = Tris;
-                mesh.bounds = new Bounds(Vector3.zero, Vector3.one * 20000f);
             }
             if (!material || cachedShader != mistShader || cachedCurl != curlTex)
             {
@@ -251,8 +238,8 @@ namespace WotsOcean
             float camPitch = Mathf.Clamp01((camPos.y - oceanY - 4f) / 36f);
             Vector3 upAxis = Vector3.Lerp(Vector3.up, camUp, 0.25f + 0.65f * camPitch).normalized;
 
-            int written = 0;
-            for (int i = 0; i < MaxPuffs; i++)
+            int written = 0,batch=0;
+            for (int i = 0; i < Puffs.Length; i++)
             {
                 if (!Puffs[i].Active) continue;
                 float uAge = Mathf.Clamp01(Puffs[i].Age / Mathf.Max(0.1f, Puffs[i].Life));
@@ -286,11 +273,22 @@ namespace WotsOcean
                 Color meta = new Color(alphaScaled, Puffs[i].Scroll, 0f, 1f);
                 Colors[v + 0] = meta; Colors[v + 1] = meta; Colors[v + 2] = meta; Colors[v + 3] = meta;
                 written++;
+                if(written==PuffsPerMesh){Submit(batch++,written,camPos,cam);written=0;}
             }
+            if(written>0)Submit(batch,written,camPos,cam);
+        }
+
+        static void Submit(int batch,int written,Vector3 camPos,Camera cam)
+        {
+            if(batch==meshes.Count){
+                var m=new Mesh{name="WotsBlastMist",hideFlags=HideFlags.HideAndDontSave};
+                m.MarkDynamic();m.vertices=Verts;m.triangles=Tris;meshes.Add(m);
+            }
+            var mesh=meshes[batch];
 
             // Collapse unused trailing quads to zero area.
             Vector3 zero = camPos;
-            for (int i = written; i < MaxPuffs; i++)
+            for (int i = written; i < PuffsPerMesh; i++)
             {
                 int v = i * 4;
                 Verts[v + 0] = zero; Verts[v + 1] = zero; Verts[v + 2] = zero; Verts[v + 3] = zero;

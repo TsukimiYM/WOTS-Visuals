@@ -1,0 +1,2 @@
+CombatFX optional panel PASS: absent/old/not ready, three modes, rejection, exception, layout, recovery, unload.
+Panel and memory config stubs: A/B/C presets, independent debug toggles, gun blast toggles, auto region, save/reload PASS.

@@ -1,0 +1,4 @@
+using System;using System.IO;using UnityEditor;using UnityEngine;using P=NavalFX.Cache4_3c.C2Plume;
+public static class Bake44{public static void Run(){var root=Environment.GetEnvironmentVariable("FX44_ROOT");var outp=Environment.GetEnvironmentVariable("FX44_BAKE");var from=Path.Combine(root,"assets/cache4_3c");var bundle=AssetBundle.LoadFromFile(Path.Combine(from,"navalfx_cache4_3c.bundle"));var shader=bundle.LoadAsset<Shader>("assets/editor/c2plume.shader");var cs=AssetDatabase.LoadAssetAtPath<ComputeShader>("Assets/ShadowLayer.compute");
+foreach(var tier in new[]{"HQ","Low"}){var field=P.LoadField(from,tier=="Low");try{OfflineLayer.Bake(Path.Combine(outp,"bake64"),tier,cs,field,shader,Vector3.zero,Quaternion.Euler(0,78,0)*Quaternion.Euler(-16,0,0));}finally{UnityEngine.Object.DestroyImmediate(field);}}
+bundle.Unload(true);Debug.Log("[Bake44] PASS");}}

@@ -1,0 +1,45 @@
+PASS: native age, alpha and stamp intact, outer V weight at -4 kn
+PASS: native age, alpha and stamp intact, outer V weight at 0 kn
+PASS: native age, alpha and stamp intact, outer V weight at 1 kn
+PASS: native age, alpha and stamp intact, outer V weight at 5 kn
+PASS: native age, alpha and stamp intact, outer V weight at 10 kn
+PASS: native age, alpha and stamp intact, outer V weight at 15 kn
+PASS: native age, alpha and stamp intact, outer V weight at 20 kn
+PASS: native age, alpha and stamp intact, outer V weight at 21 kn
+PASS: native age, alpha and stamp intact, outer V weight at 27 kn
+PASS: native age, alpha and stamp intact, outer V weight at 35 kn
+PASS: mask alpha never carries a white fade
+PASS: three native Bow nodes, two spans in original texture batch 0
+PASS: crest retains native alpha, gap is tagged without a new ridge 0
+PASS: shared plume conserves alpha without writing Ceto 0
+PASS: original UVs, speed response and interpolated age and corners 0
+PASS: frozen Bow redraw is independent of frame count 0
+PASS: no retained Bow share across missing sample
+PASS: masked Bow stamp interrupts both spans
+PASS: different texture interrupts both spans
+PASS: first frame of new Bow crest takes no weight
+PASS: retiring crest returns all weight before recycling
+PASS: no Bow bridge across jumps or reverse travel
+PASS: three native Bow nodes, two spans in original texture batch -0.12
+PASS: crest retains native alpha, gap is tagged without a new ridge -0.12
+PASS: shared plume conserves alpha without writing Ceto -0.12
+PASS: original UVs, speed response and interpolated age and corners -0.12
+PASS: frozen Bow redraw is independent of frame count -0.12
+PASS: no retained Bow share across missing sample
+PASS: masked Bow stamp interrupts both spans
+PASS: different texture interrupts both spans
+PASS: first frame of new Bow crest takes no weight
+PASS: retiring crest returns all weight before recycling
+PASS: no Bow bridge across jumps or reverse travel
+PASS: three native Bow nodes, two spans in original texture batch 0.12
+PASS: crest retains native alpha, gap is tagged without a new ridge 0.12
+PASS: shared plume conserves alpha without writing Ceto 0.12
+PASS: original UVs, speed response and interpolated age and corners 0.12
+PASS: frozen Bow redraw is independent of frame count 0.12
+PASS: no retained Bow share across missing sample
+PASS: masked Bow stamp interrupts both spans
+PASS: different texture interrupts both spans
+PASS: first frame of new Bow crest takes no weight
+PASS: retiring crest returns all weight before recycling
+PASS: no Bow bridge across jumps or reverse travel
+44 outer V checks passed

@@ -101,13 +101,18 @@ static class GunBlastHarness
         GunBlast.Tick(ocean, mat, mistShader, curl, cam, true, true, true, false, false, 0f, Vector3.up, Color.clear);
         Check(GunBlast.ActiveCount == 0 && BlastMist.ActivePuffs == 0, "time rewind wipes stale blasts and mist");
 
-        // 6. Priority eviction cap at 16 blast slots.
+        // 6. Active visual events beyond the original 16-entry reservation.
         ocean.OceanTime.Now = 20f;
         for (int k = 0; k < 22; k++)
             GunBlast.RecordBlastInternal(20f + k * 0.01f, 100f + k * 25f, 0f, 1.4f, 1f, 0f, 7f, 406, 0f, 0f, 0f, 1f, 0f, 0f, null, null, k, new Vector2(100f, 0f), Vector2.right, false);
         ocean.OceanTime.Now = 20.3f;
         GunBlast.Tick(ocean, mat, mistShader, curl, cam, true, false, true, false, false, 0f, Vector3.up, Color.clear);
-        Check(GunBlast.ActiveCount == GunBlast.MaxBlasts, "ring buffer capped cleanly at 16 active blasts");
+        Check(GunBlast.ActiveCount == 22, "all 22 active blasts retained above original capacity");
+        // Dense synthetic puffs use multiple bounded meshes, never eviction.
+        int meshStart=Graphics.MeshDraws;
+        for(int k=0;k<48;k++)BlastMist.EmitForBlast(k,0,1,0,3,3,1f,Vector2.zero,0,0,0,1,0,0,false);
+        BlastMist.StepAndDraw(0f,ocean,mistShader,curl,cam,Vector2.zero,false,false,0f,Vector3.up,Color.clear);
+        Check(BlastMist.ActivePuffs>BlastMist.PuffsPerMesh&&Graphics.MeshDraws-meshStart>1,"dense mist retains all active puffs in multiple 16-bit meshes");
 
         int beforePatches = Harmony.Patches;
         GunBlast.Uninstall();
@@ -142,18 +147,18 @@ static class GunBlastHarness
 
         // Priority eviction: flood 40 micro AA hits after 4 BB hits -> BB hits survive eviction!
         ocean.OceanTime.Now = 30f;
-        WaterImpact.Tick(ocean, true);
+        WaterImpact.Tick(ocean, mat, true);
         int bbSlot = WaterImpact.RecordImpactInternal(30f, 200f, 50f, 1f, 0f, 0.4f, AmmoType.Shell, ShellType.HE, 300f, 1f, "splashLarge", 0f, false, new Vector2(200f, 50f));
         for (int k = 0; k < 40; k++)
             WaterImpact.RecordImpactInternal(30.05f + k * 0.005f, 205f + k * 2f, 50f, 1f, 0f, 0.2f, AmmoType.Air_Gun, ShellType.AAA, 5f, 0.1f, "splashMicro", 0f, false, new Vector2(200f, 50f));
-        ocean.OceanTime.Now = 30.20f;
-        WaterImpact.Tick(ocean, true);
-        Check(bbSlot >= 0 && WaterImpact.ActiveCount == WaterImpact.MaxImpacts && Shader.GlobalFloats["Wots_ImpactCount"] == 32f,
-              "impact ring buffer caps cleanly at 32 slots under AA saturation");
+        ocean.OceanTime.Now = 30.30f;
+        WaterImpact.Tick(ocean, mat, true);
+        Check(bbSlot >= 0 && WaterImpact.ActiveCount == 41 && mat.GetFloat("Wots_ImpactCount") == WaterImpact.ActiveCount,
+              "all active impacts retained above original capacity");
         // Verify BB large radius survived among the 32 packed GPU entries!
         bool foundBB = false;
-        var packedPos = Shader.GlobalArrays["Wots_ImpactPos"];
-        for (int k = 0; k < WaterImpact.MaxImpacts; k++)
+        var packedPos = mat.GetVectorArray("Wots_ImpactPos");
+        for (int k = 0; k < WaterImpact.ActiveCount; k++)
             if (packedPos[k].z > 1.5f) { foundBB = true; break; }
         Check(foundBB, "heavy battleship impact survives AA machine-gun priority eviction");
 
@@ -171,7 +176,7 @@ static class GunBlastHarness
 
         // Rewind & disable clear everything cleanly.
         ocean.OceanTime.Now = 12f; // rewind
-        WaterImpact.Tick(ocean, true);
+        WaterImpact.Tick(ocean, mat, true);
         Check(WaterImpact.ActiveCount == 0 && !WaterImpact.SuppressNativeSplashOverlays,
               "time rewind wipes stale water impacts and tracked splash emitters");
 

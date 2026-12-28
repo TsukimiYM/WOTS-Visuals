@@ -1,0 +1,13 @@
+{
+  "path_relative_to_licensed_game_install": "WarOnTheSea_Data\\StreamingAssets\\default\\unit\\sea\\kongo",
+  "files": {
+    "kongo": "3f66db3795bf72a08b8f12d1a86fff2bbcc60a7dff2f0f4c585be5cf49510cb7",
+    "kongo_acc_gray": "14dd764d1acabedbb7de6af7876d18140713152adc3275a162cbd514e93a169f",
+    "kongo_tex_gray": "93a0b68ac7060c16508db6baa018dcc129355c0e6e3577d6c5da1cdd6efb9cfe"
+  },
+  "all_sha256_equal_to_old_fixture": [
+    "ordinary Two Oceans 1.09A",
+    "Full SPE V1.09",
+    "Steam public 1.09a"
+  ]
+}

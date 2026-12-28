@@ -1,0 +1,5 @@
+[CmdletBinding()]param([string]$Unity='E:\Unity566\Editor\Unity.exe')
+$ErrorActionPreference='Stop';$r=$PSScriptRoot;$out=Join-Path $r 'qa/hot-shader.log';$p=Start-Process -FilePath $Unity -WindowStyle Hidden -Wait -PassThru -ArgumentList @('-batchmode','-quit','-nographics','-force-d3d11','-projectPath',('"'+$r+'\ShaderBuilder"'),'-executeMethod','BuildHot44.Run','-logFile',('"'+$out+'"'))
+if($p.ExitCode -or !(Select-String -LiteralPath $out -SimpleMatch '[Hot44] bundle built') -or (Select-String -LiteralPath $out -Pattern 'Shader error|Compute shader .*error|error CS')){throw 'optional shader bundle build failed'}
+$to=Join-Path $r 'assets/hot44/navalfx_hot44.bundle';Copy-Item -LiteralPath (Join-Path $r 'obj/HotShader/navalfx_hot44.bundle') -Destination $to -Force
+$hash=(Get-FileHash -LiteralPath $to).Hash;$code=Join-Path $r 'src/Hot44.cs';$s=[IO.File]::ReadAllText($code);$s=[regex]::Replace($s,'const string BundleHash="[A-F0-9]{64}";',('const string BundleHash="'+$hash+'";'));[IO.File]::WriteAllText($code,$s);$hash

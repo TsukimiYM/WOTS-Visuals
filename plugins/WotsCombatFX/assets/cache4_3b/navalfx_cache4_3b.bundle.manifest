@@ -1,0 +1,16 @@
+ManifestFileVersion: 0
+CRC: 3677020518
+Hashes:
+  AssetFileHash:
+    serializedVersion: 2
+    Hash: 134c488407fd69107afbdac62e324965
+  TypeTreeHash:
+    serializedVersion: 2
+    Hash: cc7b69794a2bdada249e557ebbfded10
+HashAppended: 0
+ClassTypes:
+- Class: 48
+  Script: {instanceID: 0}
+Assets:
+- Assets/Editor/C2Plume.shader
+Dependencies: []

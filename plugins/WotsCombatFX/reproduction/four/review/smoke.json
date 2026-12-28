@@ -1,0 +1,74 @@
+{
+  "3c/large": {
+    "keys": 36,
+    "changed": 28,
+    "seconds": 12.0,
+    "dim": 44,
+    "original2c": "c8da7943cb053ef5195ea937208a74f359bc31839d5c18dc04ba7e9fa4a27685",
+    "sha256": "928c453469754082fe54d1ace934aaf638c8a5ef47778fbcf182e61258de955f"
+  },
+  "3cc/large": {
+    "keys": 36,
+    "changed": 28,
+    "seconds": 12.0,
+    "dim": 44,
+    "original2c": "c8da7943cb053ef5195ea937208a74f359bc31839d5c18dc04ba7e9fa4a27685",
+    "sha256": "50c3ccaf00c1631227a61eebe9b8961b9a521b64023fb9aabf7eda32c381c50b"
+  },
+  "3ccc/large": {
+    "keys": 36,
+    "changed": 28,
+    "seconds": 12.0,
+    "dim": 44,
+    "original2c": "c8da7943cb053ef5195ea937208a74f359bc31839d5c18dc04ba7e9fa4a27685",
+    "sha256": "6cd994d47c79da0271f2f36d955004697ec663d6d9e3967e650ae22412f1c968"
+  },
+  "3c/medium": {
+    "keys": 32,
+    "changed": 25,
+    "seconds": 7.2,
+    "dim": 38,
+    "original2c": "a726ca1c13dd70e689c440bb20e8e922c3f232bf278b901e85fc6ac5957f60bd",
+    "sha256": "dcc32446fc13ec9bcc8e928f4da57e0dc6ad55ca446ebca887a2d3e7d5cbe3a1"
+  },
+  "3cc/medium": {
+    "keys": 32,
+    "changed": 25,
+    "seconds": 7.2,
+    "dim": 38,
+    "original2c": "a726ca1c13dd70e689c440bb20e8e922c3f232bf278b901e85fc6ac5957f60bd",
+    "sha256": "9252f47038d3c4907063ef6bcef0720537a62ea454da8c2e9fd5480ae435a884"
+  },
+  "3ccc/medium": {
+    "keys": 32,
+    "changed": 25,
+    "seconds": 7.2,
+    "dim": 38,
+    "original2c": "a726ca1c13dd70e689c440bb20e8e922c3f232bf278b901e85fc6ac5957f60bd",
+    "sha256": "da138199978170b59ba350ca5fb8619f2843810106305474c8bd0a8d80565b4a"
+  },
+  "3c/small": {
+    "keys": 28,
+    "changed": 22,
+    "seconds": 5.15,
+    "dim": 32,
+    "original2c": "a88163451324e3205888628016d05fc9778e5b530905b172a094bc98ddd136d9",
+    "sha256": "af648fe69b934f549cccba940a39c89a5a5fc51970d8c8af615d735fb1650947"
+  },
+  "3cc/small": {
+    "keys": 28,
+    "changed": 22,
+    "seconds": 5.15,
+    "dim": 32,
+    "original2c": "a88163451324e3205888628016d05fc9778e5b530905b172a094bc98ddd136d9",
+    "sha256": "4a23b9d72b1dcb54d8b291814e9ef04d3fa8d33c145768097d92d90861942f20"
+  },
+  "3ccc/small": {
+    "keys": 28,
+    "changed": 22,
+    "seconds": 5.15,
+    "dim": 32,
+    "original2c": "a88163451324e3205888628016d05fc9778e5b530905b172a094bc98ddd136d9",
+    "sha256": "dfd16c9515e4b03a0674f41f48af33050c83a0a5bbf1ce483856966c6c1055dc"
+  }
+}

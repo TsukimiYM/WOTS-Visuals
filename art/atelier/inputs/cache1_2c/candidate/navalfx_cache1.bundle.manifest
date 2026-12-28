@@ -1,0 +1,21 @@
+ManifestFileVersion: 0
+CRC: 2905865683
+Hashes:
+  AssetFileHash:
+    serializedVersion: 2
+    Hash: 13eaf634b0ae5c459492aefd8a80cc71
+  TypeTreeHash:
+    serializedVersion: 2
+    Hash: 2305ef9f865510cff1f698b18c8e5e10
+HashAppended: 0
+ClassTypes:
+- Class: 48
+  Script: {instanceID: 0}
+- Class: 117
+  Script: {instanceID: 0}
+Assets:
+- Assets/Editor/NavalFXMuzzle.shader
+- Assets/Editor/cachelobes.asset
+- Assets/Editor/cacheaxial.asset
+- Assets/Editor/NavalFXVolume.shader
+Dependencies: []

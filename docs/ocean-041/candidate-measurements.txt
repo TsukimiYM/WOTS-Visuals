@@ -1,0 +1,19 @@
+25 before pause mean absolute RGB change /255 0.0003 p99 0.0
+side -1 row p95, min/mean/max [ 33.  115.9 162.8] CV 0.298 rows below 65 65 ROI mean 52.67
+side 1 row p95, min/mean/max [ 34. 123. 178.] CV 0.303 rows below 65 62 ROI mean 54.47
+25 continuous pause mean absolute RGB change /255 0.0007 p99 0.0
+side -1 row p95, min/mean/max [ 76.  109.7 146.2] CV 0.119 rows below 65 0 ROI mean 56.06
+side 1 row p95, min/mean/max [ 77.2 115.2 162. ] CV 0.136 rows below 65 0 ROI mean 58.36
+25 after pause mean absolute RGB change /255 0.0004 p99 0.0
+side -1 row p95, min/mean/max [ 54.2 115.4 155. ] CV 0.227 rows below 65 53 ROI mean 54.09
+side 1 row p95, min/mean/max [ 54.2 122.  177. ] CV 0.234 rows below 65 36 ROI mean 56.45
+PASS 25 kn matching CSV, camera, speed, heading, turn, clock, modes [60.95995, 115.8411, 117.8412]
+15 before pause mean absolute RGB change /255 0.0001 p99 0.0
+15 continuous pause mean absolute RGB change /255 0.0002 p99 0.0
+15 after pause mean absolute RGB change /255 0.0002 p99 0.0
+PASS 15 kn matching CSV, camera, speed, heading, turn, clock, modes [60.95995, 115.8411, 117.8412]
+5 before pause mean absolute RGB change /255 0.0003 p99 0.0
+5 continuous pause mean absolute RGB change /255 0.0002 p99 0.0
+5 after pause mean absolute RGB change /255 0.0003 p99 0.0
+PASS 5 kn matching CSV, camera, speed, heading, turn, clock, modes [60.95995, 115.8411, 117.8412]
+PASS 25 kn motion: 250 consecutive composited frames at 25 fps, fixed 0.04 s clock step

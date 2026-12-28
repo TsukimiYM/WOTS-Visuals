@@ -70,9 +70,8 @@ internal static partial class SalvoCheck {
             Call(v,"Pre",other,false,true,now);Ok(Native(all),"nested horizon pass preserves native in its own culling domain");
             Call(v,"Post",other);Ok(!Native(all),"outer view restored after nested horizon");Call(v,"Post",eye);Ok(Native(all),"post-render releases all flags");
             for(int q=0;q<70;q++)Spawn(Source(all,new Vector3((q%9-4)*11,-.4f,(q%7-3)*12)),2.8f);
-            now=3.3f;eye.Render();Ok(Count(v,"PeakTracked")==96&&Count(v,"BudgetFallback")==10,"106-event overload: tracked bound 96; 10 native overflow");
-            Ok(Count(v,"PeakDrawn")<=48&&Count(v,"PeakDrawn")>=36&&Count64(v,"PeakFill")<=(long)rt.width*rt.height*3L&&Native(all),
-              "hard limits hold: peak draw="+Count(v,"PeakDrawn")+" cropped fill="+Count64(v,"PeakFill")+"; overflow left native");
+            now=3.3f;eye.Render();Ok(Count(v,"PeakTracked")==106&&Count(v,"BudgetFallback")==0,"106-event overload: every event tracked");
+            Ok(Count(v,"PeakDrawn")>48&&Native(all),"per-view submissions exceed the former cap: "+Count(v,"PeakDrawn"));
             foreach(var g in all)Call(v,"NativeReturn",g,g);Call(v,"Tick",20f);Ok(Count(v,"Live")==0&&Native(all),"all 106 return/expire; no leaked suppression or retained active event");
             // Close-up 3D explosionLarge + 12-shell battleship salvo + FloatingOrigin shift under Ceto nesting!
             var blasts=new List<GameObject>();

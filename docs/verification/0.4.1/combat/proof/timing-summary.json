@@ -1,0 +1,50 @@
+{
+  "512": {
+    "gpu_median_ms": {
+      "after-retire-empty": 0.024,
+      "draining-hot-plus-new-four": 6.719,
+      "four-default-overlap": 4.438,
+      "hot-steady-single": 4.732
+    },
+    "player_four_delta_MiB": 799.723,
+    "player_hot_delta_MiB": 8.438,
+    "editor_hot_upload_delta_MiB": 8.0,
+    "editor_max_cpu_hot_publish_ms": 13.5801,
+    "editor_max_cpu_retire_ms": 1.8943,
+    "standalone_player": [
+      "Play-mode D3D11 sweep",
+      "NavalFX, Version=0.4.1.0, Culture=neutral, PublicKeyToken=null | NVIDIA GeForce RTX 4060 Laptop GPU | Direct3D11 | 5.6.6f2",
+      "tick 206 phase 0 four_stage 5 bundle_progress -1 texture_progress -1",
+      "ALL FOUR READY normally without joining native requests, frame 269, seconds 3.205",
+      "hot ready after explicit selection at frame 277",
+      "PASS real player natural async four-way load, switch and retire; production API/no forced asset requests; max main update work 20.507 ms"
+    ],
+    "existing_regression": [
+      "[NavalFX] PASS 460 checks"
+    ]
+  },
+  "256": {
+    "gpu_median_ms": {
+      "after-retire-empty": 0.027,
+      "draining-hot-plus-new-four": 3.954,
+      "four-default-overlap": 6.458,
+      "hot-steady-single": 1.882
+    },
+    "player_four_delta_MiB": 799.723,
+    "player_hot_delta_MiB": 2.438,
+    "editor_hot_upload_delta_MiB": 2.0,
+    "editor_max_cpu_hot_publish_ms": 8.603,
+    "editor_max_cpu_retire_ms": 1.8625,
+    "standalone_player": [
+      "Play-mode D3D11 sweep",
+      "NavalFX, Version=0.4.1.0, Culture=neutral, PublicKeyToken=null | NVIDIA GeForce RTX 4060 Laptop GPU | Direct3D11 | 5.6.6f2",
+      "tick 204 phase 0 four_stage 5 bundle_progress -1 texture_progress -1",
+      "ALL FOUR READY normally without joining native requests, frame 270, seconds 3.237",
+      "hot ready after explicit selection at frame 274",
+      "PASS real player natural async four-way load, switch and retire; production API/no forced asset requests; max main update work 19.377 ms"
+    ],
+    "existing_regression": [
+      "[NavalFX] PASS 460 checks"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "assets/hot44/HQ/pages.bin": {
+    "sha256": "69683bc1196060e94203c13437fc71ae9b7813c9aeb2b26f83e4b34c8d5cf279",
+    "parts": [
+      [
+        "assets/hot44/HQ/pages.bin.part00",
+        "4055ddc79c1ad1f672b86d3c4fffaba22df7ba2f18a29a98cd0b740f999afccb"
+      ],
+      [
+        "assets/hot44/HQ/pages.bin.part01",
+        "d5fe4dcf4009bde4080cc6eab4a126d8a1202e9e2a7269536624186ced851bba"
+      ],
+      [
+        "assets/hot44/HQ/pages.bin.part02",
+        "4c8afb8a9bd735114ebb6c4440de28f5c042d810f0f3ddf92cd850509194a505"
+      ],
+      [
+        "assets/hot44/HQ/pages.bin.part03",
+        "b855332519166ecad56144a6ecb4495eb45b421bab1a2ca73f9d9945beb58631"
+      ]
+    ]
+  },
+  "assets/hot44/Low/pages.bin": {
+    "sha256": "bae838c8097b71b3b35737c549fe05d07ba336214dec044d215a9c1b2a6ce438",
+    "parts": [
+      [
+        "assets/hot44/Low/pages.bin.part00",
+        "875d145221eb0918087cc5b28f8e742170ac4e36508af4385ecc3ebec2c25da0"
+      ],
+      [
+        "assets/hot44/Low/pages.bin.part01",
+        "2fa2e358c5db7b10311554084d9be2e540b9620d00f576626adc3635d0fb2dc0"
+      ],
+      [
+        "assets/hot44/Low/pages.bin.part02",
+        "6ed90a209c2f9f3c1333c1cd268cfe52fead556e1af6f856b0997cc2ef2252fb"
+      ],
+      [
+        "assets/hot44/Low/pages.bin.part03",
+        "d93dc2677a5aa0ad04e425e0ecbae12992002b2e7960784c76dc2acbc51ebd98"
+      ]
+    ]
+  }
+}

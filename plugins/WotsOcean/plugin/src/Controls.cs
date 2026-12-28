@@ -63,6 +63,49 @@ namespace WotsOcean {
         finally{Config.SaveOnConfigSet=old;}
     }
     static readonly string[] viewModes={"Water","Depth","Grab"};
+    // CombatFX owns this battle-only choice. Bind once per loaded assembly, only while the panel is open.
+    static readonly string[] muzzleKeys={"4-3a","1","random"}, muzzleLabels={"4-3a","1","Random"};
+    System.Reflection.Assembly muzzleAssembly;
+    Func<bool> canSwitch;
+    Func<string> getMuzzle;
+    Func<string,bool> setMuzzle;
+    int muzzleIndex=-1;
+    int ReadMuzzle(){
+        try{
+            BepInEx.PluginInfo plugin;
+            if(!BepInEx.Bootstrap.Chainloader.PluginInfos.TryGetValue("com.tsukimi.wots.navalfx.v9",out plugin)
+                || plugin==null || plugin.Instance==null)return -1;
+            var assembly=plugin.Instance.GetType().Assembly;
+            if(assembly!=muzzleAssembly){
+                muzzleAssembly=assembly;
+                canSwitch=null;
+                var api=assembly.GetType("Tsukimi.NavalFX.MuzzleStyleApi",false);
+                if(api==null || (int)api.GetProperty("ApiVersion").GetValue(null,null)!=2)return -1;
+                getMuzzle=(Func<string>)Delegate.CreateDelegate(typeof(Func<string>),api.GetMethod("GetMode"));
+                setMuzzle=(Func<string,bool>)Delegate.CreateDelegate(typeof(Func<string,bool>),api.GetMethod("TrySetMode"));
+                canSwitch=(Func<bool>)Delegate.CreateDelegate(typeof(Func<bool>),api.GetProperty("CanSwitch").GetGetMethod());
+            }
+            return canSwitch!=null && canSwitch()?Array.IndexOf(muzzleKeys,getMuzzle()):-1;
+        }catch(Exception){return -1;} // Optional API failures must not trip the ocean renderer.
+    }
+    void DrawMuzzle(){
+        // Keep the same controls through input and repaint.
+        if(Event.current.type==EventType.Layout)muzzleIndex=ReadMuzzle();
+        if(muzzleIndex<0)return;
+        GUILayout.BeginHorizontal();
+        GUILayout.Label("CombatFX muzzle flash",GUILayout.Width(155));
+        int next=GUILayout.Toolbar(muzzleIndex,muzzleLabels);
+        GUILayout.EndHorizontal();
+        if(next<0 || next==muzzleIndex)return;
+        try{
+            if(setMuzzle(muzzleKeys[next])){
+                muzzleIndex=next;
+                notice="CombatFX applies to new shots in this battle only.";
+                return;
+            }
+        }catch(Exception){}
+        notice="CombatFX could not switch the muzzle flash.";
+    }
     void DrawPanel(){
         bounds.width=Mathf.Min(590,Screen.width-8);bounds.height=Mathf.Min(650,Screen.height-8);
         bounds.x=Mathf.Clamp(bounds.x,0,Screen.width-bounds.width);bounds.y=Mathf.Clamp(bounds.y,0,Screen.height-bounds.height);
@@ -114,6 +157,7 @@ namespace WotsOcean {
         bool nextImpact=GUILayout.Toggle(waterImpactEnabled,"Shell impacts on water");
         if(nextBlast!=gunBlastEnabled || nextMist!=blastMistEnabled || nextImpact!=waterImpactEnabled){gunBlastEnabled=nextBlast;blastMistEnabled=nextMist;waterImpactEnabled=nextImpact;TickNow();}
         GUILayout.EndHorizontal();
+        DrawMuzzle();
         int viewMode=inspect & 3;
         bool noCaps=(inspect & 4)!=0;
         bool noGlint=(inspect & 8)!=0;

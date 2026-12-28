@@ -8,7 +8,9 @@
 
 《War on the Sea》画质增强插件合集，专注于调整海面观感与海战爆炸特效，不改动游戏玩法、存档结构与原版音效。
 
-> 当前版本：**0.4.0** ｜ 运行环境：*War on the Sea*（Direct3D 11 / Shader Model 5.0）· BepInEx 5.x
+> 当前版本：**0.4.1** ｜ 运行环境：*War on the Sea*（Direct3D 11 / Shader Model 5.0）· BepInEx 5.x
+
+**本地整合版 0.4.1：** 默认四套 Cache1 按每次特效生成独立抽取；hot-empty-skip 按需加载。Ocean 保留低帧率保护、沉没尾迹渐隐，并合入 V 字波连续性调整。[构建、素材重建与验收范围](docs/LOCAL-041.md)。
 
 本仓库包含两款相互独立的 BepInEx 插件，**可任选其一，也可同时安装使用**。
 
@@ -53,7 +55,7 @@
 ## 快速安装
 
 1. 确保游戏目录已安装 **[BepInEx 5.x](https://github.com/BepInEx/BepInEx/releases)**（64 位版本），并已至少启动一次游戏以生成插件目录。
-2. 退出游戏，前往发行页面下载需要的插件压缩包，按包内目录结构解压至 `BepInEx/plugins/`：
+2. 退出游戏，从本地构建的 `dist/` 选择需要的插件压缩包（公开发行页可能仍是旧版），按包内目录结构解压至 `BepInEx/plugins/`：
    - 同一插件只保留一个版本，避免重复加载。
    - `WotsCombatFX` 的 **Low** 与 **HQ** 二选一即可（推荐首次使用先装 **Low**，显存充裕再换 **HQ**）。
 3. 启动游戏即可生效。

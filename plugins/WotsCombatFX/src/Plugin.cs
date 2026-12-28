@@ -7,32 +7,43 @@ using HarmonyLib;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 [assembly: AssemblyCopyright("Copyright (C) 2026 TsukimiYM")]
-[assembly:AssemblyVersion("0.4.0.0")]
-[assembly:AssemblyInformationalVersion("0.4.0")]
+[assembly:AssemblyVersion("0.4.1.0")]
+[assembly:AssemblyInformationalVersion("0.4.1+cache4.4.four")]
 namespace Tsukimi.NavalFX {
-[BepInPlugin(Id,"WotsCombatFX","0.4.0")]
+[BepInDependency("com.tsukimi.wots.ocean",BepInDependency.DependencyFlags.SoftDependency)]
+[BepInPlugin(Id,"WotsCombatFX","0.4.1")]
 public sealed partial class Plugin:BaseUnityPlugin {
     const string Id="com.tsukimi.wots.navalfx.v9";
     static Plugin instance;Harmony hook; Art art; Visuals view; SpriteShader cardShader;HitProbe samples;
     readonly VolumeArt[] volumes=new VolumeArt[Art.Names.Length];
-    int firstGroup;
-    ConfigEntry<bool> enabledCfg,prewarm,volumetricCfg,waterCfg,muzzleCfg;ConfigEntry<int> cap,tile,pixels;ConfigEntry<float> distance;
+    int uploadCursor;
+    readonly FrameGuard guard=new FrameGuard(System.Diagnostics.Stopwatch.Frequency);
+    bool appPaused;
+    FourWarm four;HotResidency optional;
+    static bool OceanAvailable(){BepInEx.PluginInfo row;var entries=BepInEx.Bootstrap.Chainloader.PluginInfos;return entries!=null&&entries.TryGetValue("com.tsukimi.wots.ocean",out row)&&row!=null&&row.Instance;}
+    static Vector3 VisualWind(){var o=Ceto.Ocean.Instance;
+        if(o&&o.Spectrum!=null){var d=o.WindDirVector;float speed=o.Spectrum.windSpeed;
+            if(!Single.IsNaN(speed)&&!Single.IsInfinity(speed)&&speed>=0&&!Single.IsNaN(d.sqrMagnitude)&&!Single.IsInfinity(d.sqrMagnitude)){
+                d.y=0;return d.normalized*speed;}}
+        return new Vector3(1.36f,0,-3.26f); // neutral preview wind if no host wave spectrum
+    }
+    void OnApplicationPause(bool state){appPaused=state;guard.Break();}
+    void OnApplicationFocus(bool focus){guard.Break();}
+    ConfigEntry<bool> enabledCfg,prewarm,volumetricCfg,waterCfg,muzzleCfg;ConfigEntry<int> tile;
     bool paused,disabled,prewarmed;
     void Awake(){
         Logger.LogInfo("Copyright (C) 2026 TsukimiYM | License: GPL-3.0-only + Host Application Linking Exception | Source: https://github.com/TsukimiYM/WOTS-Visuals");
         instance=this;
+        MuzzleStyleApi.policy=new MuzzleChoice(OceanAvailable,delegate{
+            var manager=EngagementManager.instance;
+            return manager?manager.engagementData:null;
+        },new System.Random());
         enabledCfg=Config.Bind<bool>("Display","Enabled",true,"Enable WotsCombatFX effects. Ctrl+Shift+F11 temporarily toggles without saving.");
         prewarm=Config.Bind<bool>("Display","WarmOnBattle",true,"Load validated art incrementally after a battle camera exists; otherwise first event of each cold group stays native.");
         volumetricCfg=Config.Bind<bool>("Display","Volumetric3DExplosions",true,"Render explosions as true 3D raymarched volumes (all angles including 90 deg top-down, depth-occluded by ship hulls). False falls back to 2D card.");
         waterCfg=Config.Bind<bool>("Display","Volumetric3DWater",true,"Use full 3D shell and bomb spray. False loads legacy water cards instead.");
-        muzzleCfg=Config.Bind<bool>("Display","Volumetric3DMuzzles",true,"Use verified gun muzzle flashes. Use one verified C5 volume per visual size. Shared non-gun flashes stay native.");
-        var legacyCap=Config.Bind<int>("Budget","Instances",8,"Legacy RC4 limit, used only to seed VisibleCards when deliberately set to a non-default.");
-        cap=Config.Bind<int>("Budget","VisibleCards",legacyCap.Value==8?48:Mathf.Clamp(legacyCap.Value,1,64),"1-64 drawn effects per rendering camera. Pending events are tracked separately with a fixed bound. Default 48.");
-        tile=Config.Bind<int>("Budget","Tile",0,"0 = automatic: use the installed standalone pack. Explicit 256/512 is honored when present.");
-        var legacyPixels=Config.Bind<int>("Budget","PixelBudgetSide",900,"Legacy RC5 fixed cap, used only to seed FillBudgetSide when deliberately changed from 900.");
-        pixels=Config.Bind<int>("Budget","FillBudgetSide",legacyPixels.Value==900?0:Mathf.Max(0,legacyPixels.Value),"0 = automatic 3x active camera pixel area (prevents close-up/high-res pop-out). Positive value caps total projected area to value^2.");
-        var legacyDistance=Config.Bind<float>("Budget","DistanceSceneUnits",900f,"Legacy RC4 limit, used only to seed OptionalDistanceLimit when deliberately changed.");
-        distance=Config.Bind<float>("Budget","OptionalDistanceLimit",legacyDistance.Value==900f?0f:Mathf.Max(0f,legacyDistance.Value),"0 uses the active camera clip interval, visible pixel footprint and budget. Positive value imposes an additional radial limit.");
+        muzzleCfg=Config.Bind<bool>("Display","Volumetric3DMuzzles",true,"Use verified gun muzzle flashes. Use the approved cache4_3c plume per visual size. Shared non-gun flashes stay native.");
+        tile=Config.Bind<int>("Budget","Tile",0,"0 = installed standalone art pack; 256/512 explicitly select a present tier. Old count/fill/distance caps are ignored.");
         if(!SystemInfo.SupportsTextureFormat(TextureFormat.DXT5)){LogWarning("BC3 unavailable; all native");disabled=true;return;}
         try{
             hook=new Harmony(Id);
@@ -46,7 +57,7 @@ public sealed partial class Plugin:BaseUnityPlugin {
             Observe("ExplodeAmmunition",new Type[]{typeof(GameObject),typeof(bool),typeof(bool),typeof(Unit)},"SelectBegin","SelectEnd");
             BindGunVisual();
             Camera.onPreCull+=Pre;Camera.onPostRender+=Post;SceneManager.activeSceneChanged+=Scene;FloatingOrigin.OnReset+=OriginReset;
-            LogInfo("NavalFX WotsCombatFX 0.4.0 attached (directional muzzle volumes, depth slices for overlapping spray and explosions). Native audio and simulation unchanged.");
+            LogInfo("NavalFX WotsCombatFX 0.4.1 attached (directional muzzle volumes, independent C1 draw submission and camera depth slices). Native audio and simulation unchanged.");
         }catch(Exception ex){Fail(ex);}
     }
     void Observe(string method,Type[] args,string prefix,string end){
@@ -72,6 +83,9 @@ public sealed partial class Plugin:BaseUnityPlugin {
         var v=instance.view;__state.V=v;bool shell=__instance.ammoType==AmmoType.Shell;
         if(water)selected=true;
         choice=v.Audit.Plan(key,shell?(water?"shell-water":"shell-fx"):"other-ammo",shell,__instance.transform.position.y);
+        // Same water prefab is also used by depth charges, shells and rockets in installed content.
+        // Only a positively observed non-torpedo visual selection may claim that shared prefab.
+        if(key==15)choice.OtherPlumeOwner=FxAudit.OtherPlumeOrigin((int)__instance.ammoType);
         if(shell&&key==5)choice.VisualSize=VisualSize(__instance);
     }
     static void SelectEnd(ChoiceScope __state){
@@ -105,7 +119,7 @@ public sealed partial class Plugin:BaseUnityPlugin {
         return new LightingState{SunDir=dir,SunColor=sun,AmbientColor=amb};
     }
     static void Out(ObjectPool __instance,GameObject __result){
-        Plugin p=instance;if(!p||p.view==null||p.paused)return;
+        Plugin p=instance;if(!p||p.view==null||p.paused||p.guard.Native)return;
         try{int was=p.view.DirectSeen;var f=__instance.Prefab;if(!f)return;
             int key=FxAudit.Index(f.name);
             if(key<0||FxAudit.MuzzleKey(key))return; // only the exact post-offset gun tap admits these
@@ -134,12 +148,23 @@ public sealed partial class Plugin:BaseUnityPlugin {
         art=new Art(tierDir,t,shader,diagnostics);
         bool wantVol=volumetricCfg.Value&&cardShader.Volume!=null;
         bool wantWater=waterCfg.Value&&cardShader.Water!=null;
-        bool wantMuzzle=gunTap&&muzzleCfg.Value&&cardShader.Volume!=null;
-        firstGroup=0;
-        for(int id=0;id<volumes.Length;id++)if(Art.IsWater(id)?wantWater:Art.IsMuzzle(id)?wantMuzzle:wantVol)
-            volumes[id]=new VolumeArt(tierDir,t,diagnostics,id);
+        bool wantMuzzle=gunTap&&muzzleCfg.Value;
+        if(wantMuzzle){
+            four=new FourWarm(Path.Combine(Path.Combine(folder,"Cache1"),t.ToString()),t);
+            optional=new HotResidency(Path.Combine(Path.Combine(folder,"Cache4_3c"),t.ToString()),t);
+        }
+        for(int id=0;id<volumes.Length;id++){
+            if(id==8||id==9||Art.IsMuzzle(id))continue; // no airplane data or legacy C5 muzzle volumes
+            if(Art.IsWater(id)?wantWater:wantVol)volumes[id]=new VolumeArt(tierDir,t,diagnostics,id);
+        }
         waveQueryFailed=false;
-        view=new Visuals(art,cap.Value,pixels.Value,distance.Value,Surface,diagnostics,volumes[2],(wantVol||wantMuzzle)?cardShader.Volume:null,SceneLighting);
+        view=new Visuals(art,0,0,0,Surface,diagnostics,volumes[2],wantVol?cardShader.Volume:null,SceneLighting);
+        view.HullRoots=delegate(System.Collections.Generic.List<Transform> list){
+            var manager=EngagementManager.instance;
+            if(!manager||manager.allSeaUnits==null)return;
+            foreach(var unit in manager.allSeaUnits){if(!unit)continue;var ship=(unit as UnitSea)??unit.unitSea;if(ship&&ship.isActiveAndEnabled)list.Add(ship.transform);}
+        };
+        view.UseStyles(MuzzleStyleApi.policy,null);view.UsePlumes(null,VisualWind);view.BindBanks(four,optional);view.SetNativeOnly(guard.Native);
         if(wantWater)view.UseWater(volumes[0],volumes[1],cardShader.Water);
         view.UseFamilies(volumes);
         #if WOTS_DEVELOPER_LOG
@@ -148,20 +173,25 @@ public sealed partial class Plugin:BaseUnityPlugin {
         samples=null;
 #endif
         prewarmed=false;
-        LogInfo("WotsCombatFX policy: candidates="+view.TrackingCapacity+" visible="+view.DrawLimit+" fillSide="+(pixels.Value<=0?"auto(3x)":pixels.Value.ToString())+" optionalRange="+distance.Value+" water="+(wantWater?"3D-Volume":"2D-Card")+" explosions="+(wantVol?"3D-Volume":"2D-Card")+" muzzles="+wantMuzzle+"; per-camera CommandBuffer, motion/audio/ocean overlays left native.");
+        LogInfo("WotsCombatFX cache4_4: four paired Cache1 variants by instance; hot-empty-skip loaded only on request; bounded packed pages, original on miss; grow on demand; aircraft water and torpedo-hit plumes native; independent draw; realtime frame guard active.");
     }
     void LateUpdate(){
         if(disabled)return;
         try{
             if(Input.GetKey(KeyCode.LeftControl)&&Input.GetKey(KeyCode.LeftShift)&&Input.GetKeyDown(KeyCode.F11)){
                 paused=!paused;LogInfo("Temporary WotsCombatFX "+(paused?"OFF":"ON"));}
-            if(paused||!enabledCfg.Value){if(view!=null)End();return;}
-            if(!ThirdPersonCamera.instance&&!ZoomedCamera.instance){if(view!=null)End();return;}
+            if(paused||!enabledCfg.Value){guard.Break();if(view!=null)End();return;}
+            if(!ThirdPersonCamera.instance&&!ZoomedCamera.instance){guard.Break();if(view!=null)End();return;}
+            if(!appPaused && guard.Step(System.Diagnostics.Stopwatch.GetTimestamp())){
+                if(view!=null)view.SetNativeOnly(guard.Native);
+                Logger.LogInfo("CombatFX frame guard: "+(guard.Native?"native fallback (<5 FPS continuously >5s)":"replacement restored (>=30 FPS continuously >=5s)"));
+            }
+            if(guard.Native)return;
             if(view==null)StartSession();
-            if(!prewarmed&&prewarm.Value){
-                for(int id=0;id<volumes.Length;id++){
-                    if(id<3 && volumes[id]!=null)volumes[id].Want();
-                    else if(id>=3)continue;else if(id<3)art.Want(id);
+            bool warm=prewarm.Value;
+            if(!prewarmed&&warm){
+                for(int id=0;id<3;id++){
+                    if(volumes[id]!=null)volumes[id].Want();else art.Want(id);
                 }
                 prewarmed=true;
             }
@@ -171,39 +201,34 @@ public sealed partial class Plugin:BaseUnityPlugin {
                 if(commonSettled)for(int k=3;k<volumes.Length;k++){var c=volumes[k];if(c!=null&&!c.Ready&&!c.Failed){c.Want();break;}}
             }
             art.Pump();
-            // Round-robin, at most two keyframe uploads across all groups in one update.
-            int uploads=0;
-            for(int i=0;i<volumes.Length&&uploads<2;i++){
-                int id=(firstGroup+i)%volumes.Length;var cache=volumes[id];
-                if(cache==null||cache.Ready||cache.Failed)continue;
-                int before=cache.Loaded;cache.Pump();
-                if(cache.Loaded>before){uploads++;art.WarmNoise();}
-                if(cache.Failed&&prewarm.Value&&id<3)art.Want(id);
-            }
-            firstGroup=(firstGroup+1)%volumes.Length;
+            if(four!=null){
+                string problem=four.Tick(art,volumes,warm);if(problem!=null)Logger.LogWarning("Cache1 four-way: "+problem);
+                string error=optional.Tick(MuzzleStyleApi.policy.Current()!="1",view.HotLive,view.IdleCameras);
+                if(error!=null)Logger.LogWarning("Optional hot remains unavailable; retaining Cache1: "+error);
+            }else VolumeQueue.PumpGroups(volumes,null,art,warm,ref uploadCursor);
             view.Tick(Time.time);if(samples!=null)samples.Update(view);
         }catch(Exception ex){Fail(ex);}
     }
     void Pre(Camera c){
-        if(view==null)return;try{
-            bool main=(ThirdPersonCamera.instance&&ThirdPersonCamera.instance.thisCamera==c)||
-                      (ZoomedCamera.instance&&ZoomedCamera.instance.mainCamera==c);
-            bool horizon=(ThirdPersonCamera.instance&&ThirdPersonCamera.instance.horizonCamera==c)||
-                         (ZoomedCamera.instance&&ZoomedCamera.instance.horizonCamera==c);
+        if(view==null||guard.Native)return;try{
+            var third=ThirdPersonCamera.instance;var zoom=ZoomedCamera.instance;
+            bool main=(third&&third.thisCamera==c)||(zoom&&zoom.mainCamera==c);
+            bool horizon=(third&&third.horizonCamera==c)||(zoom&&zoom.horizonCamera==c);
             // Only real camera references from the game; not all cameras named Main Camera or every RT.
             view.Pre(c,main,horizon,Time.time);
         }catch(Exception ex){Fail(ex);}
     }
-    void Post(Camera c){if(view!=null)try{view.Post(c);}catch(Exception ex){Fail(ex);}}
-    void Scene(Scene a,Scene b){End();}
+    void Post(Camera c){if(view!=null&&!guard.Native)try{view.Post(c);}catch(Exception ex){Fail(ex);}}
+    void Scene(Scene a,Scene b){MuzzleStyleApi.policy.Reset();guard.Break();End();}
     void End(){
         if(view!=null){var v=view;view=null;v.Close();LogInfo("Scene totals accepted="+v.Accepted+" cold="+v.ColdFallback+" cap="+v.BudgetFallback+" cardViews="+v.Shown+v.DirectSummary());}
         samples=null;
         for(int i=0;i<volumes.Length;i++)if(volumes[i]!=null){volumes[i].Close();volumes[i]=null;}
+        if(optional!=null){optional.Close();optional=null;}if(four!=null){four.Close();four=null;}
         if(art!=null){art.Close();art=null;}prewarmed=false;
     }
-    void Fail(Exception ex){disabled=true;try{End();}finally{LogWarning("WotsCombatFX suspended; native visuals retained: "+ex.Message);}}
+    void Fail(Exception ex){disabled=true;try{End();}finally{Logger.LogWarning("WotsCombatFX suspended; native visuals retained: "+ex.Message);}}
     void OnDestroy(){Camera.onPreCull-=Pre;Camera.onPostRender-=Post;SceneManager.activeSceneChanged-=Scene;FloatingOrigin.OnReset-=OriginReset;End();
-        if(cardShader!=null)cardShader.Close();if(hook!=null)hook.UnpatchSelf();if(instance==this)instance=null;}
+        if(cardShader!=null)cardShader.Close();if(hook!=null)hook.UnpatchSelf();if(instance==this){instance=null;MuzzleStyleApi.policy=null;}}
 }
 }

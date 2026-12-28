@@ -1,0 +1,13 @@
+    Renderer: NVIDIA GeForce RTX 4060 Laptop GPU (ID=0x28e0)
+[OceanV2] Gamma, Win64, Direct3D11 only, all fog modes, Assets/WotsOceanV2/Textures/Wots_WaveField.png RGBA32 mips=11
+[OceanV2] Gamma, Win64, Direct3D11 only, all fog modes, Assets/WotsOceanV2/Textures/Wots_WakeCurl.png RGBA32 mips=11
+    d3d11 (total internal programs: 784, unique: 784)
+[OceanV2] SUCCESS [independent checkout]\BuildOutput\wots_ocean_wake.bundle bytes=17080569 CRC=3953676129
+Exiting batchmode successfully now!
+SHA256 pinned and rebuilt: 5a066adda101f124b94d6ac5ee5f76950955a0e40dbeac3701528409d2a87075
+PASS byte-for-byte equivalence, then independently inspected with UnityPy:
+MATCH Shader assets/wotsoceanv2/shaders/blastmist.shader
+MATCH Shader assets/wotsoceanv2/shaders/oceantop.shader
+MATCH Shader assets/wotsoceanv2/shaders/wakefield.shader
+MATCH Texture2D assets/wotsoceanv2/textures/wots_wakecurl.png
+MATCH Texture2D assets/wotsoceanv2/textures/wots_wavefield.png

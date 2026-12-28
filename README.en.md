@@ -8,7 +8,9 @@
 
 A collection of visual enhancement plugins for *War on the Sea*, focused on ocean rendering and combat effects without changing gameplay, save files, or original audio.
 
-> Version: **0.4.0** ｜ Environment: *War on the Sea* (Direct3D 11 / Shader Model 5.0) · BepInEx 5.x
+> Version: **0.4.1** ｜ Environment: *War on the Sea* (Direct3D 11 / Shader Model 5.0) · BepInEx 5.x
+
+**Local 0.4.1 integration:** Four Cache1 styles are selected independently per new visual. Hot-empty-skip is loaded on demand. Ocean retains sustained-FPS fallback, sinking-wake fading and the latest V-wave continuity fix. [Build, artwork and verification](docs/LOCAL-041.md).
 
 This repository contains two independent BepInEx plugins. You can install either one on its own or use both together.
 

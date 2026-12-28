@@ -1,0 +1,339 @@
+Actual Optics.cs + WaterLook.cs + VisualFog.cs (N16G): 391 checks passed
+CombatFX optional panel PASS: absent/old/not ready, three modes, rejection, exception, layout, recovery, unload.
+Panel and memory config stubs: A/B/C presets, independent debug toggles, gun blast toggles, auto region, save/reload PASS.
+Actual Lut.cs day/night/neutral/ownership: 155 passed
+PASS: exact 5 FPS never falls back
+PASS: five exact slow seconds not enough
+PASS: strictly >5 s of <5 FPS triggers
+PASS: 29.9 FPS never restores
+PASS: exactly five fast seconds not enough
+PASS: 30 FPS and >5 seconds restores
+PASS: neutral frame breaks slow sequence
+PASS: battle/explicit native reset guard
+PASS: a live bow decal needs no movement or invented first station
+PASS: one native quad uses four exact, already-rotated corners
+PASS: source UV scale/offset, mirroring and unscaled mask UV match Ceto.Blit
+PASS: real source alpha and native normalized age/texture drive attenuation
+PASS: cubic support only on the private longitudinal axis, original geometry untouched
+PASS: growing track fades at oldest live stamp
+PASS: off-camera endpoint never submitted
+PASS: interior sample does not fade at camera boundary
+PASS: same texture class cannot transfer endpoint between emitters
+PASS: masked stern decals never expand
+PASS: bow ripple near a second low hull has no height potential
+PASS: killed nodes disappear immediately; no private trails linger
+PASS: hidden native nodes pass through
+PASS: nonfinite corner cannot publish a replacement
+PASS: off-frustum native decals are not replaced
+PASS: zero hull at rest is intentional silence, not a blank private proof
+PASS: bounded smooth hull disturbance at 0 kn
+PASS: bounded smooth hull disturbance at 0.5 kn
+PASS: bounded smooth hull disturbance at 8 kn
+PASS: bounded smooth hull disturbance at 15 kn
+PASS: bounded smooth hull disturbance at 16 kn
+PASS: bounded smooth hull disturbance at 21 kn
+PASS: bounded smooth hull disturbance at 27 kn
+PASS: bounded smooth hull disturbance at 35 kn
+PASS: bounded smooth hull disturbance at -21 kn
+PASS: 16,001 decals sharing one texture split into two valid 16-bit batches without dropping nodes
+PASS: upload buffers and meshes are reused
+PASS: release disposes private uploads only
+PASS: straight track retains original quads, padding and batches
+PASS: turn uses bounded private geometry 0.21
+PASS: matching interior rows and normalized B3 parameter 0.21
+PASS: camera edge retains both neighbours without drawing them 0.21
+PASS: no bridge across missing station 0.21
+PASS: jump retains isolated native footprints 0.21
+PASS: turn uses bounded private geometry -0.21
+PASS: matching interior rows and normalized B3 parameter -0.21
+PASS: camera edge retains both neighbours without drawing them -0.21
+PASS: no bridge across missing station -0.21
+PASS: jump retains isolated native footprints -0.21
+PASS: native age, alpha and stamp intact, outer V weight at -4 kn
+PASS: native age, alpha and stamp intact, outer V weight at 0 kn
+PASS: native age, alpha and stamp intact, outer V weight at 1 kn
+PASS: native age, alpha and stamp intact, outer V weight at 5 kn
+PASS: native age, alpha and stamp intact, outer V weight at 10 kn
+PASS: native age, alpha and stamp intact, outer V weight at 15 kn
+PASS: native age, alpha and stamp intact, outer V weight at 20 kn
+PASS: native age, alpha and stamp intact, outer V weight at 21 kn
+PASS: native age, alpha and stamp intact, outer V weight at 27 kn
+PASS: native age, alpha and stamp intact, outer V weight at 35 kn
+PASS: mask alpha never carries a white fade
+PASS: three native Bow nodes, two spans in original texture batch 0
+PASS: crest retains native alpha, gap is tagged without a new ridge 0
+PASS: shared plume conserves alpha without writing Ceto 0
+PASS: original UVs, speed response and interpolated age and corners 0
+PASS: frozen Bow redraw is independent of frame count 0
+PASS: no retained Bow share across missing sample
+PASS: masked Bow stamp interrupts both spans
+PASS: different texture interrupts both spans
+PASS: first frame of new Bow crest takes no weight
+PASS: retiring crest returns all weight before recycling
+PASS: no Bow bridge across jumps or reverse travel
+PASS: three native Bow nodes, two spans in original texture batch -0.12
+PASS: crest retains native alpha, gap is tagged without a new ridge -0.12
+PASS: shared plume conserves alpha without writing Ceto -0.12
+PASS: original UVs, speed response and interpolated age and corners -0.12
+PASS: frozen Bow redraw is independent of frame count -0.12
+PASS: no retained Bow share across missing sample
+PASS: masked Bow stamp interrupts both spans
+PASS: different texture interrupts both spans
+PASS: first frame of new Bow crest takes no weight
+PASS: retiring crest returns all weight before recycling
+PASS: no Bow bridge across jumps or reverse travel
+PASS: three native Bow nodes, two spans in original texture batch 0.12
+PASS: crest retains native alpha, gap is tagged without a new ridge 0.12
+PASS: shared plume conserves alpha without writing Ceto 0.12
+PASS: original UVs, speed response and interpolated age and corners 0.12
+PASS: frozen Bow redraw is independent of frame count 0.12
+PASS: no retained Bow share across missing sample
+PASS: masked Bow stamp interrupts both spans
+PASS: different texture interrupts both spans
+PASS: first frame of new Bow crest takes no weight
+PASS: retiring crest returns all weight before recycling
+PASS: no Bow bridge across jumps or reverse travel
+PASS: proven field replaces both native trails AND fast hull at the actual Blit boundary
+PASS: no temporary writes even during an active replacement draw
+PASS: foreign node sharing FoamTex passes without payload inspection; non-foam pass/other target pass
+PASS: raster/readback restore active target, viewport subrect and sRGB
+PASS: nested view sees pristine original rendering
+PASS: parent map and exact draw gate resume
+PASS: gate ends as soon as the Ceto draw returns
+PASS: same camera same VP recaptures registry; removed node cannot be muted
+PASS: invalid later callback cannot reuse previous field
+PASS: missing child end is unwound by parent end
+PASS: same-camera reentry explicitly suspends field and gate
+PASS: inner exception is not replaced, original draws continue
+PASS: outer unwind preserves original exception
+PASS: successful command submission with zero signal leaves both visible trails native
+PASS: valid retry after blank field
+PASS: orbit keeps current bow field without extra probes at 41.3
+PASS: orbit keeps current bow field without extra probes at 41.4
+PASS: orbit keeps current bow field without extra probes at 41.41
+PASS: orbit keeps current bow field without extra probes at 41.5
+PASS: orbit keeps current bow field without extra probes at 90
+PASS: orbit keeps current bow field without extra probes at 175
+PASS: orbit keeps current bow field without extra probes at 90
+PASS: orbit keeps current bow field without extra probes at 41.42
+PASS: orbit keeps current bow field without extra probes at 41
+PASS: orbit keeps current bow field without extra probes at 0
+PASS: single empty resample does not flip the bow
+PASS: second probe recovers without a native frame
+PASS: two sampled misses revoke trust in an empty target
+PASS: pooled ship reinitialization invalidates ongoing draw & field
+PASS: an ambiguous bow/stern FoamTex excludes all nodes of that ship
+PASS: releases all private targets
+PASS: RT lost between preparation and Blit: draw native, defer unhook
+PASS: lost-RT reason survives native unwind
+PASS: NaN private depth rejects field before mute
+PASS: floating point field fault is reported to quiet fallback
+PASS: nested draw remains native after same-material takeover
+PASS: taking over material immediately disarms outer gate
+PASS: transferred clone detaches only its exact private target
+PASS: aliased emitter introduced inside original cannot resume mute
+PASS: hull gate is zero at rest/slow; above 15 knots it enters private field at 0 kn
+PASS: exact original values after 0 kn draw
+PASS: hull gate is zero at rest/slow; above 15 knots it enters private field at 1 kn
+PASS: exact original values after 1 kn draw
+PASS: hull gate is zero at rest/slow; above 15 knots it enters private field at 7.5 kn
+PASS: exact original values after 7.5 kn draw
+PASS: hull gate is zero at rest/slow; above 15 knots it enters private field at 15 kn
+PASS: exact original values after 15 kn draw
+PASS: hull gate is zero at rest/slow; above 15 knots it enters private field at 21 kn
+PASS: exact original values after 21 kn draw
+PASS: hull gate is zero at rest/slow; above 15 knots it enters private field at 30 kn
+PASS: exact original values after 30 kn draw
+PASS: actual plugin gate binds the known Ceto grid and renderer
+PASS: same name, shared texture and unrelated largeFoam excluded
+PASS: only actual main foam pass on exact target can opt in
+PASS: ship accepted once across repeated foam draws
+PASS: floating origin + size read after checkout
+PASS: no native mutation
+PASS: nested camera sees only native foam
+PASS: resumes parent only
+PASS: material stays active until camera ends; gate closes immediately
+PASS: camera ends with zero active events
+PASS: paused replay
+PASS: fixed clock keeps paint stable
+PASS: hidden node
+PASS: dead node
+PASS: failed upload falls back before suppression
+PASS: buffer upload fault reported
+PASS: unrecognized masked fade
+PASS: external texture change
+PASS: deregistered
+PASS: ambiguous registration
+PASS: disabled camera overlays
+PASS: sinking hull and residue suppressed; native history continuously replaced
+PASS: no alpha writes to sinking hull
+PASS: history remains claimed at battle second 0
+PASS: sinking residue alpha monotonic at 0
+PASS: history remains claimed at battle second 5
+PASS: sinking residue alpha monotonic at 5
+PASS: history remains claimed at battle second 15
+PASS: sinking residue alpha monotonic at 15
+PASS: history remains claimed at battle second 30
+PASS: sinking residue alpha monotonic at 30
+PASS: paused sinking stays at last simulated phase
+PASS: dive releases ship and camera state
+PASS: long ship residue recovered after camera rebind without pool checkout
+PASS: same pool object resumes the same phase
+PASS: different parent cannot suppress an unrelated hull
+PASS: stale sinking reference cannot silence a reused live ship
+PASS: expired node
+PASS: library turnover
+PASS: lost library ownership cleared
+PASS: ambiguous non-target prefab alias stays native
+PASS: recheckout dedup airSplashShallow
+PASS: independent of water-impact toggle airSplashShallow
+PASS: shared impact pass, broader softer AP profile, no flash airSplashShallow
+PASS: profile airSplashShallow
+PASS: pool return airSplashShallow
+PASS: recheckout dedup airSplashSteep
+PASS: independent of water-impact toggle airSplashSteep
+PASS: shared impact pass, broader softer AP profile, no flash airSplashSteep
+PASS: profile airSplashSteep
+PASS: pool return airSplashSteep
+PASS: recheckout dedup airHitSea
+PASS: independent of water-impact toggle airHitSea
+PASS: shared impact pass, broader softer AP profile, no flash airHitSea
+PASS: profile airHitSea
+PASS: pool return airHitSea
+PASS: checkout after disabled impact gate waits for next material update
+PASS: aircraft appends once after real shell prefix
+PASS: auxiliary view keeps only original impact batch
+PASS: nested view restores mixed batch
+PASS: camera end removes only aircraft
+PASS: full old impact capacity grows to retain both shells and aircraft
+PASS: bounded draw 0
+PASS: bounded draw 1
+PASS: bounded draw 2
+PASS: bounded draw 3
+PASS: bounded draw 4
+PASS: bounded draw 5
+PASS: bounded draw 6
+PASS: bounded draw 7
+PASS: bounded draw 8
+PASS: bounded draw 9
+PASS: bounded draw 10
+PASS: bounded draw 11
+PASS: bounded draw 12
+PASS: bounded draw 13
+PASS: bounded draw 14
+PASS: bounded draw 15
+PASS: bounded draw 16
+PASS: bounded draw 17
+PASS: bounded draw 18
+PASS: bounded draw 19
+PASS: bounded draw 20
+PASS: bounded draw 21
+PASS: bounded draw 22
+PASS: bounded draw 23
+PASS: bounded draw 24
+PASS: bounded draw 25
+PASS: bounded draw 26
+PASS: bounded draw 27
+PASS: bounded draw 28
+PASS: bounded draw 29
+PASS: bounded draw 30
+PASS: bounded draw 31
+PASS: bounded draw 32
+PASS: bounded draw 33
+PASS: bounded draw 34
+PASS: bounded draw 35
+PASS: bounded draw 36
+PASS: bounded draw 37
+PASS: bounded draw 38
+PASS: bounded draw 39
+PASS: bounded draw 40
+PASS: bounded draw 41
+PASS: bounded draw 42
+PASS: bounded draw 43
+PASS: bounded draw 44
+PASS: every registered surface event above old cap replaced
+PASS: source capacity grows
+PASS: rewind drops stale checkouts
+PASS: dive releases render references
+PASS: shutdown balanced
+PASS: actual plugin gate binds the known Ceto grid and renderer
+PASS: paused battle FPS guard releases ownership but not mode or bundle
+PASS: restoration reuses validated bundle at 30 FPS in paused battle
+PASS: manual native selection prevails over automatic recovery
+PASS: manual mode rebind clears stale FPS state
+PASS: 3 knot ship-only private spray materials attenuate stern, preserve native tint and other slots
+PASS: night attenuates existing particle rendering without replacing simulations or material each sample
+PASS: medium/high and reverse speed preserve substantial daytime spray
+PASS: spray A/B reverses both private bindings exactly
+PASS: external material replacement yields safely
+PASS: yielded renderer stays native until release
+PASS: adopted same-instance material is retained without further writes
+PASS: aliased or replaced ship particle references restore both native renderers
+PASS: removed ship restores private spray rendering
+PASS: GunBlast/Impact: naval calibers >= 95mm valid
+PASS: GunBlast/Impact: small AA/deck guns < 95mm strictly ignored
+PASS: GunBlast/Impact: caliber sea impingement and duration monotonic
+PASS: GunBlast/Impact: caliber fan footprint monotonic
+PASS: GunBlast/Impact: low-freeboard DD 127mm hits sea much harder than high BB 127mm secondary
+PASS: GunBlast/Impact: high elevation strongly attenuates aerodynamic sea impingement
+PASS: GunBlast/Impact: high elevation still retains optical fireball illumination on water
+PASS: GunBlast/Impact: same turret merges constructively; distinct turrets occupy separate slots
+PASS: GunBlast/Impact: 2 active turret blasts survive FloatingOrigin rebase
+PASS: GunBlast/Impact: skimming mist emits & submits single DrawMesh
+PASS: GunBlast/Impact: flash active right after firing
+PASS: GunBlast/Impact: muzzle flash extinguishes cleanly after flash window while spindrift persists
+PASS: GunBlast/Impact: panel disable clears active blasts, mist puffs, and GPU count immediately
+PASS: GunBlast/Impact: Wots_BlastParams preserves wind speed and independent impact flag when blast is off
+PASS: GunBlast/Impact: fresh blast registered before rewind
+PASS: GunBlast/Impact: time rewind wipes stale blasts and mist
+PASS: GunBlast/Impact: all 22 active blasts retained above original capacity
+PASS: GunBlast/Impact: dense mist retains all active puffs in multiple 16-bit meshes
+PASS: GunBlast/Impact: dual-edition hook installs on both SpawnAmmo and SpawnAmmos when present
+PASS: GunBlast/Impact: torpedoes and aerial torpedoes strictly excluded from WaterImpact
+PASS: GunBlast/Impact: shell, bomb, and depth-charge profiles valid
+PASS: GunBlast/Impact: shell impact radius monotonic from Large BB to Micro AA
+PASS: GunBlast/Impact: shell boil persistence monotonic across caliber tiers
+PASS: GunBlast/Impact: HE/bomb surface detonation flashes while AP shell plunges without fake fire
+PASS: GunBlast/Impact: shallow depth charge boils stronger; deep depth charge produces wider softer upwelling
+PASS: GunBlast/Impact: all active impacts retained above original capacity
+PASS: GunBlast/Impact: heavy battleship impact survives AA machine-gun priority eviction
+PASS: GunBlast/Impact: tracked splash AddWaveOverlayBase corners cleanly queued for silent blit suppression
+PASS: GunBlast/Impact: time rewind wipes stale water impacts and tracked splash emitters
+PASS: GunBlast/Impact: WaterImpact installs all 4 dual-edition hooks (CheckWaterHit, ExplodeAmmunition, Sink, CreatePooled)
+PASS: actual plugin gate binds the known Ceto grid and renderer
+PASS: secondary camera unchanged
+PASS: main camera hidden model layer unchanged
+PASS: terrain depth by default
+PASS: native depth override
+PASS: surface adds only model layer
+PASS: actual plugin replaces an already-live tail
+PASS: dive skips depth hook
+PASS: switch underwater releases material and private render state
+PASS: first resurfaced render reuses BOTH pre-dive nodes without movement or additional physics ticks
+PASS: actual plugin gate binds the known Ceto grid and renderer
+PASS: height-only submersion restores native and keeps bundle
+PASS: 12 nested dive/resurface cycles plus height crossing with locked file, zero additional loads and unloads
+PASS: scene change drops suspended bundle and owner
+PASS: battle teardown drops suspended bundle even when the manager persists
+PASS: new battle identity invalidates suspended bundle
+PASS: inactive battle manager invalidates suspended bundle
+PASS: replacement grid invalidates suspended bundle
+PASS: lost bundle asset takes validated cold path
+PASS: warm SetPass probe failure drops bundle and hooks, keeps native renderer
+PASS: actual plugin gate binds the known Ceto grid and renderer
+PASS: adoption during dive unloads container only and preserves material and texture references
+PASS: actual plugin gate binds the known Ceto grid and renderer
+PASS: off mode releases suspended bundle
+PASS: disable and destroy while submerged leave no scene handler or private target
+PASS: actual plugin gate binds the known Ceto grid and renderer
+PASS: large private allocation failure stays native in current Ceto draw
+PASS: defer actual unpatch until the native scope has unwound
+PASS: actual plugin restores native material, releases assets and unhooks quietly after large RT failure
+PASS: actual plugin gate binds the known Ceto grid and renderer
+PASS: runtime SetPass failure stays native in current Ceto draw
+PASS: defer actual unpatch until the native scope has unwound
+PASS: actual plugin restores native material, releases assets and unhooks quietly after SetPass failure
+PASS: persistent bad optics fails before even reading/loading the Bundle
+PASS: third-party same-instance shader is not overwritten, destroyed, or reacquired
+PASS: unsupported device leaves original untouched and installs no hooks
+334 Route A node/render/fallback checks passed

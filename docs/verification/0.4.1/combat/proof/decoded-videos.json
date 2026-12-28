@@ -1,0 +1,101 @@
+[
+  {
+    "file": "01_Kongo_four_styles_1x.mp4",
+    "sha256": "4c239ff4003155c6d6dcdd86faa55815b8e0ac1b63597cfe42ea9a30ef3fcb87",
+    "decoded_frames": 91,
+    "fps": 30,
+    "seconds": 3.033333,
+    "geometry": [
+      1296,
+      812
+    ],
+    "source_order": [
+      "2ccc",
+      "3c",
+      "3cc",
+      "3ccc"
+    ]
+  },
+  {
+    "file": "02_Three_sizes_fire_to_smoke_1x.mp4",
+    "sha256": "67f0b99daec28d202b8448f895b939cc326364c59c085bf36b9a3b480c569605",
+    "decoded_frames": 32,
+    "fps": 20,
+    "seconds": 1.6,
+    "geometry": [
+      1408,
+      660
+    ],
+    "source_order": [
+      "2ccc | large",
+      "3c | large",
+      "3cc | large",
+      "3ccc | large",
+      "2ccc | medium",
+      "3c | medium",
+      "3cc | medium",
+      "3ccc | medium",
+      "2ccc | small",
+      "3c | small",
+      "3cc | small",
+      "3ccc | small"
+    ]
+  },
+  {
+    "file": "03_Frozen_orbits.mp4",
+    "sha256": "bd34c0d1df382e9af8a05c1f94d7359521a485b47e9a36cd45db5c4a47e62ca2",
+    "decoded_frames": 25,
+    "fps": 12,
+    "seconds": 2.083333,
+    "geometry": [
+      1080,
+      676
+    ],
+    "source_order": [
+      "2ccc",
+      "3c",
+      "3cc",
+      "3ccc"
+    ]
+  },
+  {
+    "file": "04_Mixed_overlap_HQ_and_Low.mp4",
+    "sha256": "e17f5b20a87ecf634a8416e916073c639d8fa4293977335112ce4dc641eab81f",
+    "decoded_frames": 49,
+    "fps": 24,
+    "seconds": 2.041667,
+    "geometry": [
+      1152,
+      360
+    ],
+    "source_order": [
+      "HQ | mixed styles",
+      "Low | mixed styles"
+    ]
+  },
+  {
+    "file": "05_Artist_HQ_Low_same_frame.mp4",
+    "sha256": "41ae86ebf4900c8b9efc82828573ad14a86131e0ca41ec3d911f957428b63af5",
+    "decoded_frames": 91,
+    "fps": 30,
+    "seconds": 3.033333,
+    "geometry": [
+      1296,
+      1080
+    ],
+    "source_order": [
+      "2ccc | artist",
+      "2ccc | HQ",
+      "2ccc | Low",
+      "3c | artist",
+      "3c | HQ",
+      "3c | Low",
+      "3cc | artist",
+      "3cc | HQ",
+      "3cc | Low",
+      "3ccc | artist",
+      "3ccc | HQ",
+      "3ccc | Low"
+    ]
+  }
+]

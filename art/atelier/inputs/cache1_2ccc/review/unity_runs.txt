@@ -1,0 +1,42 @@
+Unity 5.6.6f2 fixed camera render logs (selected success/device markers only)
+pilot.log
+[device] NVIDIA GeForce RTX 4060 Laptop GPU Direct3D11
+[plate] source 0
+[plate] source 1
+[plate] source 2
+[plate] before 0
+[plate] before 1
+[plate] before 2
+[plate] scale 0
+[plate] scale 1
+[plate] scale 2
+[plate] ccc 0
+[plate] ccc 1
+[plate] ccc 2
+[studio] complete
+Batchmode quit successfully invoked - shutting down!
+context.log
+[device] NVIDIA GeForce RTX 4060 Laptop GPU Direct3D11
+[plate] source 0
+[plate] before 0
+[plate] ccc 0
+[studio] complete
+Batchmode quit successfully invoked - shutting down!
+full.log
+[device] NVIDIA GeForce RTX 4060 Laptop GPU Direct3D11
+[plate] source 0
+[plate] source 1
+[plate] source 2
+[plate] before 0
+[plate] before 1
+[plate] before 2
+[plate] ccc 0
+[plate] ccc 1
+[plate] ccc 2
+[studio] complete
+Batchmode quit successfully invoked - shutting down!
+isolated_replay\work\proof.log
+[device] NVIDIA GeForce RTX 4060 Laptop GPU Direct3D11
+[plate] ccc 0
+[studio] complete
+Batchmode quit successfully invoked - shutting down!

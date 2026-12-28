@@ -1,0 +1,8 @@
+# Fresh extraction and rebuild only. Does not write to either installed game.
+param([Parameter(Mandatory=$true)][string]$GameRoot)
+$ErrorActionPreference='Stop';$r=$PSScriptRoot;$z=Join-Path $r 'delivery/WotsCombatFX-cache4_4-source.zip'
+$ex=Join-Path $r ('obj/source-rebuild-'+[Guid]::NewGuid().ToString('N'));$env:PYTHONUTF8='1'
+python -B -X utf8 -c "from pathlib import Path,PurePosixPath;import zipfile,hashlib,sys;src=Path(sys.argv[1]);dst=Path(sys.argv[2]);assert not dst.exists();z=zipfile.ZipFile(src);ns=z.namelist();assert all(not PurePosixPath(n).is_absolute() and '..' not in PurePosixPath(n).parts and ':' not in n and chr(92) not in n for n in ns) and len(ns)==len(set(ns));z.extractall(dst);rows=z.read('SOURCE-MANIFEST.sha256').decode().splitlines();assert len(rows)==len(ns)-1 and all(hashlib.sha256((dst/k).read_bytes()).hexdigest()==h for h,k in (v.split('  ',1) for v in rows));print('Verified',len(rows),'source files')" $z $ex
+if($LASTEXITCODE){throw 'Fresh source verification failed'};& "$ex/Build.ps1" -GameRoot $GameRoot;if(!$?){throw 'Fresh source build failed'}
+$out=@();foreach($t in 'HQ','Low'){ $n="WotsCombatFX-cache4_4-0.4.1-$t.zip";$a=(Get-FileHash -LiteralPath "$ex/delivery/$n").Hash;$b=(Get-FileHash -LiteralPath "$r/delivery/$n").Hash;if($a -ne $b){throw "Fresh build mismatch: $t"};$out+=[pscustomobject]@{tier=$t;exact=$true;rebuilt=$a;delivered=$b}}
+$e=[pscustomobject]@{source=(Get-FileHash -LiteralPath $z).Hash;tiers=$out};[IO.Directory]::CreateDirectory("$r/delivery/proof")|Out-Null;$e|ConvertTo-Json -Depth 6|Set-Content -LiteralPath "$r/delivery/proof/source-rebuild.json" -Encoding UTF8;$e|ConvertTo-Json -Depth 6

@@ -36,3 +36,6 @@
 /plugins/WotsOcean/shader/ProjectSettings/*.asset
 !/plugins/WotsOcean/shader/ProjectSettings/ProjectSettings.asset
 !/plugins/WotsOcean/shader/ProjectSettings/GraphicsSettings.asset
+
+/plugins/WotsCombatFX/delivery/
+/plugins/WotsCombatFX/assets/hot44/*/pages.bin
